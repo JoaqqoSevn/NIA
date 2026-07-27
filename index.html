@@ -1,712 +1,447 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="google-site-verification" content="8qU3ThRfQhdePx35-LyokdQb6pEmnWCoQ3weq5Y0xxc" />
-<title>NIA.cl | Soluciones Digitales para PYMEs Chilenas</title>
-<meta name="description" content="Webs rápidas, honestas y diseñadas para vender. Respaldo de Ingeniería Informática real. Santiago, Chile."/>
-<meta property="og:title" content="NIA.cl — Tu presencia digital, en 7 días."/>
-<meta property="og:description" content="Páginas web económicas, sin letra chica y con Webpay incluido. Hecho por ingenieros."/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-
-<link rel="stylesheet" href="css/styles.css"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIA.cl® — Estudio digital para PYMEs</title>
+<meta name="description" content="Construimos, optimizamos y escalamos webs que generan clientes y aumentan tus ventas. Landing pages, webs corporativas y tiendas online para PYMEs en Chile.">
+<link rel="icon" type="image/png" href="img/nia-logo.png">
+<link rel="stylesheet" href="styles.css">
+<noscript>
+  <style>
+    .loader { display: none !important; }
+    body.loading { overflow: visible !important; }
+    .hero-top, .hero-title, .hero-sub, .hero-cta,
+    .reveal { opacity: 1 !important; transform: none !important; }
+  </style>
+</noscript>
 </head>
-<body class="is-loading">
+<body class="loading">
 
-<div id="preloader" aria-hidden="true">
-  <div class="preloader-inner">
-    <svg class="preloader-mark" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M26,4 A22,22 0 1,1 8,37" stroke="rgba(250,249,247,0.85)" stroke-width="3" stroke-linecap="round" fill="none"/>
-      <circle cx="8" cy="37" r="4.5" fill="#d4a5a0"/>
-      <circle cx="26" cy="4" r="3" fill="rgba(250,249,247,0.9)"/>
-    </svg>
-    <div class="preloader-wm">NIA<span class="dot">.</span>cl</div>
+<!-- ================= LOADER ================= -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <img src="img/nia-logo.png" alt="NIA.cl" class="loader-logo">
+    <div class="loader-word">NIA<span class="muted">.cl</span></div>
+    <div class="loader-bar"><div class="loader-progress" id="loaderProgress"></div></div>
   </div>
 </div>
 
+<!-- ================= SCROLL PROGRESS ================= -->
+<div class="scroll-progress" id="scrollProgress"></div>
 
-<nav id="main-nav">
-  <div class="container nav-in">
-    <!-- Logo: SVG mark + wordmark -->
-    <a href="#" class="nav-logo" aria-label="NIA.cl — Inicio">
-      <svg class="mark-svg" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M26,4 A22,22 0 1,1 8,37" stroke="#111010" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-        <circle cx="8" cy="37" r="4.5" fill="#d4a5a0"/>
-        <circle cx="26" cy="4" r="3" fill="#111010"/>
-      </svg>
-      <div class="wm">NIA<span class="dot">.</span>cl</div>
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <img src="img/nia-logo.png" alt="Logo NIA.cl" class="brand-mark">
+      <span class="brand-name">NIA<span class="muted">.cl</span><sup>®</sup></span>
     </a>
-
-    <ul class="nav-links">
-      <li><a href="#services">Servicios</a></li>
-      <li><a href="#portfolio">Portafolio</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#cta">Contacto</a></li>
-      <li><a href="https://wa.me/56931839321?text=Hola%20NIA.cl!%20Quiero%20cotizar" target="_blank" class="nav-cta">Cotizar →</a></li>
-    </ul>
-    <button class="mob-btn" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menú">
-      <div class="hbg"><span></span><span></span><span></span></div>
+    <nav class="nav-links">
+      <a href="#services">Servicios</a>
+      <a href="#pricing">Precios</a>
+      <a href="#process">Proceso</a>
+      <a href="#portfolio">Portafolio</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="https://wa.me/56931839321?text=Hola%20NIA.cl!%20Quiero%20cotizar" target="_blank" rel="noreferrer" class="btn btn-primary">
+      Cotizar <span class="arrow">→</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
     </button>
   </div>
-</nav>
+  <nav class="nav-mobile" id="navMobile">
+    <a href="#services">Servicios</a>
+    <a href="#pricing">Precios</a>
+    <a href="#process">Proceso</a>
+    <a href="#portfolio">Portafolio</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
 
-<!-- Mobile menu -->
-<div class="mob-menu" id="mm">
-  <button class="mob-close" onclick="document.getElementById('mm').classList.remove('open')">✕</button>
-  <a href="#services" onclick="document.getElementById('mm').classList.remove('open')">Servicios</a>
-  <a href="#portfolio" onclick="document.getElementById('mm').classList.remove('open')">Portafolio</a>
-  <a href="#process" onclick="document.getElementById('mm').classList.remove('open')">Proceso</a>
-  <a href="#why" onclick="document.getElementById('mm').classList.remove('open')">Nosotros</a>
-  <a href="#faq" onclick="document.getElementById('mm').classList.remove('open')">FAQ</a>
-  <a href="#cta" onclick="document.getElementById('mm').classList.remove('open')">Contacto</a>
-  <a href="https://wa.me/56931839321?text=Hola%20NIA.cl!%20Quiero%20cotizar" target="_blank" style="color:var(--rose-deep)">WhatsApp →</a>
-</div>
-
-<section id="hero">
-  <div class="blob-field" aria-hidden="true">
-    <div class="blob blob-rose" style="width:420px;height:420px;top:-100px;left:6%"></div>
-    <div class="blob blob-sage" style="width:340px;height:340px;bottom:-120px;right:8%"></div>
-  </div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="container">
-    <div class="hero-in">
-
-      <div>
-        <div class="hero-eyebrow">
-          <div class="hero-eyebrow-dot"></div>
-          <span>NIA.cl · Santiago, Chile</span>
-        </div>
-        <span class="hero-tag">
-          <svg width="7" height="7" viewBox="0 0 8 8" fill="currentColor"><circle cx="4" cy="4" r="4"/></svg>
-          Disponible para nuevos proyectos
-        </span>
-        <h1 class="hero-h1 inv">
-          Tu negocio,<br>
-          en el mundo<br>
-          <em>digital.</em>
-        </h1>
-        <p class="hero-sub">
-          Páginas web rápidas, honestas y diseñadas para vender.
-          Sin letra chica, sin tecnicismos.<br>
-          <strong>Respaldo real de Ingeniería Informática.</strong>
-        </p>
-        <div class="hero-acts">
-          <a href="https://wa.me/56931839321?text=Hola%20NIA.cl!%20Quiero%20cotizar%20una%20web%20para%20mi%20negocio" target="_blank" class="btn btn-inv magnetic">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.528 5.854L0 24l6.335-1.617C8.024 23.43 9.966 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.883 0-3.636-.497-5.15-1.361l-.369-.219-3.759.959.991-3.661-.24-.38C2.47 15.707 2 13.916 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-            Cotizar por WhatsApp
-          </a>
-          <a href="#services" class="btn btn-inv-outline">Ver planes →</a>
-        </div>
-
-        <div class="hero-cred">
-          <div class="cred-card">
-            <div class="cred-av">JM</div>
-            <div>
-              <div class="cred-name">Joaquín Molina</div>
-              <div class="cred-title">Ingeniero Informático · Fundador de NIA.cl</div>
-              <div class="cred-badge">
-                <svg width="7" height="7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                Respaldo técnico profesional
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-        <!-- Central large logo mark -->
-        <div class="hero-mark-wrap">
-          <svg class="hero-mark" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M26,4 A22,22 0 1,1 8,37" stroke="rgba(250,249,247,0.85)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-            <circle cx="8" cy="37" r="4.5" fill="#d4a5a0"/>
-            <circle cx="26" cy="4" r="3" fill="rgba(250,249,247,0.9)"/>
-          </svg>
-        </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- MARQUEE -->
-<div class="mq" aria-hidden="true">
-  <div class="mq-track">
-    <span class="mq-item">Webs a medida <span class="s">·</span></span>
-    <span class="mq-item">Webpay & Flow <span class="s">·</span></span>
-    <span class="mq-item">SEO incluido <span class="s">·</span></span>
-    <span class="mq-item">Entrega en 7 días <span class="s">·</span></span>
-    <span class="mq-item">Dominio 100% tuyo <span class="s">·</span></span>
-    <span class="mq-item">Sin letra chica <span class="s">·</span></span>
-    <span class="mq-item">Ingeniería Informática <span class="s">·</span></span>
-    <span class="mq-item">Santiago, Chile <span class="s">·</span></span>
-    <span class="mq-item">Webs a medida <span class="s">·</span></span>
-    <span class="mq-item">Webpay & Flow <span class="s">·</span></span>
-    <span class="mq-item">SEO incluido <span class="s">·</span></span>
-    <span class="mq-item">Entrega en 7 días <span class="s">·</span></span>
-    <span class="mq-item">Dominio 100% tuyo <span class="s">·</span></span>
-    <span class="mq-item">Sin letra chica <span class="s">·</span></span>
-    <span class="mq-item">Ingeniería Informática <span class="s">·</span></span>
-    <span class="mq-item">Santiago, Chile <span class="s">·</span></span>
-  </div>
-</div>
-
-<section id="stats">
-  <div class="container">
-    <div class="stats-grid reveal">
-      <div class="stat-cell">
-        <div class="stat-num"><span class="cnt" data-target="3">0</span><span>+</span></div>
-        <div class="stat-lbl">Años en desarrollo web</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-num"><span class="cnt" data-target="100">0</span><span>%</span></div>
-        <div class="stat-lbl">Proyectos entregados a tiempo</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-num">&lt;<span class="cnt" data-target="24">0</span><span>h</span></div>
-        <div class="stat-lbl">Tiempo máximo de respuesta</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-num"><span class="cnt" data-target="3">0</span><span>+</span></div>
-        <div class="stat-lbl">Medios de pago integrados</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="pain">
-  <div class="container">
-    <div class="pain-head">
-      <span class="label reveal">¿Te identificas?</span>
-      <h2 class="reveal">Los problemas que<br>resolvemos cada día</h2>
-    </div>
-    <div class="pain-grid reveal">
-      <div class="pain-cell">
-        <div class="pain-num">01</div>
-        <h3>"Pierdo horas respondiendo lo mismo por Instagram"</h3>
-        <p style="margin-top:10px">Precios, horarios, cómo llegar… Una web bien hecha responde esas preguntas las 24 horas, sin que tengas que estar al teléfono.</p>
-      </div>
-      <div class="pain-cell">
-        <div class="pain-num">02</div>
-        <h3>"Las agencias me cobran una fortuna por algo básico"</h3>
-        <p style="margin-top:10px">Presupuestos de $2–5 millones para una web simple son la norma del mercado. En NIA.cl tienes precios claros y justos desde el primer mensaje.</p>
-      </div>
-      <div class="pain-cell">
-        <div class="pain-num">03</div>
-        <h3>"Quiero vender online pero no sé cómo cobrar con tarjeta"</h3>
-        <p style="margin-top:10px">Integramos Webpay, Flow o MercadoPago en tu tienda para que recibas pagos desde el día 1, de forma segura y sin complicaciones técnicas.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="services">
-  <div class="container">
-    <div class="srv-head">
-      <div>
-        <span class="label">Planes y precios</span>
-        <h2 class="reveal">Transparencia<br>desde el primer día</h2>
-      </div>
-      <p style="max-width:290px;font-size:.88rem;line-height:1.75" class="reveal">Sin sorpresas ni cobros ocultos. Elige el plan que se ajusta a tu negocio hoy.</p>
+<!-- ================= HERO ================= -->
+<section id="top" class="hero grain">
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-top">
+      <span>(© 2023 — © 2026)</span>
+      <span>Basado en Santiago, Chile</span>
     </div>
 
-    <div class="price-grid">
-      <!-- Landing -->
-      <div class="p-card reveal">
-        <div class="p-icon">⚡</div>
-        <div class="p-name">Landing Page</div>
-        <div class="p-desc">Una página poderosa para capturar clientes y cerrar ventas rápido.</div>
-        <div class="p-amt">
-          <div class="p-from">Desde</div>
-          <div class="p-num">$120.000 <span class="p-unit">CLP</span></div>
-        </div>
-        <ul class="p-feats">
-          <li class="p-feat"><span class="p-ck">✓</span>Diseño 100% personalizado</li>
-          <li class="p-feat"><span class="p-ck">✓</span>Sección Hero + llamada a la acción</li>
-          <li class="p-feat"><span class="p-ck">✓</span>Formulario de contacto activo</li>
-          <li class="p-feat"><span class="p-ck">✓</span>Botón WhatsApp flotante</li>
-          <li class="p-feat"><span class="p-ck">✓</span>Dominio .cl incluido (1er año)</li>
-          <li class="p-feat"><span class="p-ck">✓</span>Entrega en 5–7 días hábiles</li>
-        </ul>
-        <a href="https://wa.me/56931839321?text=Me%20interesa%20la%20Landing%20Page%20de%20NIA.cl" target="_blank" class="btn-card">Consultar →</a>
-      </div>
-      <!-- Web Corporativa (featured) -->
-      <div class="p-card feat reveal">
-        <span class="feat-badge">Más popular</span>
-        <div class="p-icon">🌐</div>
-        <div class="p-name">Web Corporativa</div>
-        <div class="p-desc">Presencia profesional completa con todo lo que tu empresa necesita.</div>
-        <div class="p-amt">
-          <div class="p-from">Desde</div>
-          <div class="p-num">$250.000 <span class="p-unit">CLP</span></div>
-        </div>
-        <ul class="p-feats">
-          <li class="p-feat"><span class="p-ck">✓</span>Todo lo del plan Landing</li>
-          <li class="p-feat"><span class="p-ck">✓</span>Hasta 5 páginas o secciones</li>
-          <li class="p-feat"><span class="p-ck">✓</span>Panel de administración (WordPress)</li>
-          <li class="p-feat"><span class="p-ck">✓</span>Blog o galería de productos</li>
-          <li class="p-feat"><span class="p-ck">✓</span>SEO básico configurado</li>
-          <li class="p-feat"><span class="p-ck">✓</span>Correos @tudominio.cl</li>
-          <li class="p-feat"><span class="p-ck">✓</span>Entrega en 7–10 días hábiles</li>
-        </ul>
-        <a href="https://wa.me/56931839321?text=Me%20interesa%20la%20Web%20Corporativa%20de%20NIA.cl" target="_blank" class="btn-card pri">Consultar →</a>
-      </div>
-      <!-- Tienda -->
-      <div class="p-card reveal">
-        <div class="p-icon">🛍️</div>
-        <div class="p-name">Tienda Online</div>
-        <div class="p-desc">E-commerce completo con pagos online, stock e integración Webpay.</div>
-        <div class="p-amt">
-          <div class="p-from">Desde</div>
-          <div class="p-num">$490.000 <span class="p-unit">CLP</span></div>
-        </div>
-        <ul class="p-feats">
-          <li class="p-feat"><span class="p-ck">✓</span>Todo lo del plan Corporativo</li>
-          <li class="p-feat"><span class="p-ck">✓</span>Webpay Plus / Flow / MercadoPago</li>
-          <li class="p-feat"><span class="p-ck">✓</span>Gestión de stock y pedidos</li>
-          <li class="p-feat"><span class="p-ck">✓</span>Catálogo ilimitado de productos</li>
-          <li class="p-feat"><span class="p-ck">✓</span>Panel de ventas y reportes</li>
-          <li class="p-feat"><span class="p-ck">✓</span>Capacitación incluida (2 horas)</li>
-        </ul>
-        <a href="https://wa.me/56931839321?text=Me%20interesa%20la%20Tienda%20Online%20de%20NIA.cl" target="_blank" class="btn-card">Consultar →</a>
+    <h1 class="hero-title">
+      <span class="block">Estudio</span>
+      <span class="block with-mark">digital<sup>®</sup> <img src="img/nia-logo.png" alt="" class="hero-mark"></span>
+    </h1>
+
+    <div class="hero-sub">
+      <p>Para PYMEs &amp; emprendedores. Construimos, optimizamos y escalamos webs que generan clientes y aumentan tus ventas.</p>
+      <div class="right">
+        <div class="eyebrow">Para PYMEs &amp; B2B</div>
+        <h2>Marketing<br>ROI real</h2>
       </div>
     </div>
 
-    <!-- Addon redes -->
-    <div class="addon reveal">
-      <div class="addon-inf">
-        <h3>Gestión de Redes Sociales</h3>
-        <p>¿Tienes la web pero no llegas a nuevos clientes? Gestionamos tus redes con contenido profesional, estrategia de ventas y pauta en Instagram, Facebook y Google My Business.</p>
-        <div class="addon-tags">
-          <span class="addon-tag">Diseño de posts</span>
-          <span class="addon-tag">Pauta publicitaria</span>
-          <span class="addon-tag">Reporte mensual</span>
-          <span class="addon-tag">Stories semanales</span>
-          <span class="addon-tag">Google My Business</span>
-        </div>
-      </div>
-      <div class="addon-price">
-        <div class="fr">Plan mensual desde</div>
-        <div class="am">$85.000</div>
-        <div class="per">CLP / mes</div>
-        <a href="https://wa.me/56931839321?text=Me%20interesa%20la%20gestión%20de%20redes" target="_blank" class="btn btn-outline" style="margin-top:16px;font-size:.73rem">Cotizar →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section id="process">
-  <div class="container">
-    <div class="proc-head reveal">
-      <span class="label inv">Nuestro método</span>
-      <h2 class="inv">Así trabajamos en <em>NIA</em></h2>
-      <p>Un proceso transparente de 6 pasos para que sepas exactamente qué está pasando con tu proyecto en cada momento. Sin sorpresas, sin silencios.</p>
-    </div>
-
-    <div class="proc-grid reveal">
-      <div class="proc-step">
-        <div class="proc-dot"></div>
-        <div class="proc-n">01</div>
-        <h3>Reunión de diagnóstico</h3>
-        <p>Escuchamos tu negocio, entendemos tus metas y detectamos qué solución digital te va a generar el mayor retorno. Sin presupuestos prematuros.</p>
-      </div>
-      <div class="proc-step">
-        <div class="proc-dot"></div>
-        <div class="proc-n">02</div>
-        <h3>Definición técnica</h3>
-        <p>Documentamos exactamente qué se va a construir: páginas, funciones, integraciones y tecnología a usar. Sin letra chica ni sorpresas futuras.</p>
-      </div>
-      <div class="proc-step">
-        <div class="proc-dot"></div>
-        <div class="proc-n">03</div>
-        <h3>Presupuesto transparente</h3>
-        <p>Recibes una propuesta clara con precio fijo, plazo de entrega y desglose de cada ítem. Sin costos adicionales de último momento.</p>
-      </div>
-      <div class="proc-step">
-        <div class="proc-dot"></div>
-        <div class="proc-n">04</div>
-        <h3>Kickoff y desarrollo</h3>
-        <p>Iniciamos con el 50% de anticipo. Recibes un update de progreso a mitad del proyecto. Tu proyecto está en manos de un Ingeniero Informático.</p>
-      </div>
-      <div class="proc-step">
-        <div class="proc-dot"></div>
-        <div class="proc-n">05</div>
-        <h3>Primera entrega</h3>
-        <p>Ves el avance real antes del lanzamiento: diseño, interfaz y funciones para que puedas revisar y ajustar con hasta 2 rondas de cambios incluidas.</p>
-      </div>
-      <div class="proc-step">
-        <div class="proc-dot"></div>
-        <div class="proc-n">06</div>
-        <h3>Entrega final y despliegue</h3>
-        <p>Control de calidad completo, testing de pasarelas de pago y publicación en vivo. Todos los accesos quedan en tu nombre. 30 días de soporte post-lanzamiento.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="why">
-  <div class="container">
-    <div class="why-lay">
-      <div class="why-sticky">
-        <span class="label reveal">Nuestro diferencial</span>
-        <h2 class="reveal">¿Por qué<br>elegir <em>NIA.cl</em>?</h2>
-        <p style="margin-top:16px;font-size:.9rem;line-height:1.8;color:var(--ink-light)" class="reveal">No somos una agencia más. Somos ingenieros que entienden el negocio detrás de cada línea de código.</p>
-
-        <div class="prof reveal" style="margin-top:36px">
-          <div class="prof-top">
-            <div class="prof-av">JM</div>
-            <div>
-              <div class="prof-name">Joaquín Molina</div>
-              <div class="prof-role">Ingeniero Informático · Fundador</div>
-            </div>
-          </div>
-          <div class="prof-stats">
-            <div class="pst"><div class="pst-v">3+</div><div class="pst-l">Años en desarrollo web</div></div>
-            <div class="pst"><div class="pst-v">100%</div><div class="pst-l">Proyectos entregados a tiempo</div></div>
-            <div class="pst"><div class="pst-v">24h</div><div class="pst-l">Tiempo máx. de respuesta</div></div>
-            <div class="pst"><div class="pst-v">CL</div><div class="pst-l">Enfocado en el mercado chileno</div></div>
-          </div>
-          <div class="chips">
-            <span class="chip rose">Ing. Informático</span>
-            <span class="chip">Código limpio</span>
-            <span class="chip">Webpay</span>
-            <span class="chip">SEO</span>
-            <span class="chip">HTML/CSS</span>
-            <span class="chip">React</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="why-list reveal">
-        <div class="why-item">
-          <div class="why-n">01</div>
-          <div class="why-t">
-            <h4>Respaldo de un Ingeniero Informático</h4>
-            <p>Código limpio, hosting estable y arquitectura escalable. No es diseño web aficionado — es ingeniería de software aplicada a tu negocio.</p>
-          </div>
-        </div>
-        <div class="why-item">
-          <div class="why-n">02</div>
-          <div class="why-t">
-            <h4>El dominio y la web son 100% tuyos</h4>
-            <p>Te entregamos todos los accesos desde el primer día. Si en algún momento decides cambiar de proveedor, puedes llevarte todo sin restricciones.</p>
-          </div>
-        </div>
-        <div class="why-item">
-          <div class="why-n">03</div>
-          <div class="why-t">
-            <h4>Resultados, no tecnicismos</h4>
-            <p>Explicamos cada decisión en lenguaje simple y directo. Tú decides con información clara, sin jerga que confunda.</p>
-          </div>
-        </div>
-        <div class="why-item">
-          <div class="why-n">04</div>
-          <div class="why-t">
-            <h4>Plazos reales y comunicación directa</h4>
-            <p>Nada de "estamos en eso" sin fecha de entrega. Te informamos el estado del proyecto en todo momento, por WhatsApp o correo.</p>
-          </div>
-        </div>
-        <div class="why-item">
-          <div class="why-n">05</div>
-          <div class="why-t">
-            <h4>Especialistas en el mercado chileno</h4>
-            <p>Integramos Webpay, Flow y MercadoPago. Cumplimos normativa local y usamos servidores de baja latencia en Chile para que tu web cargue rápido.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="portfolio">
-  <div class="container">
-    <span class="label reveal">Portafolio</span>
-    <h2 class="reveal">Proyectos recientes</h2>
-    <p class="reveal" style="margin-top:12px;max-width:480px;font-size:.9rem;color:var(--ink-light)">Cada web que entregamos está optimizada para vender. Esto es una vista en vivo del trabajo real — no maquetas.</p>
-
-    <div class="port-grid">
-      <!-- Project 1: Saint Henry School -->
-      <a href="portfolio/saint-henry.html" target="_blank" rel="noopener" class="port-card reveal" style="text-decoration:none">
-        <div class="port-thumb">
-          <iframe src="portfolio/saint-henry.html" title="Preview Saint Henry School" loading="lazy" tabindex="-1"></iframe>
-          <div class="port-ov"><span class="port-ov-btn">Ver proyecto en vivo →</span></div>
-        </div>
-        <div class="port-info">
-          <div>
-            <div class="port-type">Landing informativa · Formulario de contacto</div>
-            <h3>Saint Henry School</h3>
-            <p>Escuela de Santiago Centro</p>
-          </div>
-          <div class="port-visit" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-          </div>
-        </div>
+    <div class="hero-cta">
+      <a href="https://wa.me/56931839321?text=Hola%20NIA.cl!%20Quiero%20cotizar" target="_blank" rel="noreferrer" class="btn btn-primary btn-lg">
+        Cotizar por WhatsApp →
       </a>
-      <!-- Project 2: Transport Service -->
-      <a href="portfolio/transport-service.html" target="_blank" rel="noopener" class="port-card reveal" style="text-decoration:none">
-        <div class="port-thumb">
-          <iframe src="portfolio/transport-service.html" title="Preview Transport Service" loading="lazy" tabindex="-1"></iframe>
-          <div class="port-ov"><span class="port-ov-btn">Ver proyecto en vivo →</span></div>
-        </div>
-        <div class="port-info">
-          <div>
-            <div class="port-type">Web Corporativa · Transporte</div>
-            <h3>Transport Service</h3>
-            <p>Traslados aeropuerto, Santiago</p>
-          </div>
-          <div class="port-visit" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-          </div>
-        </div>
-      </a>
-      <!-- Project 3: placeholder -->
-    <a href="https://asbarberia.netlify.app/" target="_blank" rel="noopener" class="port-card reveal" style="text-decoration:none">
-        <div class="port-thumb">
-          <iframe src="https://asbarberia.netlify.app/" title="Preview As Barbería" loading="lazy" tabindex="-1"></iframe>
-          <div class="port-ov"><span class="port-ov-btn">Ver proyecto en vivo →</span></div>
-        </div>
-        <div class="port-info">
-          <div>
-            <div class="port-type">Catálogo de servicios · Agenda de horas</div>
-            <h3>Barbería As</h3>
-            <p>Barbería emergente en Ñuñoa</p>
-          </div>
-          <div class="port-visit" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-          </div>
-        </div>
-      </a>
-         <div class="port-card reveal" style="border-style:dashed">
-        <div class="port-thumb" style="background:var(--off)">
-          <div class="port-coming">
-            <div class="ico">＋</div>
-            <span>Tu proyecto aquí</span>
-            <a href="https://wa.me/56931839321" target="_blank" style="color:var(--rose-deep);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-decoration:none;margin-top:4px">Conversemos →</a>
-          </div>
-        </div>
-        <div class="port-info">
-          <div>
-            <div class="port-type" style="color:var(--ink-faint)">Próximamente</div>
-            <h3 style="color:var(--ink-light)">¿Tu negocio?</h3>
-            <p>Hagamos tu proyecto realidad juntos</p>
-          </div>
-        </div>
+      <a href="#pricing" class="btn btn-outline">Ver planes</a>
+      <div class="hero-status">
+        <span class="dot-live"></span>
+        Disponible para nuevos proyectos
       </div>
     </div>
   </div>
 </section>
 
-<section id="faq">
-  <div class="container">
-    <div class="faq-lay">
-      <div class="faq-left">
-        <span class="label reveal">Preguntas frecuentes</span>
-        <h2 class="reveal">Lo que todo<br>dueño de PYME<br>nos pregunta</h2>
-        <p style="margin-top:16px;font-size:.88rem;line-height:1.8;color:var(--ink-light)" class="reveal">
-          Sabemos que dar el paso al mundo digital genera dudas. Las respondemos antes de que tengas que escribirnos.
-        </p>
-        <div style="margin-top:32px" class="reveal">
-          <a href="https://wa.me/56931839321?text=Tengo%20una%20pregunta%20sobre%20NIA.cl" target="_blank" class="btn btn-rose">
-            ¿Otra duda? Escríbenos →
-          </a>
-        </div>
-      </div>
+<!-- ================= STATS ================= -->
+<section class="section wrap">
+  <div class="section-label"><span class="idx">[01]</span><span class="line"></span><span>// BRAND EXCELLENCE</span></div>
+  <div class="stats-top">
+    <div class="stats-num">
+      <div class="big">9.8</div>
+      <div class="of10">/10.0</div>
+    </div>
+    <div class="stats-copy">
+      <p>3+ años construyendo productos digitales de alto rendimiento, sistemas escalables y experiencias enfocadas en conversión.</p>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stats-cell"><div class="n">+40%</div><div class="l">Aumento promedio de conversión</div></div>
+    <div class="stats-cell"><div class="n">-60%</div><div class="l">Reducción en tiempo de desarrollo</div></div>
+    <div class="stats-cell"><div class="n">24h</div><div class="l">Tiempo máximo de respuesta</div></div>
+  </div>
+</section>
 
-      <div id="faq-list">
-        <div class="faq-item reveal">
-          <div class="faq-q" onclick="toggleFaq(this)">¿Tengo que pagar mensualmente? <span class="faq-ico">+</span></div>
-          <div class="faq-a">No necesariamente. El desarrollo se paga una sola vez. Lo único con costo anual es el hosting (~$50.000–80.000/año) y el dominio (~$12.000/año). Opcionalmente puedes contratar nuestro plan de mantenimiento mensual si quieres que nos encarguemos de actualizaciones y soporte.</div>
-        </div>
-        <div class="faq-item reveal">
-          <div class="faq-q" onclick="toggleFaq(this)">¿Cómo acepto pagos con tarjeta en Chile? <span class="faq-ico">+</span></div>
-          <div class="faq-a">Integramos Webpay Plus (Transbank), Flow o MercadoPago según lo que te convenga. Todos permiten recibir pagos con tarjeta de crédito, débito y prepago. Te guiamos en todo el proceso de apertura de cuenta si aún no la tienes.</div>
-        </div>
-        <div class="faq-item reveal">
-          <div class="faq-q" onclick="toggleFaq(this)">¿Cuánto demora en estar lista mi web? <span class="faq-ico">+</span></div>
-          <div class="faq-a">Una Landing Page se entrega en 5–7 días hábiles. Una Web Corporativa en 7–10 días. Una Tienda Online puede tomar 10–15 días según la cantidad de productos. Los plazos parten desde que nos envías el material (fotos, textos, logo).</div>
-        </div>
-        <div class="faq-item reveal">
-          <div class="faq-q" onclick="toggleFaq(this)">¿La web queda a mi nombre o al de NIA? <span class="faq-ico">+</span></div>
-          <div class="faq-a">Todo queda 100% a tu nombre. El dominio se registra con tus datos. El hosting lo contratas tú o te lo facilitamos a tu nombre. Nosotros somos el equipo que construye, pero la propiedad es completamente tuya desde el primer día.</div>
-        </div>
-        <div class="faq-item reveal">
-          <div class="faq-q" onclick="toggleFaq(this)">¿Puedo actualizar la web yo mismo después? <span class="faq-ico">+</span></div>
-          <div class="faq-a">Sí. Desarrollamos con WordPress y panel de administración fácil de usar. Puedes agregar fotos, cambiar precios y actualizar textos sin saber programación. Además incluimos una capacitación básica en todos los planes.</div>
-        </div>
-        <div class="faq-item reveal">
-          <div class="faq-q" onclick="toggleFaq(this)">¿Emiten factura electrónica? <span class="faq-ico">+</span></div>
-          <div class="faq-a">Sí, emitimos boleta o factura electrónica por todos nuestros servicios, perfecta para que puedas descontar el gasto en la declaración de renta de tu empresa.</div>
-        </div>
-      </div>
+<!-- ================= PROBLEMS ================= -->
+<section class="section section-border wrap">
+  <div class="section-label"><span class="idx">[02]</span><span class="line"></span><span>// ¿TE IDENTIFICAS?</span></div>
+  <h2 class="h-huge" style="margin-top:40px;">Los problemas <br>que resolvemos</h2>
+  <div class="card-grid cols-3">
+    <div class="card-cell">
+      <div class="n">(01)</div>
+      <h3>"Pierdo horas respondiendo lo mismo por Instagram"</h3>
+      <p>Precios, horarios, cómo llegar… Una web bien hecha responde eso 24/7, sin que estés al teléfono.</p>
+    </div>
+    <div class="card-cell">
+      <div class="n">(02)</div>
+      <h3>"Las agencias me cobran una fortuna por algo básico"</h3>
+      <p>Presupuestos de $2–5 millones para una web simple son la norma. En NIA.cl tienes precios claros y justos.</p>
+    </div>
+    <div class="card-cell">
+      <div class="n">(03)</div>
+      <h3>"Quiero vender online pero no sé cómo cobrar con tarjeta"</h3>
+      <p>Integramos Webpay, Flow o MercadoPago para que recibas pagos desde el día 1, sin complicaciones.</p>
     </div>
   </div>
 </section>
 
-<section id="cta">
-  <div class="blob-field" aria-hidden="true">
-    <div class="blob blob-rose" style="width:360px;height:360px;top:-80px;right:15%"></div>
-    <div class="blob blob-sage" style="width:280px;height:280px;bottom:-100px;left:10%"></div>
-  </div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="container">
-    <div class="cta-in">
-      <div class="cta-left reveal">
-        <span class="label inv">Empieza hoy</span>
-        <h2 class="inv">¿Listo para llevar<br>tu PYME al mundo <em>digital</em>?</h2>
-        <p>Escríbenos y en menos de 24 horas tendrás una cotización clara, detallada y sin compromisos.</p>
-        <div class="cta-acts">
-          <a href="https://wa.me/56931839321?text=Hola%20NIA.cl!%20Quiero%20cotizar%20una%20web%20para%20mi%20negocio" target="_blank" class="btn btn-inv">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.528 5.854L0 24l6.335-1.617C8.024 23.43 9.966 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.883 0-3.636-.497-5.15-1.361l-.369-.219-3.759.959.991-3.661-.24-.38C2.47 15.707 2 13.916 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-            Cotizar por WhatsApp
-          </a>
-          <a href="mailto:somos.niacl@gmail.com" class="btn btn-inv-outline">somos.niacl@gmail.com</a>
-        </div>
-        <div class="trust-row">
-          <div class="tr-item">Respuesta en menos de 24 horas</div>
-          <div class="tr-item">Cotización sin compromiso</div>
-          <div class="tr-item">Respaldo de Ingeniería Informática</div>
-        </div>
-      </div>
-      <div class="cta-right reveal">
-        <span class="label inv" style="margin-bottom:16px">Cuéntanos tu proyecto</span>
-
-        <form id="niaContactForm" class="contact-form" action="https://formspree.io/f/mwvgvlvg" method="POST" novalidate>
-          <!-- Honeypot anti-spam: invisible para personas, los bots lo completan -->
-          <div class="hp-field" aria-hidden="true">
-            <label for="cfHoneypot">No completar este campo</label>
-            <input type="text" id="cfHoneypot" name="_gotcha" tabindex="-1" autocomplete="off">
-          </div>
-          <div class="cf-row">
-            <div class="cf-field">
-              <label for="cfName">Nombre</label>
-              <input type="text" id="cfName" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
-            </div>
-            <div class="cf-field">
-              <label for="cfBiz">Negocio</label>
-              <input type="text" id="cfBiz" name="negocio" placeholder="Nombre de tu negocio" autocomplete="organization">
-            </div>
-          </div>
-          <div class="cf-row">
-            <div class="cf-field">
-              <label for="cfContact">Correo o WhatsApp</label>
-              <input type="text" id="cfContact" name="contacto" placeholder="tucorreo@mail.com o +56 9 1234 5678" autocomplete="email" required>
-            </div>
-            <div class="cf-field">
-              <label for="cfBudget">Presupuesto</label>
-              <select id="cfBudget" name="presupuesto">
-                <option value="">Aún no lo sé</option>
-                <option>Hasta $150.000</option>
-                <option>$150.000 – $400.000</option>
-                <option>$400.000 – $800.000</option>
-                <option>Más de $800.000</option>
-              </select>
-            </div>
-          </div>
-          <div class="cf-field">
-            <label for="cfMsg">Cuéntanos qué necesitas</label>
-            <textarea id="cfMsg" name="mensaje" placeholder="Ej: Necesito una landing page para mi cafetería, con menú y botón de WhatsApp." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-inv cf-submit magnetic">Enviar solicitud →</button>
-          <div class="cf-error" id="cfError">Algo salió mal. Escríbenos directo por WhatsApp o correo.</div>
-          <p class="cf-note">Respondemos en menos de 24 horas.</p>
-        </form>
-
-        <div class="cf-success" id="cfSuccess">
-          <div class="cf-check">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d4a5a0" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
-          </div>
-          <h3 class="inv" style="color:rgba(250,249,247,.6);font-size:1.25rem;margin-bottom:8px">¡Solicitud enviada!</h3>
-          <p style="color:rgba(250,249,247,.5);font-size:.86rem">Te responderemos por correo o WhatsApp en menos de 24 horas.</p>
-        </div>
-
-        <div class="cta-contact" style="margin-top:26px">
-          <a href="https://wa.me/56931839321" target="_blank" class="cc-item" style="text-decoration:none">
-            <div class="cc-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:16px;height:16px;color:#d4a5a0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.528 5.854L0 24l6.335-1.617C8.024 23.43 9.966 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.883 0-3.636-.497-5.15-1.361l-.369-.219-3.759.959.991-3.661-.24-.38C2.47 15.707 2 13.916 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-            </div>
-            <div>
-              <div class="cc-lbl">WhatsApp</div>
-              <div class="cc-val">+56 9 3183 9321</div>
-            </div>
-          </a>
-          <a href="mailto:somos.niacl@gmail.com" class="cc-item" style="text-decoration:none">
-            <div class="cc-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="width:16px;height:16px;color:#d4a5a0"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </div>
-            <div>
-              <div class="cc-lbl">Correo</div>
-              <div class="cc-val">somos.niacl@gmail.com</div>
-            </div>
-          </a>
-        </div>
-      </div>
+<!-- ================= SERVICES ================= -->
+<section id="services" class="section section-border services">
+  <div class="wrap">
+    <div class="section-label"><span class="idx">[03]</span><span class="line"></span><span>// SERVICIOS</span></div>
+    <div class="section-head-row">
+      <h2 class="h-huge">De la visión<br>a la victoria</h2>
+      <p>Vision to Victory™ — cada proyecto es un sistema de ventas, no solo una web bonita.</p>
     </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <div class="foot-logo">
-          <svg width="22" height="22" viewBox="0 0 52 52" fill="none" aria-hidden="true">
-            <path d="M26,4 A22,22 0 1,1 8,37" stroke="#111010" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-            <circle cx="8" cy="37" r="4.5" fill="#d4a5a0"/>
-            <circle cx="26" cy="4" r="3" fill="#111010"/>
-          </svg>
-          <span class="wm">NIA<span class="dot">.</span>cl</span>
-        </div>
-        <p>Soluciones digitales para PYMEs chilenas. Webs rápidas, económicas y pensadas para vender.</p>
-        <div class="cb" style="display:inline-flex;align-items:center;gap:5px;background:var(--rose-faint);border:1px solid var(--rose-pale);color:var(--rose-deep);font-size:.58rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:20px;margin-top:14px">
-          <svg width="7" height="7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-          Joaquín Molina · Ing. Informático
-        </div>
-      </div>
-      <div class="foot-col">
-        <h5>Servicios</h5>
+    <div class="services-grid">
+      <div class="service-cell">
+        <div class="n">01</div>
+        <h3>Diseño &amp; Desarrollo</h3>
+        <p>Definimos el lenguaje visual del mañana para tu marca.</p>
         <ul>
-          <li><a href="#services">Landing Page</a></li>
-          <li><a href="#services">Web Corporativa</a></li>
-          <li><a href="#services">Tienda Online</a></li>
-          <li><a href="#services">Gestión de Redes</a></li>
-          <li><a href="#services">Mantenimiento</a></li>
+          <li><span class="b"></span>Diseño UI</li>
+          <li><span class="b"></span>Copywriting</li>
+          <li><span class="b"></span>Estrategia</li>
+          <li><span class="b"></span>Branding</li>
         </ul>
       </div>
-      <div class="foot-col">
-        <h5>Empresa</h5>
+      <div class="service-cell">
+        <div class="n">02</div>
+        <h3>Identidad de Marca</h3>
+        <p>Construimos marcas que la gente recuerda.</p>
         <ul>
-          <li><a href="#why">Por qué NIA.cl</a></li>
-          <li><a href="#process">Nuestro proceso</a></li>
+          <li><span class="b"></span>Logo</li>
+          <li><span class="b"></span>Tipografía</li>
+          <li><span class="b"></span>Color</li>
+          <li><span class="b"></span>Guidelines</li>
+        </ul>
+      </div>
+      <div class="service-cell">
+        <div class="n">03</div>
+        <h3>SEO &amp; Growth</h3>
+        <p>Aparece cuando tus clientes te buscan en Google.</p>
+        <ul>
+          <li><span class="b"></span>SEO técnico</li>
+          <li><span class="b"></span>Contenido</li>
+          <li><span class="b"></span>Analytics</li>
+          <li><span class="b"></span>Local SEO</li>
+        </ul>
+      </div>
+      <div class="service-cell">
+        <div class="n">04</div>
+        <h3>E-commerce</h3>
+        <p>Sitios de alto rendimiento con Webpay, Flow y MercadoPago.</p>
+        <ul>
+          <li><span class="b"></span>Webpay</li>
+          <li><span class="b"></span>Stock</li>
+          <li><span class="b"></span>Reportes</li>
+          <li><span class="b"></span>Capacitación</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing" class="section wrap">
+  <div class="section-label"><span class="idx">[04]</span><span class="line"></span><span>// PRECIOS</span></div>
+  <div class="section-head-row">
+    <h2 class="h-huge">Transparencia<br>total</h2>
+    <p>Sin sorpresas ni cobros ocultos. Elige el plan que se ajusta a tu negocio hoy.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="plan">
+      <div class="icon">⚡</div>
+      <h3>Landing Page</h3>
+      <p class="desc">Una página poderosa para capturar clientes y cerrar ventas rápido.</p>
+      <div class="price-wrap">
+        <span class="price-label">Desde</span>
+        <div class="price-row"><span class="price">$120.000</span><span class="cur">CLP</span></div>
+      </div>
+      <ul class="plan-list">
+        <li><span class="b"></span>Diseño 100% personalizado</li>
+        <li><span class="b"></span>Hero + llamada a la acción</li>
+        <li><span class="b"></span>Formulario de contacto activo</li>
+        <li><span class="b"></span>Botón WhatsApp flotante</li>
+        <li><span class="b"></span>Dominio .cl (1er año)</li>
+        <li><span class="b"></span>Entrega en 5–7 días</li>
+      </ul>
+      <a href="https://wa.me/56931839321?text=Hola%20NIA.cl!%20Quiero%20cotizar" target="_blank" rel="noreferrer" class="btn">Consultar por WhatsApp →</a>
+    </div>
+
+    <div class="plan featured">
+      <span class="plan-badge">Más popular</span>
+      <div class="icon">🌐</div>
+      <h3>Web Corporativa</h3>
+      <p class="desc">Presencia profesional completa con todo lo que tu empresa necesita.</p>
+      <div class="price-wrap">
+        <span class="price-label">Desde</span>
+        <div class="price-row"><span class="price">$250.000</span><span class="cur">CLP</span></div>
+      </div>
+      <ul class="plan-list">
+        <li><span class="b"></span>Todo del plan Landing</li>
+        <li><span class="b"></span>Hasta 5 páginas o secciones</li>
+        <li><span class="b"></span>Panel de administración</li>
+        <li><span class="b"></span>Blog o galería de productos</li>
+        <li><span class="b"></span>SEO básico configurado</li>
+        <li><span class="b"></span>Correos @tudominio.cl</li>
+      </ul>
+      <a href="https://wa.me/56931839321?text=Hola%20NIA.cl!%20Quiero%20cotizar" target="_blank" rel="noreferrer" class="btn">Consultar por WhatsApp →</a>
+    </div>
+
+    <div class="plan">
+      <div class="icon">🛍️</div>
+      <h3>Tienda Online</h3>
+      <p class="desc">E-commerce completo con pagos online, stock e integración Webpay.</p>
+      <div class="price-wrap">
+        <span class="price-label">Desde</span>
+        <div class="price-row"><span class="price">$490.000</span><span class="cur">CLP</span></div>
+      </div>
+      <ul class="plan-list">
+        <li><span class="b"></span>Todo del plan Corporativo</li>
+        <li><span class="b"></span>Webpay / Flow / MercadoPago</li>
+        <li><span class="b"></span>Gestión de stock y pedidos</li>
+        <li><span class="b"></span>Catálogo ilimitado</li>
+        <li><span class="b"></span>Panel de ventas y reportes</li>
+        <li><span class="b"></span>Capacitación (2 horas)</li>
+      </ul>
+      <a href="https://wa.me/56931839321?text=Hola%20NIA.cl!%20Quiero%20cotizar" target="_blank" rel="noreferrer" class="btn">Consultar por WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process" class="section section-border wrap">
+  <div class="section-label"><span class="idx">[05]</span><span class="line"></span><span>// NUESTRO MÉTODO</span></div>
+  <div class="section-head-row">
+    <h2 class="h-huge">Cómo<br>trabajamos</h2>
+    <p>Un proceso transparente de 6 pasos para que sepas exactamente qué está pasando en cada momento.</p>
+  </div>
+  <div class="process-grid">
+    <div class="process-cell"><div class="step">Paso 01</div><h3>Reunión de diagnóstico</h3><p>Escuchamos tu negocio y detectamos qué solución digital te va a generar mayor retorno.</p></div>
+    <div class="process-cell"><div class="step">Paso 02</div><h3>Definición técnica</h3><p>Documentamos exactamente qué se va a construir. Sin letra chica ni sorpresas.</p></div>
+    <div class="process-cell"><div class="step">Paso 03</div><h3>Presupuesto transparente</h3><p>Propuesta con precio fijo, plazo y desglose de cada ítem. Sin costos de último momento.</p></div>
+    <div class="process-cell"><div class="step">Paso 04</div><h3>Kickoff y desarrollo</h3><p>Iniciamos con 50% de anticipo. Update de progreso a mitad del proyecto.</p></div>
+    <div class="process-cell"><div class="step">Paso 05</div><h3>Primera entrega</h3><p>Revisa el avance real antes del lanzamiento. Hasta 2 rondas de cambios incluidas.</p></div>
+    <div class="process-cell"><div class="step">Paso 06</div><h3>Entrega final</h3><p>QA completo, testing de pasarelas y publicación. 30 días de soporte post-lanzamiento.</p></div>
+  </div>
+</section>
+
+<!-- ================= PORTFOLIO ================= -->
+<section id="portfolio" class="section section-border wrap">
+  <div class="section-label"><span class="idx">[06]</span><span class="line"></span><span>// PORTAFOLIO</span></div>
+  <h2 class="h-huge" style="margin-top:40px;">Proyectos <span style="color:var(--muted-foreground);">(3)</span></h2>
+  <div class="portfolio-list">
+    <a href="https://solucionesnia.netlify.app/portfolio/saint-henry" target="_blank" rel="noreferrer" class="portfolio-row">
+      <span class="idx">(01)</span>
+      <img src="img/sainth.png" alt="Saint Henry School" class="portfolio-thumb">
+      <h3>Saint Henry School</h3>
+      <span class="tag">Landing informativa · Formulario de contacto</span>
+      <span class="cta">Ver en vivo →</span>
+    </a>
+    <a href="https://psicoantoniaherrera.netlify.app/" target="_blank" rel="noreferrer" class="portfolio-row">
+      <span class="idx">(02)</span>
+      <img src="img/ah-logo.png" alt="Antonia Herrera Psicóloga" class="portfolio-thumb">
+      <h3>Antonia Herrera Psicóloga</h3>
+      <span class="tag">Landing profesional · Psicología</span>
+      <span class="cta">Ver en vivo →</span>
+    </a>
+    <a href="https://asbarberia.netlify.app/" target="_blank" rel="noreferrer" class="portfolio-row">
+      <span class="idx">(03)</span>
+      <img src="img/as-logo.png" alt="Barbería As" class="portfolio-thumb">
+      <h3>Barbería As</h3>
+      <span class="tag">Catálogo de servicios · Agenda de horas</span>
+      <span class="cta">Ver en vivo →</span>
+    </a>
+    <a href="https://wa.me/56931839321?text=Hola%20NIA.cl!%20Quiero%20cotizar" target="_blank" rel="noreferrer" class="portfolio-row muted">
+      <span class="idx">(＋)</span>
+      <h3>Tu proyecto aquí</h3>
+      <span class="cta">Conversemos →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="section section-border why grain">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="section-label"><span class="idx">[07]</span><span class="line"></span><span>// POR QUÉ NIA.CL</span></div>
+    <div class="section-head-row why-head">
+      <h2 class="h-huge">Nuestro<br>diferencial</h2>
+      <div class="founder-chip">
+        <div class="avatar">JM</div>
+        <div>
+          <div class="name">Joaquín Molina</div>
+          <div class="role">Ing. Informático · Fundador</div>
+        </div>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="n">01</div><h3>Respaldo de un Ingeniero Informático</h3><p>Código limpio, hosting estable y arquitectura escalable. Ingeniería aplicada a tu negocio.</p></div>
+      <div class="why-card"><div class="n">02</div><h3>El dominio y la web son 100% tuyos</h3><p>Te entregamos todos los accesos desde el primer día. Si cambias de proveedor, te llevas todo.</p></div>
+      <div class="why-card"><div class="n">03</div><h3>Resultados, no tecnicismos</h3><p>Explicamos cada decisión en lenguaje simple. Tú decides con información clara, sin jerga.</p></div>
+      <div class="why-card"><div class="n">04</div><h3>Plazos reales y comunicación directa</h3><p>Nada de "estamos en eso". Te informamos el estado del proyecto por WhatsApp o correo.</p></div>
+      <div class="why-card"><div class="n">05</div><h3>Especialistas en el mercado chileno</h3><p>Webpay, Flow, MercadoPago. Cumplimos normativa local y usamos servidores de baja latencia.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" class="section section-border wrap">
+  <div class="faq-section">
+    <div class="faq-side">
+      <div class="section-label"><span class="idx">[08]</span><span class="line"></span><span>// FAQ</span></div>
+      <h2>¿Tienes dudas?</h2>
+      <p>Lo que todo dueño de PYME nos pregunta antes de dar el paso.</p>
+      <a href="https://wa.me/56931839321?text=Hola%20NIA.cl!%20Quiero%20cotizar" target="_blank" rel="noreferrer" class="btn btn-outline">¿Otra duda? Escríbenos →</a>
+    </div>
+    <div class="faq-main">
+      <div class="faq-list" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q"><span class="txt">¿Tengo que pagar mensualmente?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>No necesariamente. El desarrollo se paga una sola vez. Lo único con costo anual es el hosting (~$50.000–80.000/año) y el dominio (~$12.000/año).</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="txt">¿Cómo acepto pagos con tarjeta en Chile?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Integramos Webpay Plus (Transbank), Flow o MercadoPago. Todos permiten recibir pagos con tarjeta de crédito, débito y prepago.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="txt">¿Cuánto demora en estar lista mi web?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Landing Page: 5–7 días hábiles. Web Corporativa: 7–10 días. Tienda Online: 10–15 días según cantidad de productos.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="txt">¿La web queda a mi nombre o al de NIA?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Todo queda 100% a tu nombre. Dominio, hosting y accesos. La propiedad es completamente tuya desde el primer día.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="txt">¿Puedo actualizar la web yo mismo después?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Sí. Desarrollamos con panel de administración fácil de usar. Además incluimos capacitación básica en todos los planes.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span class="txt">¿Emiten factura electrónica?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Sí, emitimos boleta o factura electrónica por todos nuestros servicios.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta section-border">
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="wrap cta-inner">
+    <div class="eyebrow">// EMPIEZA HOY</div>
+    <h2>Llevemos tu <br>PYME al mundo <br><span class="accent">digital.</span></h2>
+    <div class="cta-actions">
+      <a href="https://wa.me/56931839321?text=Hola%20NIA.cl!%20Quiero%20cotizar" target="_blank" rel="noreferrer" class="btn btn-primary btn-xl">Cotizar por WhatsApp →</a>
+      <a href="mailto:somos.niacl@gmail.com" class="btn btn-outline btn-xl">somos.niacl@gmail.com</a>
+      <div class="cta-note">Respuesta en menos de 24 horas · Sin compromiso</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-wordmark">
+          <img src="img/nia-logo.png" alt="Logo NIA">
+          <span>NIA<sup>®</sup></span>
+        </div>
+        <p>Construimos experiencias digitales para PYMEs que quieren vender más y verse profesionales.</p>
+      </div>
+      <div class="footer-col">
+        <div class="h">Menú</div>
+        <ul>
+          <li><a href="#services">Servicios</a></li>
+          <li><a href="#pricing">Precios</a></li>
+          <li><a href="#process">Proceso</a></li>
           <li><a href="#portfolio">Portafolio</a></li>
-          <li><a href="#faq">Preguntas frecuentes</a></li>
         </ul>
       </div>
-      <div class="foot-col">
-        <h5>Contacto</h5>
+      <div class="footer-col">
+        <div class="h">Contacto</div>
         <ul>
-          <li><a href="https://wa.me/56931839321" target="_blank">+56 9 3183 9321</a></li>
-          <li><a href="mailto:somos.niacl@gmail.com">somos.niacl@gmail.com</a></li>
-          <li><a href="https://instagram.com/n1a.cl" target="_blank">@n1a.cl</a></li>
-          <li><a href="#">Santiago, Chile</a></li>
+          <li><a href="https://wa.me/56931839321?text=Hola%20NIA.cl!%20Quiero%20cotizar" target="_blank" rel="noreferrer">WhatsApp</a></li>
+          <li><a href="mailto:somos.niacl@gmail.com">Correo</a></li>
+          <li class="muted">Santiago, Chile</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="h">Legal</div>
+        <ul>
+          <li class="muted">© 2023–2026 NIA.cl</li>
+          <li class="muted">Todos los derechos reservados</li>
         </ul>
       </div>
     </div>
-    <div class="foot-bot">
-      <p>© 2026 NIA.cl | Todos los derechos reservados</p>
-      <p>Hecho con precisión en Chile · Joaquín Molina, Ingeniero Informático</p>
+    <div class="footer-bottom">
+      <span>Basado en Santiago, Chile</span>
+      <span>CreamosExperienciasDigitales</span>
     </div>
   </div>
 </footer>
 
-<!-- WhatsApp Float -->
-<a href="https://wa.me/56931839321?text=Hola%20NIA.cl!%20Quiero%20cotizar%20una%20web" target="_blank" class="wa" aria-label="Contactar por WhatsApp">
-  <span class="wa-tip">¡Cotiza gratis!</span>
-  <svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.528 5.854L0 24l6.335-1.617C8.024 23.43 9.966 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.883 0-3.636-.497-5.15-1.361l-.369-.219-3.759.959.991-3.661-.24-.38C2.47 15.707 2 13.916 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+<!-- ================= WHATSAPP FLOAT ================= -->
+<a class="wa-float" href="https://wa.me/56931839321?text=Hola%20NIA.cl!%20Quiero%20cotizar" target="_blank" rel="noreferrer" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.12-2.9-6.99A9.82 9.82 0 0 0 12.04 2m0 1.8a8.1 8.1 0 0 1 8.1 8.1c0 4.47-3.63 8.1-8.1 8.1a8.05 8.05 0 0 1-4.11-1.12l-.29-.17-3.11.82.83-3.03-.19-.31a8.06 8.06 0 0 1-1.23-4.29c0-4.47 3.63-8.1 8.1-8.1m-4.16 3.7c-.16 0-.42.06-.64.3-.22.24-.85.84-.85 2.04 0 1.2.87 2.36.99 2.52.12.16 1.7 2.6 4.14 3.63 2.03.86 2.45.7 2.89.65.44-.05 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.32-.75-1.8-.2-.47-.4-.4-.55-.41z"/></svg>
 </a>
 
-<script src="js/loader.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/form.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
