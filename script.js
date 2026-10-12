@@ -230,8 +230,8 @@ function setupPortfolioThumbs() {
 /* ---------- Ticker de texto (marquee) ---------- */
 function buildTicker() {
   const items = [
-    "Webs a medida", "Webpay & Flow", "SEO incluido", "Entrega en 7 días",
-    "Dominio 100% tuyo", "Sin letra chica", "Ingeniería Informática", "Santiago, Chile",
+    "Webs a medida", "Webpay & Flow", "SEO básico", "Entrega en 5–7 días",
+    "Web 100% tuya", "Sin letra chica", "Ingeniería Informática", "Santiago, Chile",
   ];
   const track = document.getElementById("tickerTrack");
   if (!track) return;
