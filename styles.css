@@ -422,7 +422,7 @@ body.hero-in .hero-cta { opacity: 1; transform: none; transition-delay: 0.48s; }
 /* ==========================================================================
    Generic section spacing
    ========================================================================== */
-.section { padding: 96px 0; }
+.section { padding-block: 96px; }
 .section-border { border-top: 1px solid var(--border); }
 .section-head-row {
   margin-top: 40px;
@@ -839,3 +839,15 @@ body.hero-in .hero-cta { opacity: 1; transform: none; transition-delay: 0.48s; }
   }
   .plan, .why-card, .glow, .btn, .portfolio-thumb { transition: none !important; }
 }
+
+/* oferta de temporada */
+[data-season][hidden] { display: none !important; }
+.vitrina { margin-top: 40px; display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
+@media (min-width: 900px) { .vitrina { grid-template-columns: 7fr 5fr; } }
+.vitrina-lead { margin-top: 24px; font-size: 18px; max-width: 34rem; color: var(--muted-foreground); }
+.vitrina-card { border: 1px solid var(--border-solid); border-radius: 24px; padding: 32px; background: var(--card); }
+.vitrina-card .price-row { display: flex; align-items: baseline; gap: 8px; }
+.vitrina-card .cur { font-size: 14px; color: var(--muted-foreground); }
+.vitrina-card .price { font-size: 48px; font-weight: 900; letter-spacing: -0.03em; }
+.vitrina-guarantee { margin: 24px 0; font-weight: 600; }
+.vitrina-terms { margin-top: 16px; font-size: 13px; color: var(--muted-foreground); }

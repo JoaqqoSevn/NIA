@@ -20,7 +20,21 @@ document.addEventListener("DOMContentLoaded", () => {
   setupParallaxGlow();
   setupPortfolioThumbs();
   setupRipple();
+  setupSeason();
 });
+
+/* ---------- Oferta de temporada: Navidad hasta el 11/12, luego Verano ---------- */
+const NAVIDAD_CUTOFF = Date.parse("2026-12-11T23:59:59-03:00");
+function seasonFor(date) {
+  return date.getTime() > NAVIDAD_CUTOFF ? "verano" : "navidad";
+}
+
+function setupSeason() {
+  const season = seasonFor(new Date());
+  document.querySelectorAll("[data-season]").forEach(el => {
+    el.hidden = el.dataset.season !== season;
+  });
+}
 
 /* ---------- Pantalla de carga con logo NIA ---------- */
 function setupLoader() {
