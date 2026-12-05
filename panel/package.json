@@ -1,0 +1,10 @@
+{
+  "name": "nia-panel",
+  "private": true,
+  "type": "module",
+  "description": "Panel de administración de negocio de NIA (pedidos, productos, caja, clientes y reportes).",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "coverage": "node --test --experimental-test-coverage \"tests/*.test.js\""
+  }
+}
