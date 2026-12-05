@@ -1,263 +1,398 @@
 <!doctype html>
-<html lang="es" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NIA.cl: páginas web para PYMEs en Santiago</title>
-<meta name="description" content="Estudio en Santiago que hace landing pages, webs corporativas y tiendas online para PYMEs, con precio fijo y la web a tu nombre.">
+<title>NIA.cl · Páginas web que hacen vender a tu PYME</title>
+<meta name="description" content="Estudio web en Santiago. Landing pages desde $119.990, Vitrinas, webs corporativas, tiendas online y paneles de pedidos para PYMEs. Precio fijo, plazo por escrito y la web a tu nombre.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="NIA.cl: páginas web para PYMEs en Santiago">
+<meta property="og:title" content="NIA.cl · Páginas web que hacen vender a tu PYME">
 <meta property="og:description" content="Landing desde $119.990, lista en 5 a 7 días hábiles. Cotiza por WhatsApp.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/nia-logo-96.png" type="image/png">
-<meta name="theme-color" content="#f7f3ee">
-<!-- <link rel="canonical" href="https://nia.cl/"> cuando el dominio apunte a esta web -->
-<meta name="site-kind" content="other">
-<meta name="page-type" content="service">
+<meta name="theme-color" content="#111010">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #f7f3ee; --p-surface: #eae7e2; --p-ink: #1b1918; --p-muted: #666360;
-  --p-accent: #dd5a63; --p-accent-ink: #111111; --p-action: #dd5a63; --p-action-ink: #111111;
-  --p-inv-bg: #1b1918; --p-inv-surface: #282524; --p-inv-ink: #f7f3ee; --p-inv-muted: #9b9894;
-  --p-inv-accent: #dd5a63; --p-inv-accent-ink: #111111; --p-inv-action: #dd5a63; --p-inv-action-ink: #111111;
-  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
-  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.042em;
-  --ly-scale: 0.98;
-}
-</style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
-<style>@media (min-width: 640px) { .phone-only { display: none; } } @media (max-width: 639px) { .desk-only { display: none; } }</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/nia.css">
+<link rel="preload" as="image" href="assets/img/sainthenry-1280.webp">
+<script>
+  document.documentElement.classList.add("js");
+  // si el script principal no carga, el contenido se muestra igual
+  setTimeout(function () {
+    if (document.documentElement.classList.contains("nia-ready")) return;
+    document.querySelectorAll("[data-reveal], .step, .hero").forEach(function (el) { el.classList.add("is-in"); });
+  }, 2500);
+</script>
 </head>
 <body>
-<!-- kind: service (estudio web para PYMEs). deal: hero split, nav-centre, footer-columns, close-type,
-     rhythm space, buttons block, mark: el logo propio de NIA (reemplaza el initial asignado); colores de la
-     marca (crema, tinta casi negra, coral del logo) vía start.mjs brand; tipografía schibsted;
-     momento photo-chapters en #trabajos (picture-develops se dejó fuera: la página tiene 7 secciones). -->
-<header class="nav nav--centre">
+<a class="skip" href="#trabajos">Ir al contenido</a>
+
+<header class="nav">
   <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Ir al contenido</a>
-    <a class="nav__logo" href="#top"><img src="assets/img/nia-logo-96.png" alt="" width="24" height="24">NIA.cl</a>
+    <a class="nav__logo" href="#top" aria-label="NIA.cl, inicio"><img src="assets/img/nia-logo-96.png" alt="" width="34" height="34">NIA.cl</a>
     <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item"><a class="nav__link" href="#trabajos">Trabajos</a></div>
-      <div class="nav__item"><a class="nav__link" href="#precios">Precios</a></div>
-      <div class="nav__item"><a class="nav__link" href="#vitrina">Vitrina</a></div>
-      <div class="nav__item"><a class="nav__link" href="#proceso">Proceso</a></div>
-      <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#precios">Precios</a>
+      <a href="#vitrina">Vitrina</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Abrir menú">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
+    <a class="btn" href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker" style="color: var(--ink)" data-season="navidad"><span class="dot" aria-hidden="true"></span>Vitrina de Navidad hasta el viernes 11</p>
-        <p class="hero__kicker" style="color: var(--ink)" data-season="verano" hidden><span class="dot" aria-hidden="true"></span>Vitrina de Verano en 7 días hábiles</p>
-        <h1 id="hero-h">Páginas web para PYMEs en Santiago</h1>
-        <p class="hero__lead">Tus clientes ven tus precios y te escriben por WhatsApp. Landing desde $119.990, lista en 5 a 7 días hábiles.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener">Cotizar por WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#precios">Ver precios</a>
+  <!-- HERO: habla de NIA; a la derecha rotan los sitios que NIA ya publicó -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero__grid">
+      <div>
+        <a class="pill" href="#vitrina" data-hero style="--d: 0ms" data-season="navidad"><span class="pill__dot" aria-hidden="true"></span>Vitrina de Navidad: pide la tuya hasta el viernes 11</a>
+        <a class="pill" href="#vitrina" data-hero style="--d: 0ms" data-season="verano" hidden><span class="pill__dot" aria-hidden="true"></span>Vitrina de Verano: publicada en 7 días hábiles</a>
+        <h1 id="hero-h"><span data-words>Páginas web que hacen</span> <span class="mark"><span data-words>vender</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 10"/></svg></span> <span data-words>a tu PYME</span></h1>
+        <p class="hero__lead" data-hero style="--d: 650ms">Somos <strong>NIA</strong>, un estudio web en Santiago. Tus clientes ven lo que vendes, tus precios y te escriben por WhatsApp con un toque. <strong>Precio fijo, plazo por escrito y la web a tu nombre.</strong></p>
+        <div class="hero__cta" data-hero style="--d: 780ms">
+          <a class="btn btn--lg" href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener">
+            <img class="wa" src="assets/icons/whatsapp.svg" alt="" width="20" height="20">Cotizar por WhatsApp
+          </a>
+          <a class="btn btn--lg btn--ghost" href="#precios">Ver todos los precios<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
+        <dl class="hero__facts" data-hero style="--d: 900ms">
+          <div><dt>Landing desde</dt><dd>$119.990</dd></div>
+          <div><dt>Lista en</dt><dd>5 a 7 días</dd></div>
+          <div><dt>Te respondemos en</dt><dd>menos de 24 h</dd></div>
+        </dl>
       </div>
-      <div class="hero__media span-6 start-7">
-        <img src="assets/img/zurys-portada-628.webp" srcset="assets/img/zurys-portada-628.webp 628w, assets/img/zurys-portada-1256.webp 1256w" sizes="(max-width: 639px) 100vw, 628px" width="628" height="716" alt="Portada de zurys.cl, la tienda online de la pastelería Zurys en Maipú, hecha por NIA" style="--ly-pos: 50% 40%" fetchpriority="high" data-source="client" data-subject="trabajo: zurys.cl">
-        <div class="ly-float">
-          <div class="ly-float__row"><span class="ly-live">En línea</span><span>zurys.cl</span></div>
-          <div class="ly-float__title">Tienda online de una pastelería en Maipú</div>
-        </div>
-      </div>
-    </div></div>
-  </section>
 
-  <!-- photo-chapters: el portafolio, una página real por capítulo (el porqué: cuatro proyectos en el espacio de uno) -->
-  <section class="section" id="trabajos" data-moment="photo-chapters" aria-labelledby="trabajos-h">
-    <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="trabajos-h">Páginas de NIA que ya están en línea</h2><p>Cuatro proyectos reales, desde una tienda con pedidos online hasta una landing para agendar horas.</p></div>
-      <ol class="mo-ph__list">
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/zurys-catalogo-1280.webp" srcset="assets/img/zurys-catalogo-1280.webp 1280w, assets/img/zurys-catalogo-2400.webp 2400w" sizes="(max-width: 639px) 800px, (max-width: 1440px) 100vw, 1280px" width="2400" height="1500" alt="Catálogo de tortas de zurys.cl con filtros por tipo y precios desde" data-source="client" data-subject="trabajo: zurys.cl"></figure>
-          <h3>Zurys, tienda online en Maipú</h3>
-          <p>Catálogo de más de 20 tortas con precios y pedidos desde el celular, junto a la carta del café.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/sainthenry-1280.webp" srcset="assets/img/sainthenry-1280.webp 1280w, assets/img/sainthenry-2400.webp 2400w" sizes="(max-width: 639px) 800px, (max-width: 1440px) 100vw, 1280px" width="2400" height="1500" alt="Portada de sainthenryschool.cl, el sitio del colegio Saint Henry School" data-source="client" data-subject="trabajo: sainthenryschool.cl"></figure>
-          <h3>Saint Henry School, sitio de colegio</h3>
-          <p>Información para nuevas familias, convivencia y documentos, con un botón para pedir información.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/antonia-1280.webp" srcset="assets/img/antonia-1280.webp 1280w, assets/img/antonia-2400.webp 2400w" sizes="(max-width: 639px) 800px, (max-width: 1440px) 100vw, 1280px" width="2400" height="1500" alt="Portada del sitio de Antonia Herrera, psicóloga infanto-juvenil, con el botón para agendar una sesión" data-source="client" data-subject="trabajo: sitio de Antonia Herrera"></figure>
-          <h3>Antonia Herrera, psicóloga infanto-juvenil</h3>
-          <p>Una landing para agendar sesiones online, con sus especialidades y las preguntas frecuentes.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/barberia-1280.webp" srcset="assets/img/barberia-1280.webp 1280w, assets/img/barberia-2400.webp 2400w" sizes="(max-width: 639px) 800px, (max-width: 1440px) 100vw, 1280px" width="2400" height="1500" alt="Portada del sitio de El As Barbería en Ñuñoa, con el botón para reservar hora" data-source="client" data-subject="trabajo: sitio de El As Barbería"></figure>
-          <h3>El As Barbería, Ñuñoa</h3>
-          <p>La carta de servicios y un botón para reservar hora, hecha para leerse en el celular.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section section--pricing" id="precios" style="--hm: 2" aria-labelledby="precios-h">
-    <div class="wrap">
-      <div class="grid grid--top fill">
-        <div class="span-5 stack-6">
-          <div class="section-head">
-            <h2 id="precios-h">Precios de páginas web</h2>
-            <p>Precio fijo y plazo por escrito antes de partir. Pagas el 50% al inicio y el 50% al publicar.</p>
+      <div data-hero style="--d: 400ms">
+        <div class="show" data-show>
+          <div class="browser">
+            <div class="browser__bar">
+              <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="browser__url"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 5V4a3 3 0 0 1 6 0v1h.5A.5.5 0 0 1 10 5.5v5a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-5A.5.5 0 0 1 2.5 5H3zm1.2 0h3.6V4a1.8 1.8 0 0 0-3.6 0v1z" fill="currentColor"/></svg><span data-url>sainthenryschool.cl</span></span>
+            </div>
+            <div class="browser__screen">
+              <img class="is-on" src="assets/img/sainthenry-1280.webp" width="1280" height="800" alt="Sitio de Saint Henry School hecho por NIA" fetchpriority="high">
+              <img src="assets/img/antonia-1280.webp" width="1280" height="800" alt="Sitio de la psicóloga Antonia Herrera hecho por NIA" loading="lazy">
+              <img src="assets/img/zurys-catalogo-1280.webp" width="1280" height="800" alt="Tienda online de la pastelería Zurys hecha por NIA" loading="lazy">
+            </div>
           </div>
-          <ul class="rows">
-            <li><span class="rows__name">Landing Page</span><p>Tus servicios, botón de WhatsApp y formulario. Lista en 5 a 7 días hábiles.</p><span class="rows__value">desde $119.990</span></li>
-            <li><span class="rows__name">Web Corporativa</span><p>Hasta 5 secciones, panel para editar y SEO básico. 7 a 10 días hábiles.</p><span class="rows__value">desde $249.990</span></li>
-            <li><span class="rows__name">Tienda Online</span><p>Pagos con Webpay, Flow o MercadoPago, stock y pedidos. 10 a 15 días hábiles.</p><span class="rows__value">desde $489.990</span></li>
-          </ul>
-          <p><a class="link" href="#vitrina">Ver la Vitrina de $169.990</a></p>
+          <div class="phone" aria-hidden="true">
+            <div class="phone__screen">
+              <img class="is-on" src="assets/img/sainthenry-movil.webp" width="390" height="780" alt="">
+              <img src="assets/img/antonia-movil.webp" width="780" height="1560" alt="" loading="lazy">
+              <img src="assets/img/zurys-movil.webp" width="390" height="780" alt="" loading="lazy">
+            </div>
+          </div>
+          <div class="chat" aria-hidden="true">
+            <img src="assets/icons/whatsapp.svg" alt="" width="36" height="36">
+            <div><b>Nuevo mensaje · desde tu web</b>Hola, vi sus precios en la página y quiero encargar 🙌</div>
+          </div>
         </div>
-        <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" src="assets/img/barberia-carta-628.webp" srcset="assets/img/barberia-carta-628.webp 628w, assets/img/barberia-carta-1256.webp 1256w" sizes="(max-width: 639px) 600px, 628px" width="1256" height="1570" alt="Carta de servicios con precios en el sitio de El As Barbería" loading="lazy" decoding="async" data-source="client" data-subject="trabajo: carta de servicios">
+        <div class="show__tabs" role="tablist" aria-label="Sitios hechos por NIA">
+          <button class="show__tab is-on" type="button" role="tab" aria-selected="true" data-url="sainthenryschool.cl">Saint Henry School</button>
+          <button class="show__tab" type="button" role="tab" aria-selected="false" data-url="psicoantoniaherrera.netlify.app">Antonia Herrera</button>
+          <button class="show__tab" type="button" role="tab" aria-selected="false" data-url="zurys.cl">Zurys</button>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--pricing" id="vitrina" style="--hm: 2" aria-labelledby="vitrina-h">
+  <div class="marquee" aria-label="Servicios de NIA">
+    <div class="marquee__track">
+      <ul><li>Landing pages</li><li>Vitrinas para Navidad</li><li>Webs corporativas</li><li>Tiendas online con Webpay</li><li>Paneles de pedidos</li><li>WhatsApp que responde</li><li>Ficha en Google Maps</li></ul>
+      <ul aria-hidden="true"><li>Landing pages</li><li>Vitrinas para Navidad</li><li>Webs corporativas</li><li>Tiendas online con Webpay</li><li>Paneles de pedidos</li><li>WhatsApp que responde</li><li>Ficha en Google Maps</li></ul>
+    </div>
+  </div>
+
+  <!-- TRABAJOS: cada tarjeta lleva al sitio real -->
+  <section class="sec sec--cream" id="trabajos" aria-labelledby="trabajos-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="vitrina-h"><span data-season="navidad">Vitrina de Navidad</span><span data-season="verano" hidden>Vitrina de Verano</span></h2>
-        <p>Tu página con hasta 20 productos o servicios, mapa, horarios y QR. Dominio y hosting aparte.</p>
+      <div class="sec-head sec-head--row">
+        <div style="display: grid; gap: 1.1rem">
+          <span class="eyebrow" data-reveal>Trabajos</span>
+          <h2 id="trabajos-h" data-reveal style="--d: 80ms">Sitios reales, <span class="hl">en línea hoy</span>. Entra y pruébalos.</h2>
+        </div>
+        <p data-reveal style="--d: 160ms">Desde una tienda con pedidos online hasta una landing para agendar horas. Haz clic y visita cada página.</p>
       </div>
-      <div class="grid ic-points-row">
-        <div class="span-4 stack-2"><img class="ic ic-32" src="assets/icons/whatsapp.svg" alt="" width="32" height="32"><p class="ic-point__title">Botón de WhatsApp en la página</p><p class="ic-point__text">Te escriben con un toque.</p></div>
-        <div class="span-4 stack-2"><img class="ic ic-32 ic-tall" src="assets/icons/google-maps.svg" alt="" width="22" height="32"><p class="ic-point__title">Ficha en Google y Maps</p><p class="ic-point__text">Apareces con dirección y horario.</p></div>
-        <div class="span-4 stack-2"><img class="ic ic-32" src="assets/icons/instagram-icon.svg" alt="" width="32" height="32"><p class="ic-point__title">3 publicaciones para Instagram</p><p class="ic-point__text">Para anunciar tu página.</p></div>
-      </div>
-      <div class="frame frame--photo phone-only" style="--ratio: 64%"><img class="frame__img" src="assets/img/zurys-botones-390.webp" width="390" height="250" alt="Botones para encargar y llegar en el sitio de Zurys, en el celular" loading="lazy" decoding="async" data-source="client" data-subject="trabajo: botones en el celular"></div>
-      <div class="grid">
-        <article class="card card--plan m-nolift span-6">
-          <h3>Vitrina en un pago</h3>
-                    <div class="price"><span class="t-stat">$169.990</span></div>
-          <ul class="checks">
-            <li>50% al partir y 50% al publicar</li>
-            <li>Publicada en 7 días hábiles desde tu material, o no pagas el saldo</li>
-            <li data-season="navidad">Para Navidad, envía tu material hasta el viernes 11 de diciembre</li>
-            <li data-season="verano" hidden>Lista para la temporada de verano</li>
-          </ul>
-          <a class="btn btn--secondary" href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20quiero%20la%20Vitrina%20de%20pago%20%C3%BAnico" target="_blank" rel="noopener">Pedir la Vitrina</a>
+
+      <div class="works">
+        <a class="work work--big" href="https://zurys.cl/" target="_blank" rel="noopener" data-reveal>
+          <div class="work__media">
+            <img src="assets/img/zurys-catalogo-1280.webp" width="1280" height="800" alt="Catálogo de tortas de zurys.cl con precios" loading="lazy">
+            <div class="work__phone"><img src="assets/img/zurys-movil.webp" width="390" height="780" alt="" loading="lazy"></div>
+          </div>
+          <div class="work__body">
+            <div class="work__top"><span class="tag">Tienda online</span><span class="tag tag--ink">Maipú</span></div>
+            <h3>Zurys, pastelería y café</h3>
+            <p>Catálogo de más de 20 tortas con precios, pedidos desde el celular y la carta del café.</p>
+            <span class="work__go">Visitar <em>zurys.cl</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+
+        <a class="work work--side" href="https://sainthenryschool.cl/" target="_blank" rel="noopener" data-reveal style="--d: 120ms">
+          <div class="work__media">
+            <img src="assets/img/sainthenry-1280.webp" width="1280" height="800" alt="Portada de sainthenryschool.cl" loading="lazy">
+            <div class="work__phone"><img src="assets/img/sainthenry-movil.webp" width="390" height="780" alt="" loading="lazy"></div>
+          </div>
+          <div class="work__body">
+            <div class="work__top"><span class="tag">Web corporativa</span><span class="tag tag--ink">Colegio</span></div>
+            <h3>Saint Henry School</h3>
+            <p>Información para nuevas familias, convivencia escolar y documentos, con contacto directo.</p>
+            <span class="work__go">Visitar <em>sainthenryschool.cl</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+
+        <a class="work work--side" href="https://psicoantoniaherrera.netlify.app/" target="_blank" rel="noopener" data-reveal>
+          <div class="work__media">
+            <img src="assets/img/antonia-1280.webp" width="1280" height="800" alt="Portada del sitio de Antonia Herrera, psicóloga infanto-juvenil" loading="lazy">
+            <div class="work__phone"><img src="assets/img/antonia-movil.webp" width="780" height="1560" alt="" loading="lazy"></div>
+          </div>
+          <div class="work__body">
+            <div class="work__top"><span class="tag">Landing page</span><span class="tag tag--ink">Salud</span></div>
+            <h3>Antonia Herrera, psicóloga</h3>
+            <p>Landing para agendar sesiones online, con especialidades y preguntas frecuentes.</p>
+            <span class="work__go">Visitar <em>el sitio</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+
+        <!-- El As Barbería: asbarberia.netlify.app respondía error 500 el 05-12-2026; cuando vuelva a estar en línea, convertir este article en <a href> como los demás -->
+        <article class="work work--big" data-reveal style="--d: 120ms">
+          <div class="work__media">
+            <img src="assets/img/barberia-1280.webp" width="1280" height="800" alt="Portada del sitio de El As Barbería en Ñuñoa" loading="lazy">
+            <div class="work__phone"><img src="assets/img/barberia-movil.webp" width="390" height="780" alt="" loading="lazy"></div>
+          </div>
+          <div class="work__body">
+            <div class="work__top"><span class="tag">Landing page</span><span class="tag tag--ink">Ñuñoa</span></div>
+            <h3>El As Barbería</h3>
+            <p>La carta de servicios con precios y un botón para reservar hora, pensada para el celular.</p>
+          </div>
         </article>
-        <article class="card card--plan m-nolift is-featured span-6 start-7">
-          <h3>Vitrina mes a mes</h3>
-                    <div class="price"><span class="t-stat">$29.990</span><span class="t-small">y 12 cuotas de $19.990 (total $269.870)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIOS: todos los planes a la vista -->
+  <section class="sec" id="precios" aria-labelledby="precios-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Precios</span>
+        <h2 id="precios-h" data-reveal style="--d: 80ms">Precios claros, <span class="hl">sin letra chica</span></h2>
+        <p data-reveal style="--d: 160ms">Precio fijo y plazo por escrito antes de partir. Pagas el 50% al inicio y el 50% al publicar. El dominio y el hosting quedan a tu nombre.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan" data-reveal>
+          <h3>Landing Page</h3>
+          <p class="plan__for">Para mostrar tus servicios y recibir mensajes.</p>
+          <div class="plan__price"><small>desde</small><strong>$119.990</strong></div>
+          <ul class="checks">
+            <li>Una página con tus servicios</li>
+            <li>Botón de WhatsApp y formulario</li>
+            <li>Adaptada al celular</li>
+            <li>Lista en 5 a 7 días hábiles</li>
+          </ul>
+          <a class="btn btn--line btn--block" href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20quiero%20una%20Landing%20Page" target="_blank" rel="noopener">Quiero una landing</a>
+        </article>
+
+        <article class="plan plan--hot" data-reveal style="--d: 90ms">
+          <span class="plan__badge" data-season="navidad">Oferta de Navidad</span>
+          <span class="plan__badge" data-season="verano" hidden>Oferta de Verano</span>
+          <h3>Vitrina</h3>
+          <p class="plan__for">Tu catálogo con precios, listo para vender esta temporada.</p>
+          <div class="plan__price"><small>un pago o desde $29.990 mes a mes</small><strong>$169.990</strong></div>
+          <ul class="checks">
+            <li>Hasta 20 productos o servicios</li>
+            <li>Mapa, horarios y código QR</li>
+            <li>Ficha en Google y 3 posts para Instagram</li>
+            <li>Publicada en 7 días o no pagas el saldo</li>
+          </ul>
+          <a class="btn btn--block" href="#vitrina">Ver la Vitrina<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
+        <article class="plan" data-reveal style="--d: 180ms">
+          <h3>Web Corporativa</h3>
+          <p class="plan__for">Para empresas que necesitan presencia completa.</p>
+          <div class="plan__price"><small>desde</small><strong>$249.990</strong></div>
+          <ul class="checks">
+            <li>Hasta 5 secciones</li>
+            <li>Panel para editar tus textos</li>
+            <li>SEO básico para aparecer en Google</li>
+            <li>Lista en 7 a 10 días hábiles</li>
+          </ul>
+          <a class="btn btn--line btn--block" href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20quiero%20una%20Web%20Corporativa" target="_blank" rel="noopener">Quiero una web</a>
+        </article>
+
+        <article class="plan" data-reveal style="--d: 270ms">
+          <h3>Tienda Online</h3>
+          <p class="plan__for">Para vender y cobrar en línea, las 24 horas.</p>
+          <div class="plan__price"><small>desde</small><strong>$489.990</strong></div>
+          <ul class="checks">
+            <li>Pagos con Webpay, Flow o MercadoPago</li>
+            <li>Stock, pedidos y despacho</li>
+            <li>Panel para cargar productos</li>
+            <li>Lista en 10 a 15 días hábiles</li>
+          </ul>
+          <a class="btn btn--line btn--block" href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20quiero%20una%20Tienda%20Online" target="_blank" rel="noopener">Quiero una tienda</a>
+        </article>
+      </div>
+      <p class="plans__note" data-reveal>Dominio (unos $12.000 al año) y hosting (desde unos $50.000 al año) aparte, contratados a tu nombre. Te ayudamos a contratarlos.</p>
+
+      <div class="extras" data-reveal>
+        <div>
+          <span class="eyebrow">Más que páginas</span>
+          <h3 style="margin-top: 1rem">Herramientas para ordenar tu negocio</h3>
+          <p>Agrégalas a tu página o contrátalas por separado. Agente de WhatsApp con IA: piloto en enero, pregúntanos.</p>
+        </div>
+        <div class="extras__list">
+          <div class="extra">
+            <b>WhatsApp que responde</b>
+            <p>Catálogo, saludo y respuestas rápidas en WhatsApp Business, para no contestar lo mismo diez veces.</p>
+            <span>$49.990</span>
+            <a href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20me%20interesa%20WhatsApp%20que%20responde" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          </div>
+          <div class="extra">
+            <b>Panel de pedidos</b>
+            <p>Registra cada pedido con su estado y fecha de entrega, y mira la lista del día. Adiós al cuaderno.</p>
+            <span>desde $349.990</span>
+            <a href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20me%20interesa%20un%20panel%20de%20pedidos" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          </div>
+          <div class="extra">
+            <b>Mantención mensual</b>
+            <p>Cambios menores en tu página cada mes: precios, fotos, horarios y promociones.</p>
+            <span>$24.990/mes</span>
+            <a href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20me%20interesa%20la%20mantenci%C3%B3n%20mensual" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA: la Vitrina, con cuenta regresiva -->
+  <section class="sec offer" id="vitrina" aria-labelledby="vitrina-h">
+    <div class="wrap offer__grid">
+      <div>
+        <span class="eyebrow" data-reveal>Oferta de temporada</span>
+        <h2 id="vitrina-h" data-reveal style="--d: 80ms"><span data-season="navidad">Vitrina de Navidad</span><span data-season="verano" hidden>Vitrina de Verano</span>: tu catálogo en línea en 7 días</h2>
+        <p class="offer__lead" data-reveal style="--d: 160ms">Tus productos con precio, tu dirección y un botón de WhatsApp. Si no está publicada en 7 días hábiles desde que nos envías tu material, <strong>no pagas el saldo</strong>.</p>
+        <ul class="feats" data-reveal style="--d: 220ms">
+          <li><img src="assets/icons/whatsapp.svg" alt="" width="30" height="30">Botón de WhatsApp</li>
+          <li><img src="assets/icons/google-maps.svg" alt="" width="30" height="30" style="object-fit: contain">Ficha en Google Maps</li>
+          <li><img src="assets/icons/instagram-icon.svg" alt="" width="30" height="30">3 posts para Instagram</li>
+          <li><span class="ico" aria-hidden="true">QR</span>Código QR para tu local</li>
+        </ul>
+        <div data-countdown data-reveal style="--d: 300ms">
+          <div class="countdown" role="timer" aria-label="Tiempo para pedir la Vitrina de Navidad">
+            <div><b data-d>6</b><small>días</small></div>
+            <div><b data-h>00</b><small>horas</small></div>
+            <div><b data-m>00</b><small>min</small></div>
+            <div><b data-s>00</b><small>seg</small></div>
+          </div>
+          <p class="countdown__label">Para tenerla en Navidad, envía tu material hasta el viernes 11 a las 23:59.</p>
+        </div>
+      </div>
+
+      <div class="pay">
+        <article class="pay__card" data-reveal="zoom">
+          <div class="pay__head"><h3>En un pago</h3><div><strong>$169.990</strong><small>50% al partir, 50% al publicar</small></div></div>
+          <ul class="checks">
+            <li>Hasta 20 productos o servicios, mapa, horarios y QR</li>
+            <li>Publicada en 7 días hábiles o no pagas el saldo</li>
+            <li>La página es tuya desde el primer día</li>
+          </ul>
+          <a class="btn btn--ink btn--block" href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20quiero%20la%20Vitrina%20de%20pago%20%C3%BAnico" target="_blank" rel="noopener">Pedir la Vitrina<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="pay__card pay__card--ink" data-reveal="zoom" style="--d: 120ms">
+          <div class="pay__head"><h3>Mes a mes</h3><div><strong>$29.990</strong><small>y 12 cuotas de $19.990</small></div></div>
           <ul class="checks">
             <li>Hasta 2 cambios menores cada mes</li>
             <li>La primera cuota, 30 días después de publicar</li>
             <li>Si te retiras, completas $169.990 y la página es tuya</li>
-            <li>Sin publicar en 7 días hábiles: te devolvemos los $29.990 o no pagas la primera cuota</li>
           </ul>
-          <a class="btn btn--secondary" href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20quiero%20la%20Vitrina%20mes%20a%20mes" target="_blank" rel="noopener">Pedir la Vitrina mes a mes</a>
+          <a class="btn btn--block" href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20quiero%20la%20Vitrina%20mes%20a%20mes" target="_blank" rel="noopener">Pedir la Vitrina mes a mes<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="proceso" style="--hm: 2" aria-labelledby="proceso-h">
+  <!-- PROCESO -->
+  <section class="sec sec--dark" id="proceso" aria-labelledby="proceso-h">
     <div class="wrap">
-      <div class="grid grid--top fill">
-        <div class="span-5 stack-6">
-          <div class="section-head">
-            <h2 id="proceso-h">Nuestro proceso en 6 pasos</h2>
-          </div>
-          <ol class="rows">
-            <li><span class="rows__name">1. Reunión de diagnóstico</span><p>Conocemos tu negocio y vemos qué página te conviene.</p></li>
-            <li><span class="rows__name">2. Definición</span><p>Dejamos por escrito qué se construye.</p></li>
-            <li><span class="rows__name">3. Presupuesto</span><p>Precio fijo, plazo y desglose de cada ítem.</p></li>
-            <li><span class="rows__name">4. Desarrollo</span><p>Partimos con el 50% y te mostramos el avance a mitad de camino.</p></li>
-            <li><span class="rows__name">5. Primera entrega</span><p>Revisas la página real, con hasta 2 rondas de cambios.</p></li>
-            <li><span class="rows__name">6. Entrega final</span><p>Pruebas, publicación y 30 días de soporte.</p></li>
-          </ol>
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Proceso</span>
+        <h2 id="proceso-h" data-reveal style="--d: 80ms">De la primera conversación a tu web publicada, <span class="hl">en 6 pasos</span></h2>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step__n">01</span><h3>Diagnóstico</h3><p>Conocemos tu negocio y vemos qué página te conviene.</p></li>
+        <li class="step" style="--d: 120ms"><span class="step__n">02</span><h3>Definición</h3><p>Dejamos por escrito qué se construye y qué material necesitamos.</p></li>
+        <li class="step" style="--d: 240ms"><span class="step__n">03</span><h3>Presupuesto</h3><p>Precio fijo, plazo y el desglose de cada ítem.</p></li>
+        <li class="step"><span class="step__n">04</span><h3>Desarrollo</h3><p>Partimos con el 50% y te mostramos el avance a mitad de camino.</p></li>
+        <li class="step" style="--d: 120ms"><span class="step__n">05</span><h3>Primera entrega</h3><p>Revisas la página real, con hasta 2 rondas de cambios.</p></li>
+        <li class="step" style="--d: 240ms"><span class="step__n">06</span><h3>Publicación</h3><p>Pruebas, publicación y 30 días de soporte incluidos.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SOBRE NIA Y PREGUNTAS -->
+  <section class="sec sec--cream" id="preguntas" aria-labelledby="preguntas-h">
+    <div class="wrap about">
+      <div class="about__card">
+        <span class="eyebrow" data-reveal>Preguntas</span>
+        <h2 id="preguntas-h" data-reveal style="--d: 80ms">Lo que preguntan antes de partir</h2>
+        <div class="founder" data-reveal style="--d: 160ms">
+          <img src="assets/img/joaquin.jpg" alt="Joaquín Molina, fundador de NIA" width="88" height="88" loading="lazy">
+          <div><b>Joaquín Molina</b><span>Ingeniero informático y fundador de NIA. Te respondo yo, en menos de 24 horas.</span></div>
         </div>
-        <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" src="assets/img/antonia-celular-628.webp" srcset="assets/img/antonia-celular-628.webp 628w, assets/img/antonia-celular-1256.webp 1256w" sizes="(max-width: 639px) 600px, 628px" width="1256" height="1570" alt="El sitio de Antonia Herrera visto en un celular, con el botón para agendar" loading="lazy" decoding="async" style="object-position: 50% 0%" data-source="client" data-subject="trabajo: sitio en el celular">
-        </div>
+        <p class="quote" data-reveal style="--d: 220ms">“Hablas directo con quien hace tu página: sin intermediarios y con todo por escrito.”</p>
+        <p data-reveal style="--d: 260ms"><a class="link-arrow" href="mailto:somos.niacl@gmail.com">somos.niacl@gmail.com<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+
+      <div class="faq" data-reveal style="--d: 120ms">
+        <details open><summary>¿Mi página tiene un pago mensual?<i aria-hidden="true"></i></summary><p class="faq__a">Solo si eliges la Vitrina mes a mes o la mantención. El hosting (desde unos $50.000 al año) y el dominio (unos $12.000 al año) los contratas tú, a tu nombre, y te ayudamos a hacerlo.</p></details>
+        <details><summary>¿Cuánto demora mi página?<i aria-hidden="true"></i></summary><p class="faq__a">Landing Page, 5 a 7 días hábiles. Vitrina, 7 días hábiles con garantía. Web Corporativa, 7 a 10. Tienda Online, 10 a 15 según la cantidad de productos. Los plazos corren desde que nos envías tu material.</p></details>
+        <details><summary>¿La web queda a mi nombre?<i aria-hidden="true"></i></summary><p class="faq__a">Sí. El dominio y el hosting quedan a tu nombre y te entregamos todos los accesos. En la Vitrina mes a mes, la página es tuya al completar los pagos.</p></details>
+        <details><summary>¿Mi página puede cobrar con tarjeta?<i aria-hidden="true"></i></summary><p class="faq__a">Sí, en la Tienda Online integramos Webpay Plus de Transbank, Flow o MercadoPago, con tarjetas de crédito, débito y prepago.</p></details>
+        <details><summary>¿Puedo editar mi página después?<i aria-hidden="true"></i></summary><p class="faq__a">Sí. Las webs corporativas y tiendas traen un panel para editar, y todos los planes incluyen una capacitación básica. Si prefieres no tocar nada, está la mantención mensual.</p></details>
+        <details><summary>¿Qué necesito para empezar?<i aria-hidden="true"></i></summary><p class="faq__a">Tu logo, fotos de lo que vendes, precios, dirección y horarios. Si te falta algo, te decimos cómo conseguirlo. Todo queda en una lista por escrito antes de partir.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="section section--faq g2m" id="preguntas" aria-labelledby="preguntas-h">
-    <div class="wrap grid grid--top">
-        <div class="span-5 stack-5">
-          <h2 id="preguntas-h">Preguntas sobre tu página web</h2>
-          <p>Lo que preguntan los dueños de PYMEs antes de partir. Respondemos en menos de 24 horas.</p>
-          <img src="assets/img/joaquin.jpg" alt="Joaquín Molina, fundador de NIA" width="96" height="96" style="border-radius: 999px">
-          <p>Te responde Joaquín Molina, ingeniero informático y fundador de NIA.</p>
-          <p><a class="link" href="mailto:somos.niacl@gmail.com">Escribir por correo</a></p>
-        </div>
-        <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>¿Mi página tiene un pago mensual?</h3><p>Solo la Vitrina mes a mes. El hosting (desde unos $50.000 al año) y el dominio (unos $12.000) los contratas tú.</p></div>
-          <div class="faq__item desk-only"><h3>¿Mi página puede cobrar con tarjeta?</h3><p>Integramos Webpay Plus de Transbank, Flow o MercadoPago, con tarjetas de crédito, débito y prepago.</p></div>
-          <div class="faq__item"><h3>¿Cuánto demora mi página?</h3><p>Landing Page, 5 a 7 días hábiles. Web Corporativa, 7 a 10. Tienda Online, 10 a 15 según la cantidad de productos.</p></div>
-          <div class="faq__item"><h3>¿La web queda a mi nombre?</h3><p>Sí. El dominio y el hosting quedan a tu nombre y te entregamos todos los accesos. En la Vitrina mes a mes, la página es tuya al completar los pagos.</p></div>
-          <div class="faq__item"><h3>¿Puedo editar mi página después?</h3><p>Sí. Las webs corporativas y tiendas traen un panel para editar, y todos los planes incluyen una capacitación básica.</p></div>
-        </div>
+  <!-- CIERRE -->
+  <section class="sec sec--dark close" aria-labelledby="close-h">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Hablemos</span>
+      <h2 id="close-h" data-reveal style="--d: 80ms">¿Listo para que tu negocio <span class="hl">venda en internet</span>?</h2>
+      <p data-reveal style="--d: 160ms">Cuéntanos qué vendes y te respondemos con precio y plazo en menos de 24 horas.</p>
+      <div class="close__cta" data-reveal style="--d: 220ms">
+        <a class="btn btn--lg" href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener"><img class="wa" src="assets/icons/whatsapp.svg" alt="" width="20" height="20">Escribir al +56 9 4554 2404</a>
+        <a class="btn btn--lg btn--ghost" href="mailto:somos.niacl@gmail.com">Escribir por correo</a>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer class="foot">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Cotiza tu página web</h2>
-        <p>Respondemos en menos de 24 horas, sin compromiso.</p>
-      </div>
-      <a class="btn btn--primary btn--xl" href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener">Cotizar por WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    <div class="foot__grid">
+      <a class="nav__logo" href="#top"><img src="assets/img/nia-logo-96.png" alt="" width="34" height="34">NIA.cl</a>
+      <nav aria-label="Pie de página">
+        <a href="#trabajos">Trabajos</a><a href="#precios">Precios</a><a href="#vitrina">Vitrina</a><a href="#proceso">Proceso</a><a href="#preguntas">Preguntas</a>
+        <a href="https://www.instagram.com/n1a.cl/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/56945542404" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><img src="assets/img/nia-logo-96.png" alt="" width="24" height="24">NIA.cl</a>
-          <p class="footer__lede">Páginas web para PYMEs en Santiago, desde 2023.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Trabajos</h3><ul><li><a href="#trabajos">Proyectos</a></li><li><a href="#proceso">Proceso</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Precios</h3><ul><li><a href="#precios">Páginas web</a></li><li><a href="#vitrina">Vitrina</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Preguntas</h3><ul><li><a href="#preguntas">Frecuentes</a></li><li><a href="mailto:somos.niacl@gmail.com">Correo</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contacto</h3><ul><li><a href="https://wa.me/56945542404" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#contact">Santiago, Chile</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 NIA.cl</span>
-        <div class="socials"><a href="https://www.instagram.com/n1a.cl/" target="_blank" rel="noopener" aria-label="Instagram de NIA.cl"><svg class="ic ic-svg ic-24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.1a6.7 6.7 0 1 0 0 13.4 6.7 6.7 0 0 0 0-13.4zm0 2.2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm6.9-2.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"/></svg></a></div>
-      </div>
-    </div>
+    <div class="foot__legal"><span>© 2026 NIA.cl · Páginas web para PYMEs en Santiago, Chile</span><a href="mailto:somos.niacl@gmail.com">somos.niacl@gmail.com</a></div>
   </div>
 </footer>
 
 <nav class="actionbar" aria-label="Acción rápida">
-  <a class="btn btn--primary" href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+  <a class="btn btn--block" href="https://wa.me/56945542404?text=Hola%20NIA.cl%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener"><img class="wa" src="assets/icons/whatsapp.svg" alt="" width="20" height="20">Cotizar por WhatsApp</a>
 </nav>
 
 <script type="module" src="assets/site.js"></script>
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/nia.js"></script>
 </body>
 </html>
