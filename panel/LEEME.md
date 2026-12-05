@@ -2,8 +2,8 @@
 
 Panel de administración para los negocios de tus clientes: pedidos (o reservas), productos (o servicios), caja, clientes y reportes. Funciona en el celular y en el computador, sin instalar nada.
 
-- **Demo pública:** `nia.cl/panel/?demo` — para mostrar en reuniones. Los datos quedan solo en ese navegador.
-- **Panel real:** `nia.cl/panel/` — cada cliente entra con su correo y contraseña y ve solo su negocio.
+- **Demo pública:** `solucionesnia.netlify.app/panel/?demo` — para mostrar en reuniones. Los datos quedan solo en ese navegador.
+- **Panel real:** `solucionesnia.netlify.app/panel/` — cada cliente entra con su correo y contraseña y ve solo su negocio.
 
 ## Qué incluye
 
@@ -26,8 +26,8 @@ Un solo proyecto de Supabase sirve para **todos** tus clientes. Cada uno ve solo
 1. Crea una cuenta en [supabase.com](https://supabase.com) y un proyecto nuevo (plan gratis para partir; región São Paulo es la más cercana).
 2. En **SQL Editor**, pega todo `supabase/schema.sql` y presiona **Run**.
 3. En **Authentication → Providers → Email**, deja activo Email y **desactiva "Allow new users to sign up"** (las cuentas las creas tú, nadie más).
-4. En **Authentication → URL Configuration**, pon `https://nia.cl/panel/` en *Site URL* y también en *Redirect URLs*, para que funcione "¿Olvidaste tu contraseña?".
-5. En **Project Settings → API**, copia *Project URL* y la clave *anon public* en `js/config.js`.
+4. En **Authentication → URL Configuration**, pon `https://solucionesnia.netlify.app/panel/` en *Site URL* y también en *Redirect URLs*, para que funcione "¿Olvidaste tu contraseña?".
+5. En **Project Settings → API Keys**, copia la URL del proyecto y la *Publishable key* en `js/config.js`.
    - La clave *anon* es pública por diseño. **Nunca** pegues la clave *service_role*.
 6. Sube la carpeta `panel/` junto con tu web.
 
@@ -39,7 +39,7 @@ Un solo proyecto de Supabase sirve para **todos** tus clientes. Cada uno ve solo
    select public.nia_crear_negocio('cliente@correo.cl', 'Café Zurys', 'cafeteria');
    -- rubros: 'cafeteria', 'barberia', 'tienda'
    ```
-3. Envíale el link `nia.cl/panel/`, su correo y la contraseña temporal. Que la cambie en **Ajustes**.
+3. Envíale el link `solucionesnia.netlify.app/panel/`, su correo y la contraseña temporal. Que la cambie en **Ajustes**.
 
 ¿Un trabajador del local también necesita entrar? Créale su usuario y ejecuta:
 
