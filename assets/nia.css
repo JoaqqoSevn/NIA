@@ -136,6 +136,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero h1 { font-size: var(--fs-hero); font-weight: 800; letter-spacing: -.045em; line-height: .96; margin: 0 0 1.5rem; }
 .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
 .hero h1 .w > span { display: inline-block; }
+.hero h1 .mark { position: relative; color: var(--coral); white-space: nowrap; }
+.hero h1 .mark svg { position: absolute; left: -2%; bottom: -.12em; width: 104%; height: .32em; overflow: visible; }
+.hero h1 .mark path { fill: none; stroke: var(--coral); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 0; }
 .hero__lead { font-size: var(--fs-lead); color: #ddd5ca; max-width: 34rem; }
 .hero__lead strong { color: #fff; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2.2rem; }
@@ -326,6 +329,8 @@ a.work:hover .work__go svg { transform: translate(3px, -3px); }
 .js .plan--hot[data-reveal].is-in { transform: translateY(-14px); }
 .js .hero h1 .w > span { transform: translateY(105%); transition: transform 1s var(--ease) var(--d, 0ms); }
 .js .hero.is-in h1 .w > span { transform: none; }
+.js .hero h1 .mark path { stroke-dashoffset: 420; transition: stroke-dashoffset 1.2s var(--ease) 900ms; }
+.js .hero.is-in h1 .mark path { stroke-dashoffset: 0; }
 .js .hero [data-hero] { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease) var(--d, 0ms), transform .9s var(--ease) var(--d, 0ms); }
 .js .hero.is-in [data-hero] { opacity: 1; transform: none; }
 
