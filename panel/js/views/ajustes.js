@@ -1,7 +1,8 @@
 /* NIA Panel · Ajustes: datos del negocio, contraseña y ayuda de NIA. */
 import { h, icon, button, input, field, showErrors, choiceGroup, confirmDialog, toast } from "../ui.js";
 import { validateBusiness } from "../domain.js";
-import { RUBROS } from "../rubros.js";
+import { RUBROS, getRubro } from "../rubros.js";
+import { DEFAULT_SCHEDULE, scheduleSummary } from "../agenda.js";
 import { SUPPORT } from "../config.js";
 
 export function render(ctx) {
@@ -48,8 +49,32 @@ export function render(ctx) {
     subtitle: "Los datos de tu negocio y tu cuenta.",
     body: h("div", { class: "split split--settings" },
       h("section", { class: "card" }, h("div", { class: "card__head" }, h("h2", {}, "Tu negocio")), bizForm),
-      h("div", { class: "stack" }, account, support)),
+      h("div", { class: "stack" }, bookingCard(ctx), account, support)),
   };
+}
+
+/** Link a la página pública de reservas y el horario que se ofrece (solo rubros con agenda). */
+function bookingCard(ctx) {
+  // La página pública aún funciona solo en demo: no mostrar un link que no sirve a cuentas reales
+  if (!getRubro(ctx.business.rubro).bookingCategories || ctx.store.mode !== "demo") return null;
+  const url = new URL(ctx.store.mode === "demo" ? "reservar/?demo" : "reservar/", location.href).href;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      toast("Link copiado. Pégalo en tu Instagram o WhatsApp.");
+    } catch {
+      toast("No se pudo copiar. Mantén presionado el link para copiarlo.", { type: "error" });
+    }
+  };
+  return h("section", { class: "card" },
+    h("div", { class: "card__head" }, h("h2", {}, "Tu página de reservas")),
+    h("p", { class: "muted" }, "Tus clientes eligen el día y la hora solos. Las reservas llegan a este panel."),
+    h("a", { class: "link", href: url, target: "_blank", rel: "noopener" }, url),
+    h("dl", { class: "hours" }, scheduleSummary(ctx.business.schedule ?? DEFAULT_SCHEDULE).map(r => h("div", {}, h("dt", {}, r.day), h("dd", {}, r.text)))),
+    h("p", { class: "muted small" }, "¿Cambiar el horario? Escríbenos y lo dejamos listo."),
+    h("div", { class: "choices" },
+      button("Copiar link", { variant: "line", onClick: copy }),
+      h("a", { class: "btn btn--primary", href: url, target: "_blank", rel: "noopener" }, "Abrir mi página")));
 }
 
 function passwordCard(ctx) {

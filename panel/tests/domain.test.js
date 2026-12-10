@@ -4,7 +4,7 @@ import {
   formatCLP, parseCLP, dayKey, addDays, dayRange, orderTotal, itemsSummary, nextStatus,
   ordersForToday, filterOrders, cashForDay, summarizeCash, periodReport, topProducts,
   customerStats, whatsappNumber, validateProduct, validateCustomer, validateOrder,
-  validateMovement, validateBusiness, toCSV, normalize,
+  validateMovement, validateBusiness, toCSV, normalize, isPendingPayment,
 } from "../js/domain.js";
 
 const at = (key, hour = 12) => new Date(`${key}T${String(hour).padStart(2, "0")}:00:00`).toISOString();
@@ -262,5 +262,20 @@ describe("exportar", () => {
       { label: "B", value: r => r.b },
     ]);
     assert.equal(csv, 'A;B\r\n\'\t=1+1;"linea\rdos"');
+  });
+});
+
+describe("cobros", () => {
+  test("un pedido sin costo no queda por cobrar", () => {
+    assert.equal(isPendingPayment(order({ total: 0, items: [{ name: "Examen", price: 0, qty: 1 }] })), false);
+    assert.equal(isPendingPayment(order()), true);
+    assert.equal(isPendingPayment(order({ status: "cancelado" })), false);
+    assert.equal(isPendingPayment(order({ paid_at: at(TODAY) })), false);
+  });
+
+  test("el filtro por cobrar deja fuera los pedidos sin costo", () => {
+    const free = order({ id: "free", total: 0 });
+    const list = filterOrders([free, order({ id: "paga" })], "porcobrar", TODAY);
+    assert.deepEqual(list.map(o => o.id), ["paga"]);
   });
 });

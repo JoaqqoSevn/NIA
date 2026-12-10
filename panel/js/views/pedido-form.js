@@ -1,6 +1,6 @@
 /* NIA Panel · tarjeta, detalle y formulario de un pedido (o reserva). */
 import { h, clear, icon, button, openDialog, confirmDialog, field, input, textarea, showErrors, choiceGroup, formatWhen, toast } from "../ui.js";
-import { formatCLP, parseCLP, orderTotal, itemsSummary, isPaid, isClosed, nextStatus, validateOrder, normalize, whatsappNumber, dayKey, PAYMENT_METHODS } from "../domain.js";
+import { formatCLP, parseCLP, orderTotal, itemsSummary, isPaid, isPendingPayment, isClosed, nextStatus, validateOrder, normalize, whatsappNumber, dayKey, PAYMENT_METHODS } from "../domain.js";
 
 const methodLabel = id => PAYMENT_METHODS.find(m => m.id === id)?.label ?? "Efectivo";
 
@@ -9,9 +9,8 @@ export function statusPill(rubro, status) {
 }
 
 function payPill(order) {
-  return isPaid(order)
-    ? h("span", { class: "pill pill--paid" }, icon("check", 14), "Pagado")
-    : order.status === "cancelado" ? null : h("span", { class: "pill pill--unpaid" }, "Por cobrar");
+  if (isPaid(order)) return h("span", { class: "pill pill--paid" }, icon("check", 14), "Pagado");
+  return isPendingPayment(order) ? h("span", { class: "pill pill--unpaid" }, "Por cobrar") : null;
 }
 
 /** Tarjeta de pedido para las listas. Un toque abre el detalle; el botón avanza el estado. */
@@ -43,8 +42,12 @@ export function orderCard(ctx, order, { compact = false } = {}) {
   h("p", { class: "order__items" }, itemsSummary(order.items)),
   h("div", { class: "order__foot" },
     h("span", { class: `order__when${late ? " is-late" : ""}` }, icon("clock", 16), late ? `Atrasado · ${formatWhen(order.due_at, ctx.today)}` : formatWhen(order.due_at, ctx.today)),
-    h("span", { class: "order__pills" }, statusPill(rubro, order.status), payPill(order)),
+    h("span", { class: "order__pills" }, statusPill(rubro, order.status), payPill(order), onlinePill(order)),
     advance));
+}
+
+function onlinePill(order) {
+  return order.source === "online" ? h("span", { class: "pill pill--online" }, icon("spark", 14), "Reservó en línea") : null;
 }
 
 function changeStatus(ctx, order, status) {
@@ -74,7 +77,7 @@ export function openOrderDetail(ctx, order) {
           close();
           await ctx.mutate(() => ctx.store.update("orders", order.id, { paid_at: null, payment_method: null }), { success: "Pago deshecho.", tables: ["orders"] });
         } }));
-    } else if (order.status !== "cancelado") {
+    } else if (isPendingPayment(order)) {
       payBox.append(h("p", { class: "detail__label" }, `¿Cómo pagó? (${formatCLP(order.total)})`),
         h("div", { class: "choices" }, PAYMENT_METHODS.map(m =>
           h("button", { type: "button", class: "choice", onclick: async () => {
@@ -93,7 +96,7 @@ export function openOrderDetail(ctx, order) {
   h("li", { class: "lines__total" }, h("span", {}, "Total"), h("span", {}, formatCLP(order.total))));
 
   const body = h("div", { class: "detail" },
-    h("div", { class: "detail__row" }, statusPill(rubro, order.status), payPill(order)),
+    h("div", { class: "detail__row" }, statusPill(rubro, order.status), payPill(order), onlinePill(order)),
     h("dl", { class: "detail__info" },
       h("div", {}, h("dt", {}, "Cliente"), h("dd", {}, order.customer_name || "Sin nombre")),
       h("div", {}, h("dt", {}, rubro.dueShort), h("dd", {}, formatWhen(order.due_at, ctx.today))),
@@ -239,7 +242,7 @@ export function openOrderForm(ctx, order = null, preset = {}) {
 
   const form = h("form", { class: "form order-form", novalidate: true },
     h("section", { class: "form__sec" },
-      h("h3", {}, h("span", { class: "step-n" }, "1"), quick ? "¿Qué compró?" : `¿Qué ${rubro.id === "barberia" ? "servicio quiere" : "pidió"}?`),
+      h("h3", {}, h("span", { class: "step-n" }, "1"), quick ? "¿Qué compró?" : `¿Qué ${rubro.item === "servicio" ? "servicio quiere" : "pidió"}?`),
       h("div", { class: "picker" }, search, grid),
       custom,
       h("div", { class: "field", dataset: { field: "items" } }, linesEl, h("small", { class: "field__error", "aria-live": "polite" }))),

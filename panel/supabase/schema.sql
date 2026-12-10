@@ -17,12 +17,17 @@ create extension if not exists pgcrypto;
 create table if not exists public.businesses (
   id          uuid primary key default gen_random_uuid(),
   name        text not null check (char_length(name) between 1 and 80),
-  rubro       text not null default 'cafeteria' check (rubro in ('cafeteria', 'barberia', 'tienda')),
+  rubro       text not null default 'cafeteria' check (rubro in ('cafeteria', 'barberia', 'optica', 'tienda')),
   phone       text check (phone is null or char_length(phone) <= 30),
   address     text check (address is null or char_length(address) <= 160),
   order_seq   integer not null default 0,
   created_at  timestamptz not null default now()
 );
+
+-- Si la tabla ya existía de una versión anterior, actualiza la lista de rubros permitidos.
+alter table public.businesses drop constraint if exists businesses_rubro_check;
+alter table public.businesses add constraint businesses_rubro_check
+  check (rubro in ('cafeteria', 'barberia', 'optica', 'tienda'));
 
 create table if not exists public.members (
   business_id uuid not null references public.businesses (id) on delete cascade,

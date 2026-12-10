@@ -80,6 +80,8 @@ export function itemsSummary(items, max = 3) {
 
 export const isClosed = order => order.status === "entregado" || order.status === "cancelado";
 export const isPaid = order => Boolean(order.paid_at);
+/** Falta cobrarlo: no está cancelado, no está pagado y tiene algo que cobrar (un examen gratis no). */
+export const isPendingPayment = order => order.status !== "cancelado" && !isPaid(order) && order.total > 0;
 
 /** Siguiente estado según el flujo del rubro (o null si ya terminó). */
 export function nextStatus(flow, status) {
@@ -117,7 +119,7 @@ export function filterOrders(orders, filter, todayKey, query = "") {
   const byFilter = {
     hoy: () => ordersForToday(orders, todayKey),
     proximos: () => orders.filter(o => !isClosed(o) && o.due_at && dayKey(o.due_at) > todayKey).sort(byDueDate),
-    porcobrar: () => orders.filter(o => o.status !== "cancelado" && !isPaid(o)).sort(byDueDate),
+    porcobrar: () => orders.filter(isPendingPayment).sort(byDueDate),
     todos: () => [...orders].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))),
   };
   return (byFilter[filter] ?? byFilter.todos)().filter(matches);
@@ -345,7 +347,7 @@ export function validateBusiness(input) {
   if (phone && (phone.length > LIMITS.phone || !/^[+\d\s()-]+$/.test(phone))) errors.phone = "Usa solo números.";
   const address = optional(input.address);
   if (address && address.length > 160) errors.address = "Máximo 160 letras.";
-  const rubro = ["cafeteria", "barberia", "tienda"].includes(input.rubro) ? input.rubro : "cafeteria";
+  const rubro = ["cafeteria", "barberia", "optica", "tienda"].includes(input.rubro) ? input.rubro : "cafeteria";
   return result(errors, { name, phone, address, rubro });
 }
 

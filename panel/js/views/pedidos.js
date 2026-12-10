@@ -1,6 +1,6 @@
 /* NIA Panel · Pedidos (o Reservas): listas por día y por estado de pago. */
 import { h, clear, button, input, emptyState, formatDayLabel } from "../ui.js";
-import { filterOrders, ordersForToday, isClosed, isPaid, dayKey } from "../domain.js";
+import { filterOrders, ordersForToday, isClosed, isPendingPayment, dayKey } from "../domain.js";
 import { orderCard } from "./pedido-form.js";
 
 let filter = "hoy";
@@ -9,7 +9,7 @@ let query = "";
 const FILTERS = rubro => [
   { id: "hoy", label: "Para hoy", count: (orders, today) => ordersForToday(orders, today).filter(o => !isClosed(o)).length },
   { id: "proximos", label: "Próximos días" },
-  { id: "porcobrar", label: "Por cobrar", count: orders => orders.filter(o => o.status !== "cancelado" && !isPaid(o)).length },
+  { id: "porcobrar", label: "Por cobrar", count: orders => orders.filter(isPendingPayment).length },
   { id: "todos", label: `Todos los ${rubro.orders}` },
 ];
 

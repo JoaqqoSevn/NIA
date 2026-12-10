@@ -1,6 +1,6 @@
 /* NIA Panel · Inicio: lo que importa hoy, en una sola mirada. */
 import { h, icon, button, emptyState, formatLongDay } from "../ui.js";
-import { formatCLP, ordersForToday, cashForDay, summarizeCash, isClosed, isPaid, periodReport } from "../domain.js";
+import { formatCLP, ordersForToday, cashForDay, summarizeCash, isClosed, isPendingPayment, periodReport, byDueDate } from "../domain.js";
 import { orderCard } from "./pedido-form.js";
 import { barChart } from "../charts.js";
 
@@ -22,7 +22,7 @@ export function render(ctx) {
   const { rubro, data, today } = ctx;
   const todays = ordersForToday(data.orders, today);
   const pending = todays.filter(o => !isClosed(o));
-  const toCollect = data.orders.filter(o => o.status !== "cancelado" && !isPaid(o));
+  const toCollect = data.orders.filter(isPendingPayment);
   const cash = summarizeCash(cashForDay(data.orders, data.cash_movements, today));
   const week = periodReport(data.orders, data.cash_movements, today, 7);
   const soldOut = data.products.filter(p => p.sold_out);
@@ -57,6 +57,7 @@ export function render(ctx) {
     stats,
     actions,
     alerts,
+    onlineCard(ctx),
     h("div", { class: "split" },
       h("section", { class: "card" },
         h("div", { class: "card__head" }, h("h2", {}, `Para hoy`), h("a", { href: "#/pedidos", class: "link" }, `Ver todos los ${rubro.orders}`)),
@@ -72,6 +73,23 @@ export function render(ctx) {
     subtitle: `${ctx.business.name} · ${capitalize(formatLongDay(new Date()))}`,
     body,
   };
+}
+
+/** Próximas reservas que llegaron solas desde la página pública (solo rubros con agenda). */
+function onlineCard(ctx) {
+  const { rubro, data } = ctx;
+  if (!rubro.bookingCategories || ctx.store.mode !== "demo") return null; // la página pública aún funciona solo en demo
+  const now = new Date();
+  const upcoming = data.orders
+    .filter(o => o.source === "online" && !isClosed(o) && o.due_at && new Date(o.due_at) >= now)
+    .sort(byDueDate);
+  const link = h("a", { href: ctx.store.mode === "demo" ? "reservar/?demo" : "reservar/", class: "link", target: "_blank", rel: "noopener" }, "Ver mi página de reservas");
+  return h("section", { class: "card" },
+    h("div", { class: "card__head" }, h("h2", {}, `Reservas por internet`), link),
+    upcoming.length
+      ? [h("p", { class: "muted small" }, upcoming.length === 1 ? "1 cliente reservó solo, sin llamar." : `${upcoming.length} clientes reservaron solos, sin llamar.`),
+        h("div", { class: "order-list" }, upcoming.slice(0, 4).map(o => orderCard(ctx, o)))]
+      : h("p", { class: "muted" }, "Cuando alguien reserve desde tu página, aparecerá aquí."));
 }
 
 const capitalize = s => s.charAt(0).toUpperCase() + s.slice(1);

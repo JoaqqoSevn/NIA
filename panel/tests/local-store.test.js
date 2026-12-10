@@ -43,6 +43,20 @@ describe("datos de ejemplo", () => {
   test("un rubro desconocido usa cafetería", () => {
     assert.equal(getRubro("nada").id, "cafeteria");
   });
+
+  test("la óptica trae horario y reservas en línea para los próximos días", () => {
+    const data = buildDemoData("optica", { now: now(), uuid });
+    assert.ok(data.business.schedule?.slotMinutes > 0);
+    const online = data.orders.filter(o => o.source === "online");
+    assert.equal(online.length, 4);
+    assert.ok(online.every(o => new Date(o.due_at) > now() && o.status === "nuevo"));
+  });
+
+  test("los rubros sin agenda no traen horario", () => {
+    const data = buildDemoData("cafeteria", { now: now(), uuid });
+    assert.equal(data.business.schedule, undefined);
+    assert.ok(data.orders.every(o => o.source === undefined));
+  });
 });
 
 describe("almacenamiento demo", () => {

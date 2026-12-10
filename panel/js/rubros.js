@@ -1,6 +1,7 @@
 /* NIA Panel · vocabulario y datos de ejemplo por rubro.
    Un mismo panel sirve a una cafetería, una barbería o una tienda: solo cambian las palabras. */
 import { dayKey } from "./domain.js";
+import { DEFAULT_SCHEDULE } from "./agenda.js";
 
 export const RUBROS = Object.freeze({
   cafeteria: {
@@ -54,6 +55,35 @@ export const RUBROS = Object.freeze({
     advance: { nuevo: "Empezar atención", preparando: "Marcar como atendida" },
     readyMessage: "¡Hola {nombre}! Te recordamos tu hora de hoy. Te esperamos 💈",
     categories: ["Cortes", "Barba", "Color", "Tratamientos", "Productos"],
+    bookingCategories: ["Cortes", "Barba", "Color", "Tratamientos"],
+  },
+  optica: {
+    id: "optica",
+    label: "Óptica o centro de salud",
+    emoji: "👓",
+    item: "servicio",
+    items: "servicios",
+    itemsTitle: "Servicios y productos",
+    order: "reserva",
+    orders: "reservas",
+    ordersTitle: "Reservas",
+    newOrder: "Nueva reserva",
+    soldOut: "No disponible",
+    dueLabel: "Día y hora",
+    dueShort: "Hora",
+    flow: ["nuevo", "preparando", "entregado"],
+    status: {
+      nuevo: "Agendada",
+      preparando: "En atención",
+      listo: "Terminada",
+      entregado: "Atendida",
+      cancelado: "Cancelada",
+    },
+    advance: { nuevo: "Empezar atención", preparando: "Marcar como atendida" },
+    readyMessage: "¡Hola {nombre}! Te recordamos tu hora en la óptica. Te esperamos 👓",
+    categories: ["Exámenes", "Servicios", "Lentes", "Accesorios"],
+    /* Solo estas categorías se pueden reservar desde la página pública. */
+    bookingCategories: ["Exámenes", "Servicios"],
   },
   tienda: {
     id: "tienda",
@@ -127,6 +157,27 @@ const SEED = {
     ],
     expenses: [["Navajas y insumos", 15990], ["Toallas lavandería", 8000], ["Arriendo sillón", 60000]],
   },
+  optica: {
+    business: { name: "Óptica Visión Clara", phone: "9 5432 1098", address: "Maipú, a pasos del Metro Del Sol" },
+    products: [
+      ["Examen visual computarizado", "Exámenes", 0],
+      ["Examen visual niños", "Exámenes", 0],
+      ["Prueba de lentes de contacto", "Exámenes", 10000],
+      ["Retiro de lentes", "Servicios", 0],
+      ["Ajuste o reparación de marco", "Servicios", 3000],
+      ["Marco + cristales monofocales", "Lentes", 39990],
+      ["Cristales con filtro azul", "Lentes", 29990],
+      ["Lentes de sol polarizados", "Lentes", 24990],
+      ["Estuche y paño", "Accesorios", 4990],
+    ],
+    customers: [
+      ["Rosa Muñoz", "9 7654 3210", "Usa bifocales, control cada año"],
+      ["Carlos Vargas", "9 2468 1357", ""],
+      ["Antonella Díaz", "9 1357 2468", "Lentes de contacto mensuales"],
+      ["Jorge Pizarro", "9 8642 9753", "Viene con su hijo de 8 años"],
+    ],
+    expenses: [["Cristales laboratorio", 85000], ["Líquido para lentes", 12990], ["Arriendo local", 350000]],
+  },
   tienda: {
     business: { name: "Tienda Lirio", phone: "9 7777 1212", address: "Despachos a todo Santiago" },
     products: [
@@ -193,7 +244,7 @@ export function buildDemoData(rubroId, { now = new Date(), random = mulberry32(7
   };
   const addOrder = ({ daysAgo, hour, status, paid, dueDaysAgo = daysAgo, dueHour = hour + 2, dueAt }) => {
     const customer = pick(customers);
-    const lines = 1 + Math.floor(random() * (rubro.id === "barberia" ? 1 : 3));
+    const lines = 1 + Math.floor(random() * (rubro.item === "servicio" ? 1 : 3));
     const items = Array.from({ length: lines }, () => pick(products.filter(p => !p.sold_out))).reduce((acc, p) => {
       const found = acc.find(it => it.product_id === p.id);
       return found
@@ -231,6 +282,16 @@ export function buildDemoData(rubroId, { now = new Date(), random = mulberry32(7
   addOrder({ daysAgo: 0, hour: 8, status: "nuevo", paid: false, dueAt: inHours(3) });
   addOrder({ daysAgo: 0, hour: 12, status: "nuevo", paid: true, dueDaysAgo: -2, dueHour: 11 });
 
+  // Negocios con agenda: algunas horas de los próximos días ya tomadas desde la página de reservas
+  const hasAgenda = Boolean(rubro.bookingCategories);
+  const online = new Set();
+  if (hasAgenda) {
+    [[-1, 11], [-1, 16], [-2, 10], [-3, 15]].forEach(([dueDaysAgo, dueHour]) => {
+      addOrder({ daysAgo: 0, hour: 7, status: "nuevo", paid: false, dueDaysAgo, dueHour });
+      online.add(orders[orders.length - 1].id);
+    });
+  }
+
   const openingCash = {
     id: id(),
     kind: "ingreso",
@@ -251,10 +312,10 @@ export function buildDemoData(rubroId, { now = new Date(), random = mulberry32(7
   }));
 
   return {
-    business: { id: id(), rubro: rubro.id, order_seq: number, ...seed.business },
+    business: { id: id(), rubro: rubro.id, order_seq: number, ...seed.business, ...(hasAgenda ? { schedule: DEFAULT_SCHEDULE } : {}) },
     products,
     customers,
-    orders,
+    orders: orders.map(o => (online.has(o.id) ? { ...o, source: "online" } : o)),
     cash_movements: [openingCash, ...expenses],
   };
 }

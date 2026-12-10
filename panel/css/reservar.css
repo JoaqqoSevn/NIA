@@ -1,0 +1,97 @@
+/* NIA · página pública de reservas. Usa los tokens y botones de panel.css. */
+
+.book { width: min(100% - 2rem, 640px); margin-inline: auto; padding: 1.5rem 0 7rem; display: grid; gap: 1.75rem; }
+.book--center { min-height: 100dvh; align-content: center; padding-bottom: 2rem; }
+.book__card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.25rem, 4vw, 2rem); display: grid; gap: .9rem; }
+
+/* Encabezado: el nombre del negocio manda, no NIA */
+.book__head { display: grid; gap: .35rem; padding-top: .5rem; }
+.book__emoji { font-size: 2.4rem; line-height: 1; }
+.book__biz { font: 800 .85rem/1 var(--f-text); text-transform: uppercase; letter-spacing: .14em; color: var(--coral-deep); margin-top: .6rem; }
+.book__head h1 { font-size: clamp(2.3rem, 1.6rem + 3.5vw, 3.4rem); letter-spacing: -.035em; }
+.book__addr { display: inline-flex; gap: .4rem; align-items: center; justify-self: start; margin-top: .35rem; padding: .35rem .8rem; border-radius: 999px; background: var(--cream); font-weight: 700; font-size: .93rem; }
+
+/* Pasos */
+.book__form { display: grid; gap: 2rem; }
+.book__step { display: grid; gap: .85rem; }
+.book__step h2 { display: flex; align-items: center; gap: .6rem; font-size: 1.45rem; }
+.book__step .field__error:empty { display: none; }
+
+/* Opciones elegibles: servicio, día y hora */
+.book__opt {
+  display: grid; gap: .1rem; text-align: left; min-height: 56px; padding: .8rem 1rem;
+  border: 2px solid var(--line); border-radius: var(--r); background: var(--card); color: var(--text);
+  font: 700 1rem/1.25 var(--f-text); cursor: pointer;
+  transition: transform .2s var(--ease), border-color .15s, background-color .15s, color .15s;
+}
+.book__opt small { font-weight: 600; color: var(--muted); font-size: .88rem; }
+.book__opt:hover { border-color: var(--ink); }
+.book__opt:active { transform: scale(.97); }
+.book__opt[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.book__opt[aria-checked="true"] small { color: var(--coral); }
+
+.book__services { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: .6rem; }
+
+.book__days {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 104px; gap: .55rem;
+  overflow-x: auto; padding: .15rem .1rem .6rem; scroll-snap-type: x mandatory; scrollbar-width: thin;
+}
+.book__days .book__opt { scroll-snap-align: start; text-align: center; justify-items: center; }
+.book__days .book__opt b::first-letter { text-transform: uppercase; }
+
+.book__times { display: grid; gap: 1rem; }
+.book__tgroup { display: grid; gap: .5rem; }
+.book__tlabel { font: 800 .78rem/1 var(--f-text); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.book__tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: .5rem; }
+.book__tgrid .book__opt { justify-items: center; text-align: center; font: 800 1.08rem/1 var(--f-display); min-height: 52px; }
+.book__tgrid .book__opt[aria-checked="true"] { background: var(--coral); border-color: var(--coral); color: var(--ink); }
+
+/* Barra fija con el resumen y el botón: siempre a mano con el pulgar */
+.book__bar {
+  position: fixed; inset: auto 0 0 0; z-index: 10;
+  display: flex; align-items: center; gap: .75rem 1rem; flex-wrap: wrap; justify-content: space-between;
+  padding: .85rem max(1rem, calc((100% - 640px) / 2)) calc(.85rem + env(safe-area-inset-bottom));
+  background: var(--ink); color: var(--cream); box-shadow: 0 -12px 30px -18px rgba(17, 16, 16, .6);
+}
+.book__summary { margin: 0; font-weight: 700; flex: 1 1 200px; }
+.book__submit { flex: 0 0 auto; }
+.book__submit:disabled { opacity: .6; cursor: progress; }
+@media (max-width: 480px) { .book__submit { flex: 1 1 100%; } }
+
+/* Horario */
+.book__hours h2 { font-size: 1.2rem; }
+.book__hours dl { display: grid; gap: .35rem; margin: 0; }
+.book__hours dl div { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .35rem; border-bottom: 1px dashed var(--line); }
+.book__hours dt { font-weight: 700; }
+.book__hours dd { margin: 0; color: var(--muted); text-align: right; }
+
+/* Confirmación */
+.book__done { justify-items: center; text-align: center; gap: 1rem; animation: book-in .5s var(--ease) both; }
+.book__ok { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--green-soft); color: var(--green); }
+.book__done h1 { font-size: clamp(2rem, 1.5rem + 2.5vw, 2.8rem); }
+.book__when { font-size: 1.15rem; margin: 0; }
+.book__when b { text-transform: none; }
+.book__facts { width: 100%; display: grid; gap: .5rem; margin: 0; padding: 1rem; border-radius: var(--r); background: var(--cream); text-align: left; }
+.book__facts div { display: flex; justify-content: space-between; gap: 1rem; }
+.book__facts dt { color: var(--muted); font-weight: 700; }
+.book__facts dd { margin: 0; font-weight: 800; text-align: right; }
+.book__actions { width: 100%; display: grid; gap: .6rem; }
+.book__peek {
+  display: inline-flex; align-items: center; gap: .5rem; margin-top: .25rem; padding: .7rem 1rem; border-radius: 999px;
+  background: var(--coral-soft); color: var(--coral-deep); font-weight: 800; text-decoration: none;
+}
+.book__peek:hover { background: var(--coral); color: var(--ink); }
+
+/* Aviso de demo */
+.book__demo { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; padding: .7rem 1rem; background: var(--coral-soft); font-size: .92rem; }
+.book__demo svg { color: var(--coral-deep); flex: none; }
+.book__demo a { margin-left: auto; font-weight: 800; color: var(--coral-deep); }
+
+.book__foot { text-align: center; color: var(--muted); font-size: .88rem; }
+.book__foot a { color: inherit; font-weight: 800; }
+
+@keyframes book-in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) {
+  .book__done { animation: none; }
+  .book__opt { transition: none; }
+}
