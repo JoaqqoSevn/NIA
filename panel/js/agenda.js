@@ -1,5 +1,8 @@
 /* NIA Panel · agenda: horarios de atención, horas libres y validación de reservas en línea.
-   Funciones puras, sin DOM ni red: las usa la página pública de reservas y se pueden probar. */
+   Funciones puras, sin DOM ni red: las usa la página pública de reservas y se pueden probar.
+
+   Todo se calcula en la hora del negocio (Chile), no en la del visitante: alguien que reserva
+   desde otro país o con VPN ve las mismas horas que el servidor (supabase/schema.sql). */
 import { addDays, dayKey, parseDayKey, whatsappNumber, LIMITS } from "./domain.js";
 
 /**
@@ -21,6 +24,44 @@ export const DEFAULT_SCHEDULE = Object.freeze({
   }),
 });
 
+/** Zona horaria de los negocios. La base de datos usa la misma (c_tz en nia_reservar). */
+export const BUSINESS_TZ = "America/Santiago";
+
+const PARTS_FMT = new Map();
+const partsFormatter = tz => {
+  if (!PARTS_FMT.has(tz)) {
+    PARTS_FMT.set(tz, new Intl.DateTimeFormat("en-CA", {
+      timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    }));
+  }
+  return PARTS_FMT.get(tz);
+};
+
+/** Día ("2026-12-09") y minutos desde la medianoche de un instante, en la zona del negocio. */
+export function zonedParts(date, tz = BUSINESS_TZ) {
+  const p = Object.fromEntries(partsFormatter(tz).formatToParts(new Date(date)).map(x => [x.type, x.value]));
+  return { key: `${p.year}-${p.month}-${p.day}`, minutes: Number(p.hour) * 60 + Number(p.minute) };
+}
+
+/** Instante en que el reloj del negocio marca ese día y esa hora. */
+export function zonedTime(key, minutes, tz = BUSINESS_TZ) {
+  const [y, m, d] = key.split("-").map(Number);
+  const wanted = Date.UTC(y, m - 1, d, Math.floor(minutes / 60), minutes % 60);
+  let guess = wanted;
+  for (let i = 0; i < 2; i += 1) { // dos pasadas bastan, también en los cambios de horario
+    const seen = zonedParts(guess, tz);
+    const [sy, sm, sd] = seen.key.split("-").map(Number);
+    guess += wanted - Date.UTC(sy, sm - 1, sd, Math.floor(seen.minutes / 60), seen.minutes % 60);
+  }
+  return new Date(guess);
+}
+
+/** Día de la semana de una fecha "2026-12-09" (0 = domingo), sin depender de ninguna zona. */
+const weekday = key => {
+  const [y, m, d] = key.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+};
+
 const DAY_NAMES = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 const pad = n => String(n).padStart(2, "0");
 const MINUTES_PER_DAY = 24 * 60;
@@ -36,17 +77,17 @@ export function timeLabel(minutes) {
   return `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
 }
 
-/** Fecha local para un día ("2026-12-09") y minutos desde la medianoche. */
-export function atMinutes(key, minutes) {
-  const d = parseDayKey(key);
-  d.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
-  return d;
+/** Instante para un día ("2026-12-09") y minutos desde la medianoche, en la hora del negocio. */
+export function atMinutes(key, minutes, tz = BUSINESS_TZ) {
+  return zonedTime(key, minutes, tz);
 }
+
+const tzOf = schedule => schedule.timeZone ?? BUSINESS_TZ;
 
 /** Inicio de cada bloque en que se atiende ese día, en minutos desde la medianoche. */
 export function openSlots(schedule, key) {
   const step = schedule.slotMinutes;
-  const ranges = schedule.hours[parseDayKey(key).getDay()] ?? [];
+  const ranges = schedule.hours[weekday(key)] ?? [];
   return ranges.flatMap(([from, to]) => {
     const end = toMinutes(to);
     const starts = [];
@@ -56,14 +97,12 @@ export function openSlots(schedule, key) {
 }
 
 /** Tramos ocupados ese día por reservas no canceladas: [inicio, fin) en minutos. */
-function busyRanges(orders, key, step) {
+function busyRanges(orders, key, step, tz) {
   return orders
-    .filter(o => o.status !== "cancelado" && o.due_at && dayKey(o.due_at) === key)
-    .map(o => {
-      const d = new Date(o.due_at);
-      const start = d.getHours() * 60 + d.getMinutes();
-      return [start, Math.min(start + step, MINUTES_PER_DAY)];
-    });
+    .filter(o => o.status !== "cancelado" && o.due_at)
+    .map(o => zonedParts(o.due_at, tz))
+    .filter(p => p.key === key)
+    .map(({ minutes }) => [minutes, Math.min(minutes + step, MINUTES_PER_DAY)]);
 }
 
 /**
@@ -72,17 +111,18 @@ function busyRanges(orders, key, step) {
  */
 export function availableTimes({ schedule, day, orders, now }) {
   const step = schedule.slotMinutes;
-  const busy = busyRanges(orders, day, step);
+  const tz = tzOf(schedule);
+  const busy = busyRanges(orders, day, step, tz);
   const earliest = now.getTime() + schedule.minNoticeMinutes * 60_000;
   return openSlots(schedule, day)
-    .filter(start => atMinutes(day, start).getTime() >= earliest)
+    .filter(start => atMinutes(day, start, tz).getTime() >= earliest)
     .filter(start => busy.every(([from, to]) => start + step <= from || start >= to))
     .map(timeLabel);
 }
 
 /** Próximos días con atención y cuántas horas libres les quedan. Omite los días cerrados o llenos. */
 export function bookableDays({ schedule, orders, now }) {
-  const today = dayKey(now);
+  const today = zonedParts(now, tzOf(schedule)).key;
   return Array.from({ length: schedule.daysAhead }, (_, i) => addDays(today, i))
     .map(key => ({ key, free: availableTimes({ schedule, day: key, orders, now }).length }))
     .filter(d => d.free > 0);
@@ -100,6 +140,15 @@ export function scheduleSummary(schedule) {
     const ranges = schedule.hours[i] ?? [];
     return { day: DAY_NAMES[i], text: ranges.length ? ranges.map(([a, b]) => `${a} a ${b}`).join(" y ") : "Cerrado" };
   });
+}
+
+/**
+ * Ruta de la página pública de reservas, relativa al panel, o null si no está activa.
+ * En el demo siempre hay; en una cuenta real, solo cuando NIA la activó (nia_activar_reservas).
+ */
+export function bookingPath(business, mode) {
+  if (mode === "demo") return "reservar/?demo";
+  return business?.booking_enabled && business.slug ? `reservar/?n=${encodeURIComponent(business.slug)}` : null;
 }
 
 const clean = v => String(v ?? "").trim();
@@ -124,7 +173,7 @@ export function validateBooking(input, { schedule, orders, now, services }) {
   const notes = clean(input.notes);
   if (notes.length > LIMITS.notes) errors.notes = `Máximo ${LIMITS.notes} letras.`;
 
-  const today = dayKey(now);
+  const today = zonedParts(now, tzOf(schedule)).key;
   const realDay = /^\d{4}-\d{2}-\d{2}$/.test(input.day ?? "") && dayKey(parseDayKey(input.day)) === input.day; // "2026-02-31" no
   const day = realDay && input.day >= today && input.day < addDays(today, schedule.daysAhead) ? input.day : null;
   const time = /^\d{2}:\d{2}$/.test(input.time ?? "") ? input.time : null;
@@ -141,7 +190,7 @@ export function validateBooking(input, { schedule, orders, now, services }) {
       customer_phone: phone,
       items: [{ product_id: service.id, name: service.name, price: service.price, qty: 1 }],
       total: service.price,
-      due_at: atMinutes(day, toMinutes(time)).toISOString(),
+      due_at: atMinutes(day, toMinutes(time), tzOf(schedule)).toISOString(),
       notes: notes || null,
       status: "nuevo",
       payment_method: null,

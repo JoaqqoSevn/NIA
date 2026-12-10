@@ -1,38 +1,35 @@
 /* NIA · página pública de reservas. El cliente final elige servicio, día y hora, y la reserva
    aparece en el panel del negocio como "Agendada".
 
-   Por ahora funciona en modo demo (?demo): guarda en el mismo navegador que el panel demo,
-   así en una reunión se reserva desde el celular y se muestra cómo le llega al negocio. */
-import { createLocalStore } from "./store/local.js";
-import { wantsDemo } from "./store/index.js";
+   - Real:  reservar/?n=<link del negocio>  → Supabase (lo activa NIA con nia_activar_reservas).
+   - Demo:  reservar/?demo                  → guarda en el mismo navegador que el panel demo,
+     así en una reunión se reserva desde el celular y se muestra cómo le llega al negocio. */
+import { isSupabaseConfigured } from "./store/index.js";
+import { createDemoSource, createRemoteSource } from "./reserva-fuentes.js";
 import { getRubro } from "./rubros.js";
-import {
-  DEFAULT_SCHEDULE, availableTimes, bookableDays, bookingServices, validateBooking,
-  findCustomerByPhone, icsEvent, scheduleSummary, toMinutes,
-} from "./agenda.js";
-import { formatCLP, dayKey, whatsappNumber } from "./domain.js";
-import { h, clear, icon, field, input, textarea, showErrors, formatDayLabel, formatLongDay, downloadText } from "./ui.js";
-import { SUPPORT } from "./config.js";
+import { availableTimes, bookableDays, validateBooking, icsEvent, scheduleSummary, toMinutes, timeLabel, zonedParts, BUSINESS_TZ } from "./agenda.js";
+import { formatCLP, whatsappNumber } from "./domain.js";
+import { h, clear, icon, field, input, textarea, showErrors, formatDayLabel, downloadText } from "./ui.js";
+import { SUPPORT, SUPABASE } from "./config.js";
 
 const root = document.getElementById("app");
-const DEMO_RUBRO = "optica";
 const AFTERNOON = toMinutes("14:00");
+const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /* ---------- Arranque ---------- */
 
 async function boot() {
-  if (!wantsDemo()) return renderNotReady();
-  const store = createLocalStore();
+  const params = new URLSearchParams(location.search);
+  const slug = (params.get("n") ?? "").toLowerCase();
   try {
-    let business = await store.loadBusiness().catch(() => null);
-    if (!business || !getRubro(business.rubro).bookingCategories) {
-      await store.startDemo(DEMO_RUBRO);
-      business = await store.loadBusiness();
-    }
-    renderBooking(store, business);
+    let source;
+    if (params.has("demo")) source = createDemoSource();
+    else if (SLUG_RE.test(slug) && isSupabaseConfigured()) source = await createRemoteSource(SUPABASE, slug);
+    else return renderNotReady();
+    renderBooking(source, await source.load());
   } catch (error) {
-    console.error(error); // detalle para soporte; el público ve un mensaje simple
-    renderMessage("No pudimos abrir la agenda", "Recarga la página o llámanos para reservar.");
+    if (!error?.cause) console.error(error); // detalle para soporte; el público ve un mensaje simple
+    renderMessage("No pudimos abrir la agenda", error?.cause ? error.message : "Recarga la página o llama al local para reservar.");
   }
 }
 
@@ -41,19 +38,17 @@ function renderMessage(title, text, ...extra) {
 }
 
 function renderNotReady() {
-  renderMessage("Agenda en preparación", "Esta página de reservas todavía no está activa.",
-    h("a", { class: "btn btn--primary", href: "?demo" }, "Ver el demo"));
+  renderMessage("No encontramos esta agenda", "Revisa que el link esté completo o pídeselo de nuevo al local.");
 }
 
 /* ---------- Formulario de reserva ---------- */
 
-async function renderBooking(store, business) {
+function renderBooking(source, { business, schedule, services, busy }) {
   const rubro = getRubro(business.rubro);
-  const schedule = business.schedule ?? DEFAULT_SCHEDULE;
-  const [products, initialOrders] = await Promise.all([store.list("products"), store.list("orders")]);
-  const services = bookingServices(products, rubro);
-  let orders = initialOrders;
+  const isDemo = source.mode === "demo";
+  let orders = busy; // solo horas ocupadas: { due_at, status }
   const now = new Date();
+  const todayKey = zonedParts(now).key; // "hoy" en Chile, aunque el visitante esté en otra zona
   const days = bookableDays({ schedule, orders, now });
   const state = { serviceId: services[0]?.id ?? null, day: days[0]?.key ?? null, time: null };
 
@@ -71,7 +66,7 @@ async function renderBooking(store, business) {
 
   const renderDays = () => clear(dayBox).append(...days.map(d =>
     radio(d.key === state.day, () => { state.day = d.key; state.time = null; renderDays(); renderTimes(); renderSummary(); },
-      h("b", {}, formatDayLabel(d.key, dayKey(now))), h("small", {}, d.free === 1 ? "1 hora" : `${d.free} horas`))));
+      h("b", {}, formatDayLabel(d.key, todayKey)), h("small", {}, d.free === 1 ? "1 hora" : `${d.free} horas`))));
 
   const renderTimes = () => {
     clear(timeBox);
@@ -91,7 +86,7 @@ async function renderBooking(store, business) {
   const renderSummary = () => {
     const service = services.find(s => s.id === state.serviceId);
     summary.textContent = service && state.day && state.time
-      ? `${service.name} · ${formatDayLabel(state.day, dayKey(now))} a las ${state.time}`
+      ? `${service.name} · ${formatDayLabel(state.day, todayKey)} a las ${state.time}`
       : "Elige el día y la hora";
   };
 
@@ -119,25 +114,33 @@ async function renderBooking(store, business) {
     form.dataset.saving = "1";
     submit.disabled = true;
     try {
-      const fresh = await store.list("orders"); // relee: alguien pudo tomar la hora mientras tanto
+      orders = await source.busy(); // relee: alguien pudo tomar la hora mientras tanto
       const result = validateBooking(
         { service_id: state.serviceId, day: state.day, time: state.time, name: name.value, phone: phone.value, notes: notes.value },
-        { schedule, orders: fresh, now: new Date(), services });
-      if (!result.ok) {
-        if (result.errors.time && state.time) { state.time = null; orders = fresh; renderTimes(); renderSummary(); }
-        showErrors(form, result.errors);
-        form.querySelector(".has-error")?.scrollIntoView({ behavior: "smooth", block: "center" });
-        return;
-      }
-      const booking = await saveBooking(store, result.value);
-      renderDone(business, booking, schedule);
+        { schedule, orders, now: new Date(), services });
+      if (!result.ok) return showProblem(result.errors);
+      const booking = await source.book(result.value, { day: state.day, time: state.time, serviceId: state.serviceId });
+      renderDone(business, booking, schedule, isDemo);
     } catch (error) {
-      showErrors(form, { time: error.message || "No se pudo guardar la reserva. Intenta de nuevo." });
+      // El servidor tiene la última palabra (por ejemplo si otra persona tomó la hora recién)
+      orders = await source.busy().catch(() => orders);
+      showProblem({ [fieldFor(error.message)]: error.message || "No se pudo guardar la reserva. Intenta de nuevo." });
     } finally {
       delete form.dataset.saving;
       submit.disabled = false;
     }
   });
+
+  /** Muestra los errores; si la hora ya no está libre, la deselecciona y redibuja las horas. */
+  const showProblem = errors => {
+    if (errors.time && state.time && !availableTimes({ schedule, day: state.day, orders, now: new Date() }).includes(state.time)) {
+      state.time = null;
+      renderTimes();
+      renderSummary();
+    }
+    showErrors(form, errors);
+    form.querySelector(".has-error")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
 
   renderServices();
   renderDays();
@@ -145,7 +148,7 @@ async function renderBooking(store, business) {
   renderSummary();
 
   clear(root).append(
-    demoBanner(),
+    isDemo ? demoBanner() : null,
     h("main", { class: "book" },
       header(business, rubro),
       services.length ? form : h("p", { class: "book__card muted" }, "Pronto podrás reservar aquí. Mientras, escríbenos por WhatsApp."),
@@ -153,20 +156,15 @@ async function renderBooking(store, business) {
       footer()));
 }
 
-/** Guarda la reserva y la asocia al cliente (lo crea si su celular no está en la lista). */
-async function saveBooking(store, booking) {
-  const customers = await store.list("customers");
-  const existing = findCustomerByPhone(customers, booking.customer_phone);
-  const customer = existing ?? await store.create("customers", { name: booking.customer_name, phone: booking.customer_phone, notes: null });
-  return store.create("orders", { ...booking, customer_id: customer.id });
-}
+/** En qué campo mostrar un error que viene del servidor. */
+const fieldFor = message => (/nombre/i.test(message) ? "name" : /celular/i.test(message) ? "phone" : /comentario/i.test(message) ? "notes" : /necesitas/i.test(message) ? "service_id" : "time");
 
 /* ---------- Confirmación ---------- */
 
-function renderDone(business, booking, schedule) {
+function renderDone(business, booking, schedule, isDemo) {
   const start = new Date(booking.due_at);
-  const service = booking.items[0]?.name ?? "Reserva";
-  const when = `${formatLongDay(start)} a las ${timeOf(start)}`;
+  const service = booking.service ?? "Reserva";
+  const when = `${LONG_DAY.format(start)} a las ${timeLabel(zonedParts(start).minutes)}`;
   const shopPhone = whatsappNumber(business.phone);
   const firstName = booking.customer_name.split(" ")[0];
   const message = `Hola, soy ${booking.customer_name}. Reservé ${service} para el ${when}.`;
@@ -176,7 +174,7 @@ function renderDone(business, booking, schedule) {
     "text/calendar;charset=utf-8");
 
   clear(root).append(
-    demoBanner(),
+    isDemo ? demoBanner() : null,
     h("main", { class: "book book--center" },
       h("div", { class: "book__card book__done" },
         h("span", { class: "book__ok" }, icon("check", 34)),
@@ -190,12 +188,13 @@ function renderDone(business, booking, schedule) {
           shopPhone ? h("a", { class: "btn btn--wa btn--block", target: "_blank", rel: "noopener", href: `https://wa.me/${shopPhone}?text=${encodeURIComponent(message)}` },
             icon("whatsapp", 20), h("span", {}, "Escribir al local por WhatsApp")) : null,
           h("button", { type: "button", class: "btn btn--ghost btn--block", onclick: () => location.reload() }, "Hacer otra reserva")),
-        h("a", { class: "book__peek", href: "../?demo#/inicio" }, icon("spark", 18), h("span", {}, "Demo: ver cómo le llega al negocio"), icon("right", 18))),
+        isDemo ? h("a", { class: "book__peek", href: "../?demo#/inicio" }, icon("spark", 18), h("span", {}, "Demo: ver cómo le llega al negocio"), icon("right", 18)) : null),
       footer()));
   window.scrollTo({ top: 0 });
 }
 
-const timeOf = d => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+/** "jueves, 10 de diciembre" en la hora del negocio. */
+const LONG_DAY = new Intl.DateTimeFormat("es-CL", { weekday: "long", day: "numeric", month: "long", timeZone: BUSINESS_TZ });
 
 /* ---------- Piezas ---------- */
 

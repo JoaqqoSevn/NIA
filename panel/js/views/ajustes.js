@@ -2,7 +2,7 @@
 import { h, icon, button, input, field, showErrors, choiceGroup, confirmDialog, toast } from "../ui.js";
 import { validateBusiness } from "../domain.js";
 import { RUBROS, getRubro } from "../rubros.js";
-import { DEFAULT_SCHEDULE, scheduleSummary } from "../agenda.js";
+import { DEFAULT_SCHEDULE, scheduleSummary, bookingPath } from "../agenda.js";
 import { SUPPORT } from "../config.js";
 
 export function render(ctx) {
@@ -55,9 +55,10 @@ export function render(ctx) {
 
 /** Link a la página pública de reservas y el horario que se ofrece (solo rubros con agenda). */
 function bookingCard(ctx) {
-  // La página pública aún funciona solo en demo: no mostrar un link que no sirve a cuentas reales
-  if (!getRubro(ctx.business.rubro).bookingCategories || ctx.store.mode !== "demo") return null;
-  const url = new URL(ctx.store.mode === "demo" ? "reservar/?demo" : "reservar/", location.href).href;
+  if (!getRubro(ctx.business.rubro).bookingCategories) return null;
+  const path = bookingPath(ctx.business, ctx.store.mode);
+  if (!path) return bookingOffer(ctx); // todavía no la tiene: se la ofrecemos
+  const url = new URL(path, location.href).href;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url);
@@ -75,6 +76,16 @@ function bookingCard(ctx) {
     h("div", { class: "choices" },
       button("Copiar link", { variant: "line", onClick: copy }),
       h("a", { class: "btn btn--primary", href: url, target: "_blank", rel: "noopener" }, "Abrir mi página")));
+}
+
+/** Para negocios con agenda que aún no activan su página de reservas. */
+function bookingOffer(ctx) {
+  const text = `Hola NIA, quiero activar la página de reservas para ${ctx.business.name}`;
+  return h("section", { class: "card" },
+    h("div", { class: "card__head" }, h("h2", {}, "Página de reservas")),
+    h("p", { class: "muted" }, "Tus clientes eligen el día y la hora desde el celular, sin llamarte, y la reserva llega sola a este panel."),
+    h("a", { class: "btn btn--wa", href: `https://wa.me/${SUPPORT.whatsapp}?text=${encodeURIComponent(text)}`, target: "_blank", rel: "noopener" },
+      icon("whatsapp", 20), h("span", {}, "Quiero activarla")));
 }
 
 function passwordCard(ctx) {

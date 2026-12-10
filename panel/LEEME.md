@@ -5,20 +5,54 @@ Panel de administración para los negocios de tus clientes: pedidos (o reservas)
 - **Demo pública:** `solucionesnia.netlify.app/panel/?demo` — para mostrar en reuniones. Los datos quedan solo en ese navegador.
 - **Panel real:** `solucionesnia.netlify.app/panel/` — cada cliente entra con su correo y contraseña y ve solo su negocio.
 
-## Página de reservas (demo)
+## Página de reservas
 
-Para negocios que agendan horas (óptica, barbería): `solucionesnia.netlify.app/panel/reservar/?demo`.
+Para negocios que agendan horas (óptica, barbería). El cliente final elige servicio, día y hora libre, deja nombre y celular, y la reserva aparece en el panel como **Agendada** con la etiqueta "Reservó en línea". Si su celular ya estaba en Clientes, se asocia a esa ficha.
 
-El cliente final elige servicio, día y hora libre, deja nombre y celular, y la reserva aparece en el panel como **Agendada** con la etiqueta "Reservó en línea". Si su celular ya estaba en Clientes, se asocia a esa ficha.
+- **Demo:** `solucionesnia.netlify.app/panel/reservar/?demo` (guarda en el mismo navegador que el panel demo).
+- **Real:** `solucionesnia.netlify.app/panel/reservar/?n=<link-del-negocio>`.
 
-**Cómo mostrarlo en una reunión (todo en el mismo celular o navegador):**
-1. Abre `/panel/reservar/?demo` y reserva una hora como si fueras un cliente.
-2. Toca **"Demo: ver cómo le llega al negocio"**: se abre el panel y en Inicio aparece la reserva en "Reservas por internet".
-3. En **Ajustes → Tu página de reservas** está el link para poner en Instagram o en un QR.
+### Activar la página de un cliente (2 minutos)
 
-Horario por defecto: lunes a viernes 10:00–13:30 y 15:00–19:00, sábado 10:00–14:00, bloques de 30 minutos, con 1 hora de aviso mínimo y hasta 14 días hacia adelante (`js/agenda.js`).
+1. El negocio debe existir con rubro `optica` o `barberia` (ver "Dar de alta un cliente nuevo").
+2. Carga sus servicios en el panel con las categorías que se reservan en línea:
+   - Óptica: **Exámenes** y **Servicios**. Barbería: **Cortes**, **Barba**, **Color** y **Tratamientos**.
+   - Lo marcado como "No disponible" no aparece en la página.
+3. **SQL Editor**:
+   ```sql
+   select public.nia_activar_reservas('<id del negocio>', 'optica-vision-clara');
+   -- devuelve el link para compartir
+   ```
+4. Desde ese momento el cliente ve en **Ajustes → Tu página de reservas** el link para copiar, y en Inicio las reservas que llegan.
 
-> Por ahora funciona solo en modo demo. Para un cliente real falta la parte de base de datos: tabla de horarios, una función en Supabase que valide y guarde la reserva desde la página pública (sin sesión) y protección contra spam.
+**Cambiar el horario:** copia `select public.nia_horario_defecto();`, edítalo y pásalo como tercer parámetro:
+
+```sql
+select public.nia_activar_reservas('<id>', 'optica-vision-clara',
+  '{"slotMinutes": 30, "minNoticeMinutes": 60, "daysAhead": 14,
+    "hours": {"0": [], "1": [["10:00","13:30"],["15:00","19:00"]], "2": [["10:00","13:30"],["15:00","19:00"]],
+              "3": [["10:00","13:30"],["15:00","19:00"]], "4": [["10:00","13:30"],["15:00","19:00"]],
+              "5": [["10:00","13:30"],["15:00","19:00"]], "6": [["10:00","14:00"]]}}');
+```
+
+Días: `"0"` = domingo … `"6"` = sábado. `slotMinutes` es lo que dura cada hora, `minNoticeMinutes` el aviso mínimo y `daysAhead` cuántos días hacia adelante se puede reservar.
+
+**Apagarla** (por ejemplo si deja de pagar): `select public.nia_desactivar_reservas('<id>');`
+
+### Cómo se protege
+
+- El público no puede leer ni escribir las tablas. Solo llama a dos funciones (`nia_reservas_info` y `nia_reservar`) que validan todo en el servidor: servicio, horario, aviso mínimo y que la hora siga libre. Dos personas no pueden tomar la misma hora.
+- La página ve qué horas están ocupadas, pero nunca nombres ni teléfonos de otros clientes.
+- Freno al spam: un mismo celular puede tener como máximo 2 horas futuras; una misma conexión puede reservar 3 veces por hora y 6 por día (se guarda un hash, nunca la IP); y cada negocio recibe como máximo 20 reservas en línea por hora (las canceladas no cuentan).
+- Lo que todavía no hay: verificación del celular ni captcha. Si un negocio recibe reservas falsas, el siguiente paso es Cloudflare Turnstile (gratis) con una Edge Function de Supabase.
+- El dueño no puede activarse la página ni cambiar el horario desde el panel: lo hace NIA (es un servicio pagado).
+- Las horas se calculan en hora de Chile (`America/Santiago`), aunque el visitante esté en otro país.
+
+### Mostrarlo en una reunión
+
+1. Abre `/panel/reservar/?demo` en tu celular y reserva una hora como si fueras cliente.
+2. Toca **"Demo: ver cómo le llega al negocio"**: en Inicio aparece la reserva en "Reservas por internet".
+3. En **Ajustes → Tu página de reservas** está el link para Instagram o un QR.
 
 ## Qué incluye
 
@@ -79,8 +113,9 @@ No necesita compilación: son archivos HTML, CSS y JavaScript.
 # servir localmente (desde la raíz del repo) y abrir http://localhost:5518/panel/?demo
 python -m http.server 5518
 
-# pruebas de la lógica (Node 20+)
-cd panel && npm test
+# pruebas (Node 20+). La primera vez: npm install (instala PGlite, un Postgres en memoria
+# con el que se prueba supabase/schema.sql sin tocar tu proyecto real)
+cd panel && npm install && npm test
 ```
 
 Estructura:
@@ -95,6 +130,7 @@ panel/
 │   ├── domain.js        lógica pura: montos, fechas, caja, reportes, validaciones
 │   ├── agenda.js        horarios, horas libres y validación de reservas en línea
 │   ├── reservar.js      página pública de reservas (reservar/index.html)
+│   ├── reserva-fuentes.js de dónde lee y dónde guarda las reservas: demo o Supabase
 │   ├── rubros.js        palabras por tipo de negocio y datos de ejemplo
 │   ├── ui.js, charts.js piezas de interfaz
 │   ├── store/           local.js (demo) y supabase.js (real), misma interfaz

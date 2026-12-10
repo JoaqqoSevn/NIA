@@ -2,20 +2,16 @@ import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import {
   DEFAULT_SCHEDULE, toMinutes, timeLabel, openSlots, availableTimes, bookableDays,
-  bookingServices, validateBooking, findCustomerByPhone, icsEvent,
+  bookingServices, validateBooking, findCustomerByPhone, icsEvent, bookingPath, zonedParts, zonedTime,
 } from "../js/agenda.js";
 import { getRubro } from "../js/rubros.js";
 
-// Martes 8 de diciembre de 2026, 9:00 hora local
-const NOW = new Date(2026, 11, 8, 9, 0);
+// Todo en hora de Chile, para que las pruebas den lo mismo en cualquier computador.
 const TUE = "2026-12-08";
 const WED = "2026-12-09";
 const SUN = "2026-12-13";
-const local = (key, hhmm) => {
-  const [y, m, d] = key.split("-").map(Number);
-  const [hh, mm] = hhmm.split(":").map(Number);
-  return new Date(y, m - 1, d, hh, mm).toISOString();
-};
+const local = (key, hhmm) => zonedTime(key, toMinutes(hhmm)).toISOString();
+const NOW = new Date(local(TUE, "09:00")); // martes 8 de diciembre de 2026, 9:00 en Chile
 const booking = (key, hhmm, over = {}) => ({ id: "o1", status: "nuevo", due_at: local(key, hhmm), ...over });
 
 const services = [
@@ -59,7 +55,7 @@ describe("horas libres", () => {
   });
 
   test("no ofrece horas pasadas ni con menos aviso del mínimo", () => {
-    const now = new Date(2026, 11, 8, 10, 10);
+    const now = new Date(local(TUE, "10:10"));
     const free = availableTimes({ schedule: DEFAULT_SCHEDULE, day: TUE, orders: [], now });
     assert.equal(free[0], "11:30"); // 10:10 + 60 min de aviso → el primer bloque libre es 11:30
   });
@@ -154,5 +150,31 @@ describe("clientes y calendario", () => {
     assert.match(ics, /DTEND:20261209T140000Z/);
     assert.match(ics, /LOCATION:Maipú\\; local 3/);
     assert.ok(ics.includes("\r\n"));
+  });
+});
+
+describe("link de la página de reservas", () => {
+  test("en el demo siempre hay; en una cuenta real solo si NIA la activó", () => {
+    assert.equal(bookingPath({}, "demo"), "reservar/?demo");
+    assert.equal(bookingPath({ slug: "optica-x", booking_enabled: true }, "supabase"), "reservar/?n=optica-x");
+    assert.equal(bookingPath({ slug: "optica-x", booking_enabled: false }, "supabase"), null);
+    assert.equal(bookingPath({ slug: null, booking_enabled: true }, "supabase"), null);
+  });
+});
+
+describe("hora del negocio", () => {
+  test("convierte entre el reloj de Chile y un instante, también en verano", () => {
+    const t = zonedTime("2026-12-09", toMinutes("10:30"));
+    assert.equal(t.toISOString(), "2026-12-09T13:30:00.000Z"); // diciembre: Chile está en UTC-3
+    assert.deepEqual(zonedParts(t), { key: "2026-12-09", minutes: 630 });
+    assert.equal(zonedTime("2026-07-01", toMinutes("10:30")).toISOString(), "2026-07-01T14:30:00.000Z"); // julio: UTC-4
+  });
+
+  test("las horas libres no dependen de la zona del visitante", () => {
+    // Una reserva a las 10:00 de Chile bloquea las 10:00, se mire desde donde se mire
+    const orders = [{ status: "nuevo", due_at: "2026-12-09T13:00:00.000Z" }];
+    const free = availableTimes({ schedule: DEFAULT_SCHEDULE, day: WED, orders, now: NOW });
+    assert.ok(!free.includes("10:00"));
+    assert.ok(free.includes("10:30"));
   });
 });

@@ -3,6 +3,7 @@ import { h, icon, button, emptyState, formatLongDay } from "../ui.js";
 import { formatCLP, ordersForToday, cashForDay, summarizeCash, isClosed, isPendingPayment, periodReport, byDueDate } from "../domain.js";
 import { orderCard } from "./pedido-form.js";
 import { barChart } from "../charts.js";
+import { bookingPath } from "../agenda.js";
 
 function greeting() {
   const hour = new Date().getHours();
@@ -78,12 +79,13 @@ export function render(ctx) {
 /** Próximas reservas que llegaron solas desde la página pública (solo rubros con agenda). */
 function onlineCard(ctx) {
   const { rubro, data } = ctx;
-  if (!rubro.bookingCategories || ctx.store.mode !== "demo") return null; // la página pública aún funciona solo en demo
+  const path = rubro.bookingCategories ? bookingPath(ctx.business, ctx.store.mode) : null;
+  if (!path) return null; // sin página de reservas activa no hay nada que mostrar
   const now = new Date();
   const upcoming = data.orders
     .filter(o => o.source === "online" && !isClosed(o) && o.due_at && new Date(o.due_at) >= now)
     .sort(byDueDate);
-  const link = h("a", { href: ctx.store.mode === "demo" ? "reservar/?demo" : "reservar/", class: "link", target: "_blank", rel: "noopener" }, "Ver mi página de reservas");
+  const link = h("a", { href: path, class: "link", target: "_blank", rel: "noopener" }, "Ver mi página de reservas");
   return h("section", { class: "card" },
     h("div", { class: "card__head" }, h("h2", {}, `Reservas por internet`), link),
     upcoming.length
