@@ -45,10 +45,12 @@ function initReveal() {
   items.forEach(el => io.observe(el));
 }
 
-/** Muestra rotativa de proyectos en el hero. */
+/** Muestras rotativas: los proyectos del hero y las partes del caso Zurys. */
 function initShowcase() {
-  const show = document.querySelector("[data-show]");
-  if (!show) return;
+  document.querySelectorAll("[data-show]").forEach(initShow);
+}
+
+function initShow(show) {
   const tabs = [...show.parentElement.querySelectorAll(".show__tab")];
   if (!tabs.length) return;
   const desk = [...show.querySelectorAll(".browser__screen img")];
@@ -62,6 +64,7 @@ function initShowcase() {
     [tabs, desk, phone].forEach(list => list.forEach((el, i) => el.classList.toggle("is-on", i === index)));
     tabs.forEach((tab, i) => tab.setAttribute("aria-selected", String(i === index)));
     if (url) url.textContent = tabs[index].dataset.url;
+    show.dataset.i = String(index);
     // reinicia la barra de progreso de la pestaña activa
     const active = tabs[index];
     active.classList.remove("is-on");
