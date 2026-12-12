@@ -346,6 +346,11 @@ begin
   if coalesce((p ->> 'slotMinutes')::integer, 0) not between 10 and 240 then return false; end if;
   if coalesce((p ->> 'minNoticeMinutes')::integer, -1) not between 0 and 10080 then return false; end if;
   if coalesce((p ->> 'daysAhead')::integer, 0) not between 1 and 60 then return false; end if;
+  if jsonb_typeof(coalesce(p -> 'closedDays', '[]')) <> 'array' then return false; end if;
+  for r in select * from jsonb_array_elements(coalesce(p -> 'closedDays', '[]')) loop
+    if jsonb_typeof(r) <> 'string' or (r #>> '{}') !~ '^\d{4}-\d{2}-\d{2}$' then return false; end if;
+    perform (r #>> '{}')::date; -- una fecha imposible cae en el "exception" de abajo
+  end loop;
   for d in 0..6 loop
     if jsonb_typeof(coalesce(p -> 'hours' -> d::text, '[]')) <> 'array' then return false; end if;
     for r in select * from jsonb_array_elements(coalesce(p -> 'hours' -> d::text, '[]')) loop
@@ -380,7 +385,9 @@ returns setof integer language sql immutable set search_path = public as $$
        lateral generate_series(
          public.nia_minutos(r ->> 0),
          public.nia_minutos(r ->> 1) - (p_schedule ->> 'slotMinutes')::integer,
-         (p_schedule ->> 'slotMinutes')::integer) t;
+         (p_schedule ->> 'slotMinutes')::integer) t
+  -- "closedDays": feriados y días que el local cierra, ej. ["2026-12-25", "2027-01-01"]
+  where not coalesce(p_schedule -> 'closedDays', '[]'::jsonb) ? p_day::text;
 $$;
 
 -- Lo que necesita la página pública para mostrarse.

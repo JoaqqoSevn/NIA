@@ -10,26 +10,30 @@
 import { createLocalStore } from "./store/local.js";
 import { getRubro } from "./rubros.js";
 import { DEFAULT_SCHEDULE, bookingServices, findCustomerByPhone } from "./agenda.js";
+import { DEMO_CLIENTS } from "./clientes-demo.js";
 
 const DEMO_RUBRO = "optica";
 const SUPABASE_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm";
 const busyOf = orders => orders.map(o => ({ due_at: o.due_at, status: o.status }));
 
-export function createDemoSource({ store = createLocalStore() } = {}) {
+export function createDemoSource({ store = createLocalStore(), clientId = null } = {}) {
   return {
     mode: "demo",
 
     async load() {
       let business = await store.loadBusiness().catch(() => null);
-      // Si el panel demo era de un rubro sin agenda (ej. cafetería), parte con una óptica
-      if (!business || !getRubro(business.rubro).bookingCategories) {
-        await store.startDemo(DEMO_RUBRO);
+      // Demo de un negocio puntual (?demo=bluptica): sus datos, aunque hubiera otro demo abierto.
+      // Demo general: si el panel demo era de un rubro sin agenda (ej. cafetería), parte con una óptica.
+      const wrongClient = clientId && business?.demo_client !== clientId;
+      if (!business || wrongClient || !getRubro(business.rubro).bookingCategories) {
+        await store.startDemo(clientId ? DEMO_CLIENTS[clientId].rubro : DEMO_RUBRO, clientId ?? undefined);
         business = await store.loadBusiness();
       }
       const [products, orders] = await Promise.all([store.list("products"), store.list("orders")]);
       return {
         business,
-        schedule: business.schedule ?? DEFAULT_SCHEDULE,
+        // En una demo personalizada manda el horario de clientes-demo.js, aunque el navegador tenga datos de antes
+        schedule: (clientId && DEMO_CLIENTS[clientId].schedule) ?? business.schedule ?? DEFAULT_SCHEDULE,
         services: bookingServices(products, getRubro(business.rubro)),
         busy: busyOf(orders),
       };

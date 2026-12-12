@@ -160,6 +160,15 @@ describe("página pública de reservas en la base de datos", () => {
     await db.query("select public.nia_activar_reservas($1, $2)", [b.id, SLUG]);
   });
 
+  test("los días cerrados (feriados) no se pueden reservar", async () => {
+    const { rows: [b] } = await db.query("select id from public.businesses");
+    const { rows: [{ h }] } = await db.query("select public.nia_horario_defecto() as h");
+    await db.query("select public.nia_activar_reservas($1, $2, $3)", [b.id, SLUG, JSON.stringify({ ...h, closedDays: [DAY] })]);
+    await assert.rejects(reservar({ hora: "18:00", celular: "9 3000 0001" }), /fuera del horario/);
+    await db.query("select public.nia_activar_reservas($1, $2, $3)", [b.id, SLUG, JSON.stringify(h)]);
+    await assert.rejects(db.query("select public.nia_activar_reservas($1, $2, $3)", [b.id, SLUG, JSON.stringify({ ...h, closedDays: ["2026-02-31"] })]), /formato correcto/);
+  });
+
   test("no acepta horarios mal escritos", async () => {
     const { rows: [b] } = await db.query("select id from public.businesses");
     const bad = { slotMinutes: 30, minNoticeMinutes: 60, daysAhead: 14, hours: { 1: [["19:00", "10:00"]] } };

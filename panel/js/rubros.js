@@ -2,6 +2,7 @@
    Un mismo panel sirve a una cafetería, una barbería o una tienda: solo cambian las palabras. */
 import { dayKey } from "./domain.js";
 import { DEFAULT_SCHEDULE } from "./agenda.js";
+import { DEMO_CLIENTS } from "./clientes-demo.js";
 
 export const RUBROS = Object.freeze({
   cafeteria: {
@@ -202,10 +203,12 @@ const SEED = {
 /**
  * Arma un negocio de ejemplo con pedidos repartidos en los últimos 7 días.
  * `random` se puede inyectar para que las pruebas sean repetibles.
+ * Con `clientId` (ver clientes-demo.js) usa los datos de ese negocio en vez de los de ejemplo.
  */
-export function buildDemoData(rubroId, { now = new Date(), random = mulberry32(7), uuid } = {}) {
-  const rubro = getRubro(rubroId);
-  const seed = SEED[rubro.id];
+export function buildDemoData(rubroId, { now = new Date(), random = mulberry32(7), uuid, clientId } = {}) {
+  const client = clientId ? DEMO_CLIENTS[clientId] : null;
+  const rubro = getRubro(client?.rubro ?? rubroId);
+  const seed = client ?? SEED[rubro.id];
   const id = uuid ?? (() => crypto.randomUUID());
   const pick = list => list[Math.floor(random() * list.length)];
   const methods = ["efectivo", "debito", "credito", "transferencia"];
@@ -286,7 +289,7 @@ export function buildDemoData(rubroId, { now = new Date(), random = mulberry32(7
   const hasAgenda = Boolean(rubro.bookingCategories);
   const online = new Set();
   if (hasAgenda) {
-    [[-1, 11], [-1, 16], [-2, 10], [-3, 15]].forEach(([dueDaysAgo, dueHour]) => {
+    [[-1, 11], [-1, 16], [-2, 10], [-3, 17]].forEach(([dueDaysAgo, dueHour]) => {
       addOrder({ daysAgo: 0, hour: 7, status: "nuevo", paid: false, dueDaysAgo, dueHour });
       online.add(orders[orders.length - 1].id);
     });
@@ -312,7 +315,14 @@ export function buildDemoData(rubroId, { now = new Date(), random = mulberry32(7
   }));
 
   return {
-    business: { id: id(), rubro: rubro.id, order_seq: number, ...seed.business, ...(hasAgenda ? { schedule: DEFAULT_SCHEDULE } : {}) },
+    business: {
+      id: id(),
+      rubro: rubro.id,
+      order_seq: number,
+      ...seed.business,
+      ...(hasAgenda ? { schedule: client?.schedule ?? DEFAULT_SCHEDULE } : {}),
+      ...(client ? { demo_client: client.id } : {}),
+    },
     products,
     customers,
     orders: orders.map(o => (online.has(o.id) ? { ...o, source: "online" } : o)),

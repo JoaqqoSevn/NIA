@@ -4,6 +4,7 @@
    Todo se calcula en la hora del negocio (Chile), no en la del visitante: alguien que reserva
    desde otro país o con VPN ve las mismas horas que el servidor (supabase/schema.sql). */
 import { addDays, dayKey, parseDayKey, whatsappNumber, LIMITS } from "./domain.js";
+import { demoQuery } from "./clientes-demo.js";
 
 /**
  * Horario por defecto. `hours` va por día de la semana (0 = domingo … 6 = sábado),
@@ -87,6 +88,7 @@ const tzOf = schedule => schedule.timeZone ?? BUSINESS_TZ;
 /** Inicio de cada bloque en que se atiende ese día, en minutos desde la medianoche. */
 export function openSlots(schedule, key) {
   const step = schedule.slotMinutes;
+  if ((schedule.closedDays ?? []).includes(key)) return []; // feriados y días que el local cierra
   const ranges = schedule.hours[weekday(key)] ?? [];
   return ranges.flatMap(([from, to]) => {
     const end = toMinutes(to);
@@ -147,7 +149,7 @@ export function scheduleSummary(schedule) {
  * En el demo siempre hay; en una cuenta real, solo cuando NIA la activó (nia_activar_reservas).
  */
 export function bookingPath(business, mode) {
-  if (mode === "demo") return "reservar/?demo";
+  if (mode === "demo") return `reservar/${demoQuery(business?.demo_client)}`;
   return business?.booking_enabled && business.slug ? `reservar/?n=${encodeURIComponent(business.slug)}` : null;
 }
 

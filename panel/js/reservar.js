@@ -11,6 +11,7 @@ import { availableTimes, bookableDays, validateBooking, icsEvent, scheduleSummar
 import { formatCLP, whatsappNumber } from "./domain.js";
 import { h, clear, icon, field, input, textarea, showErrors, formatDayLabel, downloadText } from "./ui.js";
 import { SUPPORT, SUPABASE } from "./config.js";
+import { demoClientId, demoQuery } from "./clientes-demo.js";
 
 const root = document.getElementById("app");
 const AFTERNOON = toMinutes("14:00");
@@ -23,7 +24,7 @@ async function boot() {
   const slug = (params.get("n") ?? "").toLowerCase();
   try {
     let source;
-    if (params.has("demo")) source = createDemoSource();
+    if (params.has("demo")) source = createDemoSource({ clientId: demoClientId() });
     else if (SLUG_RE.test(slug) && isSupabaseConfigured()) source = await createRemoteSource(SUPABASE, slug);
     else return renderNotReady();
     renderBooking(source, await source.load());
@@ -188,7 +189,7 @@ function renderDone(business, booking, schedule, isDemo) {
           shopPhone ? h("a", { class: "btn btn--wa btn--block", target: "_blank", rel: "noopener", href: `https://wa.me/${shopPhone}?text=${encodeURIComponent(message)}` },
             icon("whatsapp", 20), h("span", {}, "Escribir al local por WhatsApp")) : null,
           h("button", { type: "button", class: "btn btn--ghost btn--block", onclick: () => location.reload() }, "Hacer otra reserva")),
-        isDemo ? h("a", { class: "book__peek", href: "../?demo#/inicio" }, icon("spark", 18), h("span", {}, "Demo: ver cómo le llega al negocio"), icon("right", 18)) : null),
+        isDemo ? h("a", { class: "book__peek", href: panelLink() }, icon("spark", 18), h("span", {}, "Demo: ver cómo le llega al negocio"), icon("right", 18)) : null),
       footer()));
   window.scrollTo({ top: 0 });
 }
@@ -218,8 +219,11 @@ function hoursCard(business, schedule) {
 function demoBanner() {
   return h("div", { class: "book__demo" }, icon("spark", 18),
     h("span", {}, h("b", {}, "Demo. "), "Así verán tus clientes tu página. Las reservas llegan al panel de este mismo navegador."),
-    h("a", { href: "../?demo#/inicio" }, "Abrir el panel"));
+    h("a", { href: panelLink() }, "Abrir el panel"));
 }
+
+/** Link al panel demo, del mismo negocio si es una demo personalizada. */
+const panelLink = () => `../${demoQuery(demoClientId())}#/inicio`;
 
 function footer() {
   return h("footer", { class: "book__foot" }, "Reservas con ", h("a", { href: SUPPORT.site, target: "_blank", rel: "noopener" }, SUPPORT.brand));

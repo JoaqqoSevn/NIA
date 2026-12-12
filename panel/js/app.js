@@ -4,6 +4,7 @@ import { getRubro, RUBROS } from "./rubros.js";
 import { dayKey } from "./domain.js";
 import { h, clear, icon, button, toast, openDialog, field, input, showErrors } from "./ui.js";
 import { SUPPORT } from "./config.js";
+import { DEMO_CLIENTS, demoClientId } from "./clientes-demo.js";
 import * as inicio from "./views/inicio.js";
 import * as pedidos from "./views/pedidos.js";
 import * as productos from "./views/productos.js";
@@ -42,6 +43,14 @@ async function boot() {
   } catch (error) {
     console.error(error); // detalle técnico para soporte; el usuario ve un mensaje simple
     return renderFatal("No se pudo conectar con el panel. Revisa tu conexión a internet y recarga la página.");
+  }
+
+  // Demo de un negocio puntual (?demo=bluptica): entra directo con sus datos
+  const clientId = store.mode === "demo" ? demoClientId() : null;
+  if (clientId) {
+    const current = await store.loadBusiness().catch(() => null);
+    if (current?.demo_client !== clientId) await store.startDemo(DEMO_CLIENTS[clientId].rubro, clientId);
+    return startApp(store);
   }
 
   store.auth.onRecovery(() => askNewPassword(store));

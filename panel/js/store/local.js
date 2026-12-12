@@ -62,9 +62,9 @@ export function createLocalStore({ storage = globalThis.localStorage, now = () =
       onRecovery() {},
     },
 
-    /** Crea (o reemplaza) los datos de ejemplo del rubro elegido. */
-    async startDemo(rubroId) {
-      write(buildDemoData(rubroId, { now: now(), uuid }));
+    /** Crea (o reemplaza) los datos de ejemplo del rubro elegido, o los de un negocio (clientes-demo.js). */
+    async startDemo(rubroId, clientId) {
+      write(buildDemoData(rubroId, { now: now(), uuid, clientId }));
     },
 
     async loadBusiness() {

@@ -35,7 +35,7 @@ select public.nia_activar_reservas('<id>', 'optica-vision-clara',
               "5": [["10:00","13:30"],["15:00","19:00"]], "6": [["10:00","14:00"]]}}');
 ```
 
-Días: `"0"` = domingo … `"6"` = sábado. `slotMinutes` es lo que dura cada hora, `minNoticeMinutes` el aviso mínimo y `daysAhead` cuántos días hacia adelante se puede reservar.
+Días: `"0"` = domingo … `"6"` = sábado. Para cerrar feriados agrega `"closedDays": ["2026-12-25"]`. `slotMinutes` es lo que dura cada hora, `minNoticeMinutes` el aviso mínimo y `daysAhead` cuántos días hacia adelante se puede reservar.
 
 **Apagarla** (por ejemplo si deja de pagar): `select public.nia_desactivar_reservas('<id>');`
 
@@ -47,6 +47,28 @@ Días: `"0"` = domingo … `"6"` = sábado. `slotMinutes` es lo que dura cada ho
 - Lo que todavía no hay: verificación del celular ni captcha. Si un negocio recibe reservas falsas, el siguiente paso es Cloudflare Turnstile (gratis) con una Edge Function de Supabase.
 - El dueño no puede activarse la página ni cambiar el horario desde el panel: lo hace NIA (es un servicio pagado).
 - Las horas se calculan en hora de Chile (`America/Santiago`), aunque el visitante esté en otro país.
+
+### Demos personalizadas (con los datos del negocio)
+
+Para llegar a una reunión con el panel ya armado con el nombre, horario y servicios del cliente. Se definen en `js/clientes-demo.js` y se abren con `?demo=<id>`:
+
+- **Blúptica** (óptica, Av. Los Pajaritos 3786, Maipú, a pasos del Metro Del Sol):
+  - Página de reservas: `solucionesnia.netlify.app/panel/reservar/?demo=bluptica`
+  - Panel: `solucionesnia.netlify.app/panel/?demo=bluptica`
+  - Datos de su ficha de Google Maps (diciembre 2026). **Los precios son de referencia**: confírmalos con ellos.
+
+Cuando acepten, se crea su cuenta real y se activa su página con su horario:
+
+```sql
+select public.nia_activar_reservas('<id del negocio>', 'bluptica',
+  '{"slotMinutes": 30, "minNoticeMinutes": 60, "daysAhead": 14,
+    "closedDays": ["2026-12-25", "2027-01-01"],
+    "hours": {"0": [], "1": [["10:00","14:00"],["16:00","20:00"]], "2": [["10:00","14:00"],["16:00","20:00"]],
+              "3": [["10:00","14:00"],["16:00","20:00"]], "4": [["10:00","14:00"],["16:00","20:00"]],
+              "5": [["10:00","14:00"],["16:00","20:00"]], "6": [["10:00","14:00"]]}}');
+```
+
+`closedDays` son los feriados o días que el local cierra: esos días no se ofrecen horas.
 
 ### Mostrarlo en una reunión
 
