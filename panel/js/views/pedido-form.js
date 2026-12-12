@@ -1,4 +1,5 @@
 /* NIA Panel · tarjeta, detalle y formulario de un pedido (o reserva). */
+import { byGender } from "../rubros.js";
 import { h, clear, icon, button, openDialog, confirmDialog, field, input, textarea, showErrors, choiceGroup, formatWhen, toast } from "../ui.js";
 import { formatCLP, parseCLP, orderTotal, itemsSummary, isPaid, isPendingPayment, isClosed, nextStatus, validateOrder, normalize, whatsappNumber, dayKey, PAYMENT_METHODS } from "../domain.js";
 
@@ -115,14 +116,14 @@ export function openOrderDetail(ctx, order) {
     body,
     actions: [
       ctx.isOwner && button("Borrar", { variant: "ghost-danger", iconName: "trash", onClick: async () => {
-        const ok = await confirmDialog(`Se borrará el ${rubro.order} #${order.number} y no se puede recuperar. Si solo no se hizo, mejor usa "Cancelar".`, { confirmLabel: "Sí, borrar", danger: true });
+        const ok = await confirmDialog(`Se borrará ${byGender(rubro, "el", "la")} ${rubro.order} #${order.number} y no se puede recuperar. Si solo no se hizo, mejor usa "Cancelar".`, { confirmLabel: "Sí, borrar", danger: true });
         if (!ok) return;
         close();
-        await ctx.mutate(() => ctx.store.remove("orders", order.id), { success: `${capitalize(rubro.order)} borrado.`, tables: ["orders"] });
+        await ctx.mutate(() => ctx.store.remove("orders", order.id), { success: `${capitalize(rubro.order)} ${byGender(rubro, "borrado", "borrada")}.`, tables: ["orders"] });
       } }),
       order.status !== "cancelado" && !isClosed(order)
         ? button(`Cancelar ${rubro.order}`, { variant: "ghost", onClick: async () => {
-          const ok = await confirmDialog(`¿Cancelar el ${rubro.order} #${order.number}? Quedará en tu historial como cancelado.`, { confirmLabel: "Sí, cancelar" });
+          const ok = await confirmDialog(`¿Cancelar ${byGender(rubro, "el", "la")} ${rubro.order} #${order.number}? Quedará en tu historial como ${byGender(rubro, "cancelado", "cancelada")}.`, { confirmLabel: "Sí, cancelar" });
           if (!ok) return;
           close();
           await changeStatus(ctx, order, "cancelado");
@@ -289,7 +290,7 @@ export function openOrderForm(ctx, order = null, preset = {}) {
       const row = { ...value, customer_id };
       return order ? ctx.store.update("orders", order.id, row) : ctx.store.create("orders", row);
     }, {
-      success: order ? "Cambios guardados." : quick ? `Venta registrada: ${formatCLP(value.total)}` : `${capitalize(rubro.order)} guardado.`,
+      success: order ? "Cambios guardados." : quick ? `Venta registrada: ${formatCLP(value.total)}` : `${capitalize(rubro.order)} ${byGender(rubro, "guardado", "guardada")}.`,
       tables: ["orders", "customers"],
     });
     delete form.dataset.saving;

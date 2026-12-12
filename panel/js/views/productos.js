@@ -1,4 +1,5 @@
 /* NIA Panel · Productos o servicios: precios, categorías y "agotado" con un toque. */
+import { byGender } from "../rubros.js";
 import { h, clear, icon, button, input, textarea, field, showErrors, openDialog, confirmDialog, emptyState } from "../ui.js";
 import { formatCLP, validateProduct, normalize } from "../domain.js";
 
@@ -119,7 +120,7 @@ export function openProductForm(ctx, product = null) {
     body: form,
     actions: [
       product && ctx.isOwner ? button("Borrar", { variant: "ghost-danger", iconName: "trash", onClick: async () => {
-        const ok = await confirmDialog(`Se borrará "${product.name}". Los ${rubro.orders} antiguos lo seguirán mostrando. Si solo no lo tienes hoy, mejor márcalo como "${rubro.soldOut.toLowerCase()}".`, { confirmLabel: "Sí, borrar", danger: true });
+        const ok = await confirmDialog(`Se borrará "${product.name}". ${byGender(rubro, "Los", "Las")} ${rubro.orders} ${byGender(rubro, "antiguos", "antiguas")} lo seguirán mostrando. Si solo no lo tienes hoy, mejor márcalo como "${rubro.soldOut.toLowerCase()}".`, { confirmLabel: "Sí, borrar", danger: true });
         if (!ok) return;
         close();
         await ctx.mutate(() => ctx.store.remove("products", product.id), { success: "Borrado.", tables: ["products"] });

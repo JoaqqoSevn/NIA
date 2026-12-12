@@ -1,4 +1,5 @@
 /* NIA Panel · Inicio: lo que importa hoy, en una sola mirada. */
+import { byGender } from "../rubros.js";
 import { h, icon, button, emptyState, formatLongDay } from "../ui.js";
 import { formatCLP, ordersForToday, cashForDay, summarizeCash, isClosed, isPendingPayment, periodReport, byDueDate } from "../domain.js";
 import { orderCard } from "./pedido-form.js";
@@ -44,7 +45,7 @@ export function render(ctx) {
     : emptyState({
       iconName: "orders",
       title: `No hay ${rubro.orders} para hoy`,
-      text: `Cuando anotes un ${rubro.order} para hoy, aparecerá aquí en orden de hora.`,
+      text: `Cuando anotes ${byGender(rubro, "un", "una")} ${rubro.order} para hoy, aparecerá aquí en orden de hora.`,
       action: button(rubro.newOrder, { iconName: "plus", onClick: () => ctx.actions.newOrder() }),
     });
 
@@ -61,7 +62,7 @@ export function render(ctx) {
     onlineCard(ctx),
     h("div", { class: "split" },
       h("section", { class: "card" },
-        h("div", { class: "card__head" }, h("h2", {}, `Para hoy`), h("a", { href: "#/pedidos", class: "link" }, `Ver todos los ${rubro.orders}`)),
+        h("div", { class: "card__head" }, h("h2", {}, `Para hoy`), h("a", { href: "#/pedidos", class: "link" }, `Ver ${byGender(rubro, "todos los", "todas las")} ${rubro.orders}`)),
         list),
       h("section", { class: "card" },
         h("div", { class: "card__head" }, h("h2", {}, "Ventas de la semana"), h("a", { href: "#/reportes", class: "link" }, "Ver reportes")),

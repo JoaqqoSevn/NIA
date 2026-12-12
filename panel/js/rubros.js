@@ -13,6 +13,7 @@ export const RUBROS = Object.freeze({
     items: "productos",
     itemsTitle: "Productos y carta",
     order: "pedido",
+    orderGender: "m",
     orders: "pedidos",
     ordersTitle: "Pedidos",
     newOrder: "Nuevo pedido",
@@ -39,6 +40,7 @@ export const RUBROS = Object.freeze({
     items: "servicios",
     itemsTitle: "Servicios y precios",
     order: "reserva",
+    orderGender: "f",
     orders: "reservas",
     ordersTitle: "Reservas",
     newOrder: "Nueva reserva",
@@ -66,6 +68,7 @@ export const RUBROS = Object.freeze({
     items: "servicios",
     itemsTitle: "Servicios y productos",
     order: "reserva",
+    orderGender: "f",
     orders: "reservas",
     ordersTitle: "Reservas",
     newOrder: "Nueva reserva",
@@ -94,6 +97,7 @@ export const RUBROS = Object.freeze({
     items: "productos",
     itemsTitle: "Productos y stock",
     order: "pedido",
+    orderGender: "m",
     orders: "pedidos",
     ordersTitle: "Pedidos",
     newOrder: "Nuevo pedido",
@@ -115,6 +119,15 @@ export const RUBROS = Object.freeze({
 });
 
 export const getRubro = id => RUBROS[id] ?? RUBROS.cafeteria;
+
+/**
+ * Elige la forma que concuerda con la palabra del rubro: "el pedido" / "la reserva".
+ * @param {{ orderGender: "m" | "f" }} rubro
+ * @param {string} masculine
+ * @param {string} feminine
+ * @returns {string}
+ */
+export const byGender = (rubro, masculine, feminine) => (rubro.orderGender === "f" ? feminine : masculine);
 
 /* ---------- Datos de ejemplo para el modo demo ---------- */
 

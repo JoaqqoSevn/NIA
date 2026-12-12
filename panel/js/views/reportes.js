@@ -1,4 +1,5 @@
 /* NIA Panel · Reportes: cómo le fue al negocio, explicado en palabras simples. */
+import { byGender } from "../rubros.js";
 import { h, button, icon, downloadText, formatLongDay } from "../ui.js";
 import { formatCLP, periodReport, toCSV, dayKey, addDays, PAYMENT_METHODS } from "../domain.js";
 import { barChart, hbars } from "../charts.js";
@@ -51,7 +52,7 @@ export function render(ctx) {
         kpi("Ventas", formatCLP(r.ventas), trend, "accent"),
         kpi("Gastos", formatCLP(r.gastos), "Anotados en caja"),
         kpi("Ganancia", formatCLP(r.ganancia), "Todo lo que entró menos gastos", r.ganancia >= 0 ? "good" : "bad"),
-        kpi(`${rubro.ordersTitle} cobrados`, String(r.pedidos), `Promedio ${formatCLP(r.ticketPromedio)}`)),
+        kpi(`${rubro.ordersTitle} ${byGender(rubro, "cobrados", "cobradas")}`, String(r.pedidos), `Promedio ${formatCLP(r.ticketPromedio)}`)),
       insights.length ? h("section", { class: "card insights" }, h("h2", {}, "En simple"),
         h("ul", {}, insights.map(([i, text]) => h("li", {}, icon(i, 20), text)))) : null,
       h("section", { class: "card" }, h("div", { class: "card__head" }, h("h2", {}, "Ventas por día")),

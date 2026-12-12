@@ -1,6 +1,6 @@
 /* NIA Panel · arranque, inicio de sesión, menú y navegación. */
 import { createStore, isSupabaseConfigured } from "./store/index.js";
-import { getRubro, RUBROS } from "./rubros.js";
+import { getRubro, RUBROS, byGender } from "./rubros.js";
 import { dayKey } from "./domain.js";
 import { h, clear, icon, button, toast, openDialog, field, input, showErrors } from "./ui.js";
 import { SUPPORT } from "./config.js";
@@ -352,7 +352,7 @@ function openQuickActions(ctx) {
     title: "¿Qué quieres agregar?",
     size: "sm",
     body: h("div", { class: "quick-list" },
-      option("orders", rubro.newOrder, `Anota un ${rubro.order} con su ${rubro.dueShort.toLowerCase()}.`, ctx.actions.newOrder),
+      option("orders", rubro.newOrder, `Anota ${byGender(rubro, "un", "una")} ${rubro.order} con su ${rubro.dueShort.toLowerCase()}.`, ctx.actions.newOrder),
       option("receipt", "Venta rápida", "Alguien compró y pagó en el momento.", () => ctx.actions.newOrder({ quickSale: true })),
       option("cash", "Gasto", "Compraste insumos, pagaste la luz, etc.", ctx.actions.newExpense),
       option("box", `Nuevo ${rubro.item}`, `Agrégalo a tus ${rubro.items} con su precio.`, ctx.actions.newProduct),
