@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>NIA · Posts de reservas (demo barbería)</title>
+<!-- Necesita servidor local (mismo origen que el panel): python -m http.server 8765  →  http://127.0.0.1:8765/marketing/instagram/reservas-barberia.html -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="posts.css">
+<style>
+  .r h1 { font-size:96px; margin-top:34px; }
+  .r .sub { margin-top:22px; }
+  .demo-note { font:600 20px Manrope; opacity:.55; margin-top:14px; }
+
+  /* teléfono con el panel en vivo, cortado abajo */
+  .phone { position:relative; flex:none; width:520px; border:14px solid #2a2928; border-bottom:0; border-radius:56px 56px 0 0; overflow:hidden; background:#fff; }
+  .dark .phone { border-color:#3a3836; }
+  .phone iframe { display:block; width:390px; border:0; transform:scale(1.267); transform-origin:0 0; }
+  .phone .clip { width:100%; overflow:hidden; }
+
+  /* panel de escritorio en vivo */
+  .desk { flex:none; background:#fff; border-radius:24px; overflow:hidden; box-shadow:0 34px 60px -24px rgba(17,16,16,.5); }
+  .desk .chrome { height:44px; background:#ebe5da; display:flex; align-items:center; gap:10px; padding:0 20px; }
+  .desk .chrome i { width:13px; height:13px; border-radius:50%; background:#cfc6b8; }
+  .desk .chrome span { margin-left:14px; font:700 18px Manrope; color:var(--muted); background:#f7f3ec; padding:5px 18px; border-radius:999px; }
+  .desk .clip { overflow:hidden; }
+  .desk iframe { display:block; width:1280px; border:0; transform:scale(.71875); transform-origin:0 0; }
+
+  .row2 { display:flex; gap:44px; align-items:flex-end; margin-top:auto; }
+  .stack-bottom { margin-top:auto; display:flex; flex-direction:column; }
+  .steps.small li { font-size:28px; }
+  .steps.small b { width:54px; height:54px; font-size:26px; }
+  .dark .steps b { background:var(--coral); color:var(--ink); }
+  .side { padding-bottom:60px; display:grid; gap:26px; }
+  .pop { position:absolute; z-index:3; background:var(--cream); color:var(--ink); border-radius:22px; padding:20px 26px; font:800 28px/1.25 Manrope; box-shadow:0 24px 44px -14px rgba(0,0,0,.55); }
+  .pop small { display:block; font:700 20px Manrope; color:var(--muted); }
+  .pop b { color:var(--coral); }
+  .foot { position:relative; z-index:2; background:inherit; }
+  .post.dark .foot { background:var(--ink); }
+  .post.coral-bg .foot { background:var(--coral); }
+  .post:not(.dark):not(.coral-bg) .foot { background:var(--paper); }
+</style>
+</head>
+<body>
+<div class="wall">
+
+<!-- R1 · Abierta 24/7 -->
+<section class="post r dark" id="r1">
+  <span class="tag">Reservas en línea</span>
+  <h1>Tu barbería toma reservas <em>mientras tú cortas.</em></h1>
+  <div class="row2">
+    <div class="side">
+      <ul class="steps small">
+        <li><b>✂</b>Tus servicios y precios</li>
+        <li><b>📅</b>Solo tus horas libres</li>
+        <li><b>📲</b>Desde el celular, sin descargar nada</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="clip" style="height:640px"><iframe data-src="/panel/reservar/?demo" style="height:560px" data-hide=".book__demo"></iframe></div></div>
+  </div>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="cta">Escribe BARBERÍA al +56 9 4554 2404</div></div>
+</section>
+
+<!-- R2 · Eligen día y hora -->
+<section class="post r" id="r2">
+  <span class="tag">Así reserva tu cliente</span>
+  <h1>Elige servicio, día y hora. <em>Listo.</em></h1>
+  <p class="sub">Sin llamar y sin esperar a que contestes el WhatsApp.</p>
+  <div class="row2">
+    <div class="side">
+      <ul class="steps small">
+        <li><b>1</b>Elige el servicio</li>
+        <li><b>2</b>Elige día y hora libre</li>
+        <li><b>3</b>Deja su nombre y celular</li>
+        <li><b>4</b>Te llega al panel</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="clip" style="height:740px"><iframe data-src="/panel/reservar/?demo" style="height:640px" data-hide=".book__demo" data-pick="1" data-scroll=".book__days" data-offset="70"></iframe></div></div>
+  </div>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="cta">Pide la demo por WhatsApp</div></div>
+</section>
+
+<!-- R3 · Te llega al panel -->
+<section class="post r coral-bg" id="r3">
+  <span class="tag">Lo que ves tú</span>
+  <h1>Y a ti te llega <em>así de ordenado.</em></h1>
+  <p class="sub">Cada reserva con nombre, servicio, día y hora. Marcada como “Reservó en línea”.</p>
+  <div class="stack-bottom" style="margin-bottom:50px">
+    <div class="desk"><div class="chrome"><i></i><i></i><i></i><span>Panel · Barbería El Bigote</span></div><div class="clip" style="height:520px"><iframe data-src="/panel/?demo#/inicio" style="height:724px" data-hide=".demo-banner" data-scrolltext="Reservas por internet" data-offset="30"></iframe></div></div>
+  </div>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="cta">Escribe BARBERÍA al +56 9 4554 2404</div></div>
+</section>
+
+<!-- R4 · Tu día de un vistazo -->
+<section class="post r" id="r4">
+  <span class="tag">Tu agenda</span>
+  <h1>Abres el celular y sabes <em>a quién atiendes hoy.</em></h1>
+  <div class="row2">
+    <div class="side">
+      <ul class="steps small">
+        <li><b>✓</b>Marcas cada corte como atendido</li>
+        <li><b>$</b>Ves quién te debe</li>
+        <li><b>💬</b>Avisas al cliente por WhatsApp</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="clip" style="height:600px"><iframe data-src="/panel/?demo#/pedidos" style="height:520px" data-hide=".demo-banner" data-scroll=".order-list" data-offset="20"></iframe></div></div>
+  </div>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="cta">Pide la demo por WhatsApp</div></div>
+</section>
+
+<!-- R5 · Cuánto ganaste -->
+<section class="post r dark" id="r5">
+  <span class="tag">Caja y ventas</span>
+  <h1>¿Cuánto hiciste hoy? <em>Ya está sumado.</em></h1>
+  <p class="sub">Lo cobrado, lo que te deben y los gastos del día. Sin cuaderno y sin calculadora.</p>
+  <div class="stack-bottom" style="margin-bottom:50px">
+    <div class="desk"><div class="chrome"><i></i><i></i><i></i><span>Panel · Barbería El Bigote</span></div><div class="clip" style="height:600px"><iframe data-src="/panel/?demo#/inicio" style="height:835px" data-hide=".demo-banner"></iframe></div></div>
+  </div>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="cta">Escribe BARBERÍA al +56 9 4554 2404</div></div>
+</section>
+
+<!-- R6 · Link en la bio -->
+<section class="post r coral-bg" id="r6">
+  <span class="tag">Un link para todo</span>
+  <h1>Ponlo en tu bio. <em>Que reserven desde Instagram.</em></h1>
+  <div class="row2">
+    <div class="side">
+      <ul class="steps small">
+        <li><b>🔗</b>Un link para tu bio y tus historias</li>
+        <li><b>▦</b>Un QR para el espejo o la caja</li>
+        <li><b>✂</b>Hecho para barberías y peluquerías</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="clip" style="height:600px"><iframe data-src="/panel/?demo#/ajustes" style="height:520px" data-hide=".demo-banner" data-scrolltext="Tu página de reservas" data-offset="20" data-link="solucionesnia.netlify.app/panel/reservar/?n=el-bigote"></iframe></div></div>
+  </div>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="cta">Pide la tuya: +56 9 4554 2404</div></div>
+</section>
+
+</div>
+<script type="module">
+  import { createLocalStore } from "/panel/js/store/local.js";
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const waitFor = async (fn, tries = 40) => { for (let i = 0; i < tries; i++) { const v = fn(); if (v) return v; await sleep(100); } return null; };
+
+  // Siempre parte desde la demo de barbería, con fechas de hoy.
+  await createLocalStore().startDemo("barberia");
+
+  const p = new URLSearchParams(location.search).get("p");
+  if (p) { document.body.classList.add("solo"); document.getElementById(p).classList.add("on"); }
+
+  async function prepare(frame) {
+    const { hide, pick, scroll, scrolltext, offset = 0, link } = frame.dataset;
+    const doc = await waitFor(() => {
+      const d = frame.contentDocument;
+      return d && d.location.href !== "about:blank" && d.querySelector(".book__opt, .card, .order-list") ? d : null;
+    }, 80);
+    if (!doc) return;
+    // El panel tiene CSP sin estilos inline: se quitan los avisos de demo del DOM.
+    const removeHidden = () => doc.querySelectorAll(hide).forEach(e => e.remove());
+    removeHidden();
+    new frame.contentWindow.MutationObserver(removeHidden).observe(doc.body, { childList: true, subtree: true });
+    if (pick) {
+      doc.querySelectorAll(".book__opt")[Number(pick)]?.click();
+      await sleep(200);
+      const day = await waitFor(() => doc.querySelectorAll(".book__days button")[1]);
+      day?.click();
+      await sleep(250);
+      const slot = await waitFor(() => [...doc.querySelectorAll(".book__tgrid button")].find(b => !b.disabled));
+      slot?.click();
+    }
+    if (link) [...doc.querySelectorAll("a, p, span")].filter(e => e.children.length === 0 && e.textContent.trim().startsWith("http://127.0.0.1")).forEach(e => { e.textContent = link; });
+    await sleep(200);
+    let target = scroll ? doc.querySelector(scroll) : null;
+    if (scrolltext) target = [...doc.querySelectorAll("h1,h2,h3")].find(e => e.textContent.trim().startsWith(scrolltext));
+    if (target) {
+      const box = target.closest(".card") ?? target;
+      frame.contentWindow.scrollTo(0, box.getBoundingClientRect().top + frame.contentWindow.scrollY - Number(offset));
+    }
+  }
+
+  const frames = [...document.querySelectorAll("iframe[data-src]")].filter(f => !p || f.closest(".post").id === p);
+  frames.forEach(f => { f.src = f.dataset.src; });
+  await Promise.all(frames.map(f => prepare(f).catch(console.error)));
+  document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+  :root { --ink:#111010; --paper:#f4efe6; --cream:#fbf8f2; --coral:#ff6168; --muted:#6b6660; --line:#e3dccf; --ok:#2f9e6b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#ccc; font-family:Manrope, sans-serif; color:var(--ink); }
+  body.solo { background:var(--paper); }
+  .wall { display:flex; flex-wrap:wrap; gap:40px; padding:40px; }
+  .post { width:1080px; height:1350px; position:relative; overflow:hidden; background:var(--paper); padding:84px 80px 0; display:flex; flex-direction:column; }
+  body.solo .wall { padding:0; gap:0; }
+  body.solo .post { display:none; }
+  body.solo .post.on { display:flex; }
+  .dark { background:var(--ink); color:var(--cream); }
+  .coral-bg { background:var(--coral); }
+
+  .tag { align-self:flex-start; font:800 26px Manrope; letter-spacing:.08em; text-transform:uppercase; padding:12px 22px; border-radius:999px; background:var(--ink); color:var(--cream); }
+  .dark .tag { background:var(--coral); color:var(--ink); }
+  .coral-bg .tag { background:var(--ink); color:var(--coral); }
+  h1 { font-family:'Bricolage Grotesque'; font-weight:800; font-size:104px; line-height:.95; letter-spacing:-.035em; margin-top:40px; }
+  h1 em { font-style:normal; color:var(--coral); }
+  .coral-bg h1 em { color:var(--cream); }
+  .sub { font:600 36px/1.3 Manrope; margin-top:28px; max-width:860px; color:var(--muted); }
+  .dark .sub { color:#bdb6ac; }
+  .coral-bg .sub { color:var(--ink); opacity:.8; }
+
+  .foot { margin-top:auto; height:150px; display:flex; align-items:center; justify-content:space-between; border-top:3px solid var(--ink); }
+  .dark .foot { border-color:#3a3836; }
+  .brand { display:flex; align-items:center; gap:18px; font:800 38px 'Bricolage Grotesque'; }
+  .brand img { width:64px; height:64px; border-radius:16px; }
+  .dark .brand img { background:var(--cream); padding:6px; }
+  .cta { font:800 30px Manrope; background:var(--coral); color:var(--ink); padding:22px 30px; border-radius:18px; }
+  .dark .cta { background:var(--cream); }
+  .coral-bg .cta { background:var(--ink); color:var(--cream); }
+  .price { font:700 30px Manrope; margin-top:26px; }
+  .price b { font:800 54px 'Bricolage Grotesque'; color:var(--coral); letter-spacing:-.02em; }
+  .coral-bg .price b { color:var(--ink); }
+
+  /* shared UI-mock bits */
+  .card { background:#fff; border-radius:28px; box-shadow:0 30px 60px -20px rgba(17,16,16,.35); overflow:hidden; }
+  .shot { width:100%; display:block; }
+
+  /* 1 · pedidos */
+  .p1 .stage { position:relative; margin-top:52px; height:560px; }
+  .p1 .notebook { position:absolute; left:0; top:40px; width:380px; height:470px; background:#fffdf5; border-radius:14px; transform:rotate(-7deg); box-shadow:0 20px 40px -15px rgba(0,0,0,.35);
+    background-image:repeating-linear-gradient(#fffdf5 0 50px, #b9d3e8 50px 52px); padding:40px 34px; font:600 30px/52px 'Comic Sans MS', cursive; color:#4a5a8a; }
+  .p1 .notebook s { color:#b44; }
+  .p1 .x { position:absolute; left:150px; top:200px; font:800 200px 'Bricolage Grotesque'; color:var(--coral); transform:rotate(-12deg); line-height:1; }
+  .p1 .card { position:absolute; right:0; top:0; width:560px; }
+  .p1 .bar { background:var(--ink); color:var(--cream); font:800 26px Manrope; padding:22px 28px; display:flex; justify-content:space-between; }
+  .row { display:flex; justify-content:space-between; align-items:center; padding:24px 28px; border-bottom:2px solid #f0ebe2; font:700 26px Manrope; }
+  .row small { display:block; font:600 21px Manrope; color:var(--muted); margin-top:4px; }
+  .pill { font:800 20px Manrope; padding:9px 16px; border-radius:999px; white-space:nowrap; }
+  .pill.a { background:#fff1c9; color:#8a6400; } .pill.b { background:#d9f2e6; color:#1d6e49; } .pill.c { background:#ffe0e1; color:#b3262d; }
+
+  /* 2 · reservas */
+  .p2 .phone { margin:48px auto 0; width:520px; height:640px; background:var(--cream); border-radius:48px 48px 0 0; border:14px solid #2a2928; border-bottom:0; padding:40px 34px; color:var(--ink); }
+  .p2 .phone h3 { font:800 34px 'Bricolage Grotesque'; }
+  .p2 .phone p { font:600 22px Manrope; color:var(--muted); margin:6px 0 24px; }
+  .days { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:26px; }
+  .days div { text-align:center; padding:14px 0; border-radius:16px; background:#fff; font:800 22px Manrope; }
+  .days div small { display:block; font:600 16px Manrope; color:var(--muted); }
+  .days .sel { background:var(--ink); color:var(--cream); } .days .sel small { color:#bdb6ac; }
+  .days .off { opacity:.35; text-decoration:line-through; }
+  .slots { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .slots div { text-align:center; padding:18px 0; border-radius:14px; border:2px solid var(--line); font:700 24px Manrope; background:#fff; }
+  .slots .taken { opacity:.3; text-decoration:line-through; }
+  .slots .pick { background:var(--coral); border-color:var(--coral); color:var(--ink); }
+  .p2 .moon { position:absolute; right:56px; top:1060px; font:800 30px Manrope; background:var(--cream); color:var(--ink); padding:20px 26px; border-radius:22px; transform:rotate(6deg); box-shadow:0 20px 40px -10px rgba(0,0,0,.5); }
+  .p2 .moon b { color:var(--coral); }
+
+  /* 3 · stock */
+  .p3 .card { margin-top:50px; }
+  .p3 .bar { background:var(--ink); color:var(--cream); font:800 26px Manrope; padding:22px 30px; display:flex; justify-content:space-between; }
+  .meter { width:200px; height:16px; background:#eee7db; border-radius:99px; overflow:hidden; margin-top:10px; }
+  .meter i { display:block; height:100%; background:var(--ok); border-radius:99px; }
+  .meter.low i { background:var(--coral); }
+  .qty { font:800 40px 'Bricolage Grotesque'; text-align:right; }
+  .alert { margin-top:30px; background:var(--ink); color:var(--cream); border-radius:22px; padding:26px 30px; font:700 28px Manrope; display:flex; gap:20px; align-items:center; }
+  .alert span { font-size:44px; }
+
+  /* 4 · QR */
+  .p4 .stage { display:flex; gap:40px; align-items:center; margin-top:56px; }
+  .qrbox { width:400px; flex:none; background:var(--cream); border-radius:32px; padding:34px; text-align:center; transform:rotate(-4deg); box-shadow:0 30px 50px -20px rgba(0,0,0,.4); }
+  .qrbox svg { width:100%; display:block; }
+  .qrbox p { font:800 28px Manrope; margin-top:18px; }
+  .qrbox small { font:600 20px Manrope; color:var(--muted); }
+  .steps { list-style:none; display:grid; gap:22px; }
+  .steps li { display:flex; gap:20px; align-items:center; font:700 32px/1.2 Manrope; }
+  .steps b { flex:none; width:62px; height:62px; border-radius:50%; background:var(--ink); color:var(--coral); display:grid; place-items:center; font:800 30px 'Bricolage Grotesque'; }
+
+  /* 5 · vitrina */
+  .p5 .stage { margin-top:60px; display:flex; gap:30px; align-items:flex-end; }
+  .p5 .card { width:580px; flex:none; }
+  .p5 .ticks { list-style:none; display:grid; gap:18px; font:700 28px Manrope; }
+  .p5 .ticks li::before { content:"✓"; color:var(--coral); font-weight:800; margin-right:12px; }
+  .guarantee { margin-top:60px; border:3px dashed var(--coral); border-radius:24px; padding:22px 28px; font:800 32px 'Bricolage Grotesque'; }
+
+  /* 6 · webs */
+  .p6 .phones { display:flex; gap:26px; margin-top:52px; justify-content:center; }
+  .p6 .ph { width:290px; height:560px; border-radius:36px; border:10px solid var(--ink); overflow:hidden; background:#fff; box-shadow:0 30px 50px -20px rgba(0,0,0,.35); }
+  .p6 .ph:nth-child(2) { transform:translateY(-34px); }
+  .p6 .ph img { width:100%; display:block; }
+  .p6 .names { display:flex; justify-content:center; gap:26px; font:700 22px Manrope; color:var(--muted); margin-top:18px; }
+  .p6 .names span { width:290px; text-align:center; }
+
+  /* 7 · menú */
+  .menu { list-style:none; margin-top:30px; display:grid; gap:0; }
+  .menu li { display:flex; justify-content:space-between; align-items:baseline; padding:19px 0; border-bottom:2px solid rgba(17,16,16,.2); }
+  .menu li b { font:800 42px 'Bricolage Grotesque'; letter-spacing:-.02em; }
+  .menu li span { font:600 24px Manrope; display:block; margin-top:4px; }
+  .menu li i { font:800 28px Manrope; font-style:normal; white-space:nowrap; }

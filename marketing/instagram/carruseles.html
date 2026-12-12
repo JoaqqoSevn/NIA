@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>NIA · Carruseles de Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="posts.css">
+<style>
+  .count { position:absolute; top:92px; right:80px; font:800 26px Manrope; opacity:.55; }
+  .swipe { font:800 28px Manrope; display:flex; align-items:center; gap:14px; }
+  .swipe::after { content:"→"; font-size:44px; line-height:1; color:var(--coral); }
+  .coral-bg .swipe::after { color:var(--ink); }
+  .dark .count { opacity:.6; }
+
+  /* señales */
+  .big-n { font:800 300px/0.8 'Bricolage Grotesque'; color:var(--coral); letter-spacing:-.06em; margin-top:56px; }
+  .signal h1 { font-size:92px; margin-top:34px; }
+  .quote { margin-top:40px; display:grid; gap:16px; }
+  .bubble { align-self:flex-start; max-width:720px; background:#fff; border-radius:28px 28px 28px 8px; padding:22px 30px; font:700 32px Manrope; box-shadow:0 14px 30px -18px rgba(17,16,16,.4); }
+  .bubble.me { justify-self:end; background:#d8f5c8; border-radius:28px 28px 8px 28px; }
+  .dark .bubble { color:var(--ink); }
+  .fix { margin-top:auto; margin-bottom:40px; display:flex; gap:22px; align-items:center; background:var(--ink); color:var(--cream); border-radius:26px; padding:28px 32px; font:700 30px/1.3 Manrope; }
+  .fix b { flex:none; font:800 22px Manrope; text-transform:uppercase; letter-spacing:.08em; background:var(--coral); color:var(--ink); padding:10px 16px; border-radius:999px; }
+  .dark .fix { background:var(--cream); color:var(--ink); }
+  .coral-bg .fix b { background:var(--coral); }
+
+  .fix + .foot { margin-top:0; }
+  .cover h1 { font-size:118px; margin-top:60px; }
+  #a1 h1 { font-size:96px; margin-top:44px; }
+  #a1 .sub { margin-top:20px; }
+  .teaser { list-style:none; margin-top:34px; display:grid; gap:12px; counter-reset:n; }
+  .teaser li { counter-increment:n; display:flex; gap:22px; align-items:center; background:var(--cream); border-radius:20px; padding:16px 26px; font:700 29px Manrope; }
+  .teaser li::before { content:"0" counter(n); font:800 30px 'Bricolage Grotesque'; color:var(--coral); }
+  .post.case h1 { font-size:88px; }
+  .cover .sub { font-size:40px; }
+  .checks { list-style:none; margin-top:56px; display:grid; gap:30px; }
+  .checks li { display:flex; gap:22px; align-items:center; font:700 38px/1.2 Manrope; }
+  .checks li::before { content:""; flex:none; width:44px; height:44px; border-radius:12px; border:4px solid var(--ink); background:var(--cream); }
+
+  /* caso */
+  .browser { margin-top:46px; background:#fff; border-radius:24px; overflow:hidden; box-shadow:0 34px 60px -24px rgba(17,16,16,.45); }
+  .browser .chrome { height:46px; background:#ebe5da; display:flex; align-items:center; gap:10px; padding:0 20px; }
+  .browser .chrome i { width:14px; height:14px; border-radius:50%; background:#cfc6b8; }
+  .browser .chrome span { margin-left:16px; font:700 18px Manrope; color:var(--muted); background:#f7f3ec; padding:6px 18px; border-radius:999px; }
+  .browser img { display:block; width:100%; }
+  .note { font:600 20px Manrope; color:var(--muted); margin-top:16px; }
+  .dark .note { color:#9d968c; }
+  .case-cover { display:flex; gap:44px; align-items:flex-end; margin-top:44px; }
+  .case-cover .ph { flex:none; width:310px; height:560px; border-radius:42px; border:12px solid var(--cream); overflow:hidden; box-shadow:0 34px 60px -20px rgba(0,0,0,.6); transform:rotate(3deg); }
+  .case-cover .ph img { width:100%; display:block; }
+  .facts { list-style:none; display:grid; gap:26px; padding-bottom:30px; }
+  .facts li { font:700 30px/1.25 Manrope; border-left:6px solid var(--coral); padding-left:22px; }
+  .facts li small { display:block; font:600 22px Manrope; color:#bdb6ac; margin-top:4px; }
+  .lead { font:600 34px/1.35 Manrope; margin-top:26px; max-width:900px; }
+  .lead b { color:var(--coral); }
+</style>
+</head>
+<body>
+<div class="wall">
+
+<!-- ═════ CARRUSEL 1 · 5 SEÑALES ═════ -->
+
+<section class="post cover coral-bg" id="a1">
+  <span class="tag">Guarda este post</span><span class="count">1/7</span>
+  <h1>5 señales de que tu negocio ya no da más con <em>WhatsApp y un cuaderno.</em></h1>
+  <p class="sub">¿Cuántas te pasan? Cuéntalas.</p>
+  <ul class="teaser"><li>Contestas lo mismo todo el día</li><li>Se te olvidan pedidos</li><li>Te enteras tarde de lo que se acabó</li><li>Sin ti, nadie sabe nada</li><li>Las ventas no te cuadran</li></ul>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="swipe">Desliza</div></div>
+</section>
+
+<section class="post signal" id="a2">
+  <span class="tag">Señal</span><span class="count">2/7</span>
+  <div class="big-n">01</div>
+  <h1>Contestas lo mismo <em>diez veces al día.</em></h1>
+  <div class="quote"><div class="bubble">¿Cuánto sale la torta para 20? 🎂</div><div class="bubble">Hola, ¿tienen hora para mañana?</div><div class="bubble">¿Hasta qué hora atienden?</div></div>
+  <div class="fix"><b>Solución</b>Una página con tus precios, horarios y reservas. Responde por ti.</div>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="swipe">Desliza</div></div>
+</section>
+
+<section class="post signal dark" id="a3">
+  <span class="tag">Señal</span><span class="count">3/7</span>
+  <div class="big-n">02</div>
+  <h1>Un pedido se te <em>olvidó.</em> O lo entregaste dos veces.</h1>
+  <div class="quote"><div class="bubble">Hola, vengo a buscar mi pedido 🙂</div><div class="bubble me">¿Qué pedido? 😰</div></div>
+  <div class="fix"><b>Solución</b>Un panel de pedidos: cada uno con fecha, cliente y estado.</div>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="swipe">Desliza</div></div>
+</section>
+
+<section class="post signal" id="a4">
+  <span class="tag">Señal</span><span class="count">4/7</span>
+  <div class="big-n">03</div>
+  <h1>Te enteras de que algo se acabó <em>cuando el cliente lo pide.</em></h1>
+  <div class="quote"><div class="bubble">¿Te queda de la de frambuesa?</div><div class="bubble me">Uy, justo se nos acabó 😅</div></div>
+  <div class="fix"><b>Solución</b>Control de stock que te avisa antes de quedarte sin nada.</div>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="swipe">Desliza</div></div>
+</section>
+
+<section class="post signal dark" id="a5">
+  <span class="tag">Señal</span><span class="count">5/7</span>
+  <div class="big-n">04</div>
+  <h1>Si tú no estás, <em>nadie sabe nada.</em></h1>
+  <p class="sub">Los pedidos, los precios y los clientes están en tu cabeza o en tu celular. Si te enfermas un día, el negocio se detiene.</p>
+  <div class="fix"><b>Solución</b>Un panel que todo tu equipo puede ver, desde cualquier celular.</div>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="swipe">Desliza</div></div>
+</section>
+
+<section class="post signal" id="a6">
+  <span class="tag">Señal</span><span class="count">6/7</span>
+  <div class="big-n">05</div>
+  <h1>Para saber cuánto vendiste, <em>sacas la calculadora.</em></h1>
+  <p class="sub">Y al final del mes igual no te cuadra.</p>
+  <div class="fix"><b>Solución</b>Tus ventas del día, la semana y el mes, sumadas solas en tu panel.</div>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="swipe">Desliza</div></div>
+</section>
+
+<section class="post cover dark" id="a7">
+  <span class="tag">¿Y ahora?</span><span class="count">7/7</span>
+  <h1>¿Te pasan 2 o más? <em>Lo ordenamos.</em></h1>
+  <ul class="checks"><li>Te mostramos una demo en vivo</li><li>Precio fijo y plazo por escrito</li><li>Hablas directo con quien lo hace</li></ul>
+  <p class="price" style="margin-top:80px;color:var(--cream);font-size:40px">Escribe <b style="font-size:80px">PANEL</b> por WhatsApp<br>y te respondemos en menos de 24 horas.</p>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="cta">+56 9 4554 2404</div></div>
+</section>
+
+<!-- ═════ CARRUSEL 2 · CASO ZURYS ═════ -->
+
+<section class="post dark" id="b1">
+  <span class="tag">Caso real</span><span class="count">1/6</span>
+  <h1>Una pastelería de Maipú que <em>vende tortas</em> mientras hornea.</h1>
+  <div class="case-cover">
+    <div class="ph"><img src="../../assets/img/zurys-movil.webp" alt=""></div>
+    <ul class="facts">
+      <li>La web<small>Su carta y su marca, en el celular</small></li>
+      <li>Encargos en línea<small>Pagan y retiran con QR</small></li>
+      <li>Panel del equipo<small>Pedidos, precios y stock</small></li>
+    </ul>
+  </div>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="swipe">Mira cómo</div></div>
+</section>
+
+<section class="post case" id="b2">
+  <span class="tag">01 · La web</span><span class="count">2/6</span>
+  <h1>Primero, una web <em>con su cara.</em></h1>
+  <p class="lead">Zurys es una cafetería y pastelería familiar. Su web muestra la carta, su historia y cómo llegar, hecha para leerse en el celular.</p>
+  <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>zurys.cl</span></div><img src="../../assets/img/zurys-web-1280.webp" alt=""></div>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="swipe">Desliza</div></div>
+</section>
+
+<section class="post case" id="b3">
+  <span class="tag">02 · Encargos</span><span class="count">3/6</span>
+  <h1>El cliente encarga <em>solo.</em></h1>
+  <p class="lead">Elige entre <b>más de 20 sabores</b> y el tamaño, paga en línea con Mercado Pago y retira con un <b>código QR</b>.</p>
+  <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>zurys.cl/tortas</span></div><img src="../../assets/img/zurys-catalogo-1280.webp" alt=""></div>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="swipe">Desliza</div></div>
+</section>
+
+<section class="post case" id="b4">
+  <span class="tag">03 · El panel</span><span class="count">4/6</span>
+  <h1>El equipo abre el panel y <em>sabe qué hacer hoy.</em></h1>
+  <p class="lead">Los retiros del día, quién debe saldo y un botón para entregar con el código del cliente.</p>
+  <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>Panel de Zurys · Hoy</span></div><img src="../../assets/img/zurys-panel-1280.webp" alt=""></div>
+  <p class="note">El panel aparece con pedidos de ejemplo para cuidar los datos de los clientes de Zurys.</p>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="swipe">Desliza</div></div>
+</section>
+
+<section class="post case" id="b5">
+  <span class="tag">04 · Sin depender de nadie</span><span class="count">5/6</span>
+  <h1>Cambian precios y tortas <em>ellos mismos.</em></h1>
+  <p class="lead">Qué tortas se ven, cuánto cuestan y cuáles van en portada. Y el stock avisa cuando algo baja del mínimo.</p>
+  <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>Panel de Zurys · Tortas</span></div><img src="../../assets/img/zurys-panel-tortas-1280.webp" alt=""></div>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="swipe">Desliza</div></div>
+</section>
+
+<section class="post cover coral-bg" id="b6">
+  <span class="tag">Tu turno</span><span class="count">6/6</span>
+  <h1>¿Quieres algo así para <em>tu negocio?</em></h1>
+  <p class="sub">Lo armamos a la medida de tu rubro: pastelería, barbería, almacén, óptica o restorán.</p>
+  <ul class="checks"><li>Web, encargos y panel, o solo lo que necesites</li><li>Precio fijo y plazo por escrito</li><li>Mira el caso completo en zurys.cl</li></ul>
+  <div class="foot"><div class="brand"><img src="../../assets/img/nia-logo-192.png" alt="">NIA.cl</div><div class="cta">WhatsApp +56 9 4554 2404</div></div>
+</section>
+
+</div>
+<script>
+  const p = new URLSearchParams(location.search).get('p');
+  if (p) { document.body.classList.add('solo'); document.getElementById(p).classList.add('on'); }
+</script>
+</body>
+</html>
