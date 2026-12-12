@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Blúptica, favicon">
+  <title>Blúptica, favicon</title>
+  <rect width="512" height="512" rx="112" fill="#0F2A4A"/><g transform="translate(70 61) scale(3)" fill="none" stroke="#EAF1FF" stroke-width="10" stroke-linecap="round">
+    <circle cx="40" cy="68" r="22"/>
+    <circle cx="84" cy="68" r="22"/>
+    <path d="M18 14v54M62 68v48"/>
+  </g>
+</svg>

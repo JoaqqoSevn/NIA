@@ -1,6 +1,9 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
-import { DEMO_CLIENTS, demoClientId, demoQuery } from "../js/clientes-demo.js";
+import { DEMO_CLIENTS, demoClientId, demoQuery, brandFor } from "../js/clientes-demo.js";
+import { assetUrl } from "../js/marca.js";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { buildDemoData } from "../js/rubros.js";
 import { bookingPath, availableTimes, openSlots, timeLabel, scheduleSummary } from "../js/agenda.js";
 import { createDemoSource } from "../js/reserva-fuentes.js";
@@ -65,5 +68,22 @@ describe("demo de Blúptica", () => {
     assert.ok(data.services.every(s => ["Exámenes", "Servicios"].includes(s.category)));
     const again = await createDemoSource({ store, clientId: "bluptica" }).load();
     assert.equal(again.business.id, data.business.id); // no la reinicia si ya era Blúptica
+  });
+});
+
+describe("marca de Blúptica", () => {
+  test("solo la demo de Blúptica trae su marca", () => {
+    assert.equal(brandFor({ demo_client: "bluptica" }), DEMO_CLIENTS.bluptica.brand);
+    assert.equal(brandFor({}), null);
+    assert.equal(brandFor(null), null);
+  });
+
+  test("los archivos del logo existen y el texto sobre el azul es blanco", () => {
+    const { brand } = DEMO_CLIENTS.bluptica;
+    for (const file of [brand.logo, brand.icon, brand.favicon]) {
+      assert.ok(existsSync(fileURLToPath(assetUrl(file))), file);
+    }
+    assert.equal(brand.vars["--coral"], "#2E6BFF");
+    assert.equal(brand.vars["--on-accent"], "#FFFFFF");
   });
 });

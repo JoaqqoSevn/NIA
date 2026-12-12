@@ -4,7 +4,8 @@ import { getRubro, RUBROS } from "./rubros.js";
 import { dayKey } from "./domain.js";
 import { h, clear, icon, button, toast, openDialog, field, input, showErrors } from "./ui.js";
 import { SUPPORT } from "./config.js";
-import { DEMO_CLIENTS, demoClientId } from "./clientes-demo.js";
+import { DEMO_CLIENTS, demoClientId, brandFor } from "./clientes-demo.js";
+import { applyBrand, assetUrl } from "./marca.js";
 import * as inicio from "./views/inicio.js";
 import * as pedidos from "./views/pedidos.js";
 import * as productos from "./views/productos.js";
@@ -205,6 +206,7 @@ async function startApp(store) {
   try {
     ctx.business = await store.loadBusiness();
     ctx.rubro = getRubro(ctx.business.rubro);
+    applyBrand(brandFor(ctx.business));
     await refresh(ctx);
   } catch (error) {
     return renderFatal(error.message, store);
@@ -274,7 +276,9 @@ function renderShell(ctx) {
 
   const side = h("aside", { class: "side" },
     h("div", { class: "side__brand" }, brand()),
-    h("div", { class: "side__biz" }, h("span", { class: "side__emoji", "aria-hidden": "true" }, rubro.emoji),
+    h("div", { class: "side__biz" }, brandFor(business)?.icon
+      ? h("img", { class: "side__logo", src: assetUrl(brandFor(business).icon), alt: "" })
+      : h("span", { class: "side__emoji", "aria-hidden": "true" }, rubro.emoji),
       h("div", {}, h("b", {}, business.name), h("small", {}, rubro.label))),
     h("button", { type: "button", class: "btn btn--primary btn--block side__new", onclick: () => openQuickActions(ctx) }, icon("plus", 20), h("span", {}, "Agregar")),
     nav,

@@ -7,6 +7,7 @@
 /* Encabezado: el nombre del negocio manda, no NIA */
 .book__head { display: grid; gap: .35rem; padding-top: .5rem; }
 .book__emoji { font-size: 2.4rem; line-height: 1; }
+.book__logo { height: clamp(52px, 12vw, 64px); width: auto; justify-self: start; margin-bottom: .9rem; }
 .book__biz { font: 800 .85rem/1 var(--f-text); text-transform: uppercase; letter-spacing: .14em; color: var(--coral-deep); margin-top: .6rem; }
 .book__head h1 { font-size: clamp(2.3rem, 1.6rem + 3.5vw, 3.4rem); letter-spacing: -.035em; }
 .book__addr { display: inline-flex; gap: .4rem; align-items: center; justify-self: start; margin-top: .35rem; padding: .35rem .8rem; border-radius: 999px; background: var(--cream); font-weight: 700; font-size: .93rem; }
@@ -28,15 +29,15 @@
 .book__opt:hover { border-color: var(--ink); }
 .book__opt:active { transform: scale(.97); }
 .book__opt[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream); }
-.book__opt[aria-checked="true"] small { color: var(--coral); }
+.book__opt[aria-checked="true"] small { color: var(--accent-on-ink, var(--coral)); }
 
 .book__services { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: .6rem; }
 
 .book__days {
-  display: grid; grid-auto-flow: column; grid-auto-columns: 104px; gap: .55rem;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(104px, max-content); gap: .55rem;
   overflow-x: auto; padding: .15rem .1rem .6rem; scroll-snap-type: x mandatory; scrollbar-width: thin;
 }
-.book__days .book__opt { scroll-snap-align: start; text-align: center; justify-items: center; }
+.book__days .book__opt { white-space: nowrap; scroll-snap-align: start; text-align: center; justify-items: center; }
 .book__days .book__opt b::first-letter { text-transform: uppercase; }
 
 .book__times { display: grid; gap: 1rem; }
@@ -44,7 +45,7 @@
 .book__tlabel { font: 800 .78rem/1 var(--f-text); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
 .book__tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: .5rem; }
 .book__tgrid .book__opt { justify-items: center; text-align: center; font: 800 1.08rem/1 var(--f-display); min-height: 52px; }
-.book__tgrid .book__opt[aria-checked="true"] { background: var(--coral); border-color: var(--coral); color: var(--ink); }
+.book__tgrid .book__opt[aria-checked="true"] { background: var(--coral); border-color: var(--coral); color: var(--on-accent); }
 
 /* Barra fija con el resumen y el botón: siempre a mano con el pulgar */
 .book__bar {
@@ -80,7 +81,7 @@
   display: inline-flex; align-items: center; gap: .5rem; margin-top: .25rem; padding: .7rem 1rem; border-radius: 999px;
   background: var(--coral-soft); color: var(--coral-deep); font-weight: 800; text-decoration: none;
 }
-.book__peek:hover { background: var(--coral); color: var(--ink); }
+.book__peek:hover { background: var(--coral); color: var(--on-accent); }
 
 /* Aviso de demo */
 .book__demo { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; padding: .7rem 1rem; background: var(--coral-soft); font-size: .92rem; }

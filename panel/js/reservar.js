@@ -11,7 +11,8 @@ import { availableTimes, bookableDays, validateBooking, icsEvent, scheduleSummar
 import { formatCLP, whatsappNumber } from "./domain.js";
 import { h, clear, icon, field, input, textarea, showErrors, formatDayLabel, downloadText } from "./ui.js";
 import { SUPPORT, SUPABASE } from "./config.js";
-import { demoClientId, demoQuery } from "./clientes-demo.js";
+import { demoClientId, demoQuery, brandFor } from "./clientes-demo.js";
+import { applyBrand, assetUrl } from "./marca.js";
 
 const root = document.getElementById("app");
 const AFTERNOON = toMinutes("14:00");
@@ -46,6 +47,7 @@ function renderNotReady() {
 
 function renderBooking(source, { business, schedule, services, busy }) {
   const rubro = getRubro(business.rubro);
+  applyBrand(brandFor(business));
   const isDemo = source.mode === "demo";
   let orders = busy; // solo horas ocupadas: { due_at, status }
   const now = new Date();
@@ -201,8 +203,9 @@ const LONG_DAY = new Intl.DateTimeFormat("es-CL", { weekday: "long", day: "numer
 
 function header(business, rubro) {
   return h("header", { class: "book__head" },
-    h("span", { class: "book__emoji", "aria-hidden": "true" }, rubro.emoji),
-    h("p", { class: "book__biz" }, business.name),
+    ...(brandFor(business)?.logo
+      ? [h("img", { class: "book__logo", src: assetUrl(brandFor(business).logo), alt: business.name })]
+      : [h("span", { class: "book__emoji", "aria-hidden": "true" }, rubro.emoji), h("p", { class: "book__biz" }, business.name)]),
     h("h1", {}, "Reserva tu hora"),
     h("p", { class: "muted" }, "En menos de un minuto, sin llamar."),
     business.address ? h("p", { class: "book__addr" }, business.address) : null);

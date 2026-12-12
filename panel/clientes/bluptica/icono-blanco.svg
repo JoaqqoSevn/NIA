@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Blúptica, ícono">
+  <title>Blúptica, ícono</title>
+  <g transform="translate(8 5) scale(1)" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round">
+    <circle cx="40" cy="68" r="22"/>
+    <circle cx="84" cy="68" r="22"/>
+    <path d="M18 14v54M62 68v48"/>
+  </g>
+</svg>

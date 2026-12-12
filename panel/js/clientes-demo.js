@@ -46,8 +46,37 @@ export const DEMO_CLIENTS = Object.freeze({
       ["Héctor Soto", "9 9456 7890", "Viene con su hija de 10 años"],
     ],
     expenses: [["Cristales laboratorio", 85000], ["Líquido para lentes", 12990], ["Exhibidor de marcos", 45000]],
+    // Marca nueva (propuestas/bluptica-logo/finales): monograma b+p, azules y Sora
+    brand: {
+      logo: "clientes/bluptica/logo.svg",
+      icon: "clientes/bluptica/icono-blanco.svg",
+      favicon: "clientes/bluptica/favicon.svg",
+      fontHref: "https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap",
+      vars: {
+        "--ink": "#0F2A4A",
+        "--ink-2": "#163559",
+        "--ink-3": "#23466F",
+        "--coral": "#2E6BFF",
+        "--coral-deep": "#1F4FD1",
+        "--coral-soft": "#EAF1FF",
+        "--on-accent": "#FFFFFF",
+        "--accent-on-ink": "#8DB2FF", // acento sobre el azul profundo (el azul Blúptica ahí no se lee)
+        "--text": "#0F2A4A",
+        "--muted": "#55627A",
+        "--muted-dark": "#A9B8CF",
+        "--line": "#DCE4EF",
+        "--line-2": "#C5D2E3",
+        "--cream": "#EEF3FA",
+        "--paper": "#F7F9FC",
+        "--f-display": '"Sora", system-ui, sans-serif',
+        "--f-text": '"Sora", system-ui, sans-serif',
+      },
+    },
   },
 });
+
+/** Marca del negocio de una demo personalizada, o null (se ve con los colores de NIA). */
+export const brandFor = business => DEMO_CLIENTS[business?.demo_client]?.brand ?? null;
 
 /** Id de la demo personalizada pedida en la URL (?demo=bluptica), o null si es la demo general. */
 export function demoClientId(search = globalThis.location?.search ?? "") {

@@ -15,6 +15,7 @@
   --coral: #ff6168;
   --coral-deep: #dd3f4a;
   --coral-soft: #ffe7e4;
+  --on-accent: var(--ink); /* texto sobre el color de acento (una marca con acento oscuro usa blanco) */
   --green: #1f9d55;
   --green-soft: #e3f5ea;
   --wa: #25d366;
@@ -66,7 +67,7 @@ img { display: block; max-width: 100%; }
 
 /* ---------- Botones ---------- */
 .btn {
-  --bg: var(--coral); --fg: var(--ink); --bd: transparent;
+  --bg: var(--coral); --fg: var(--on-accent); --bd: transparent;
   display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
   min-height: 48px; padding: .7rem 1.25rem; border-radius: 999px; border: 2px solid var(--bd);
   background: var(--bg); color: var(--fg); font-weight: 800; font-size: 1rem; line-height: 1.1;
@@ -84,7 +85,7 @@ img { display: block; max-width: 100%; }
 .btn--ghost-danger:hover { --bg: var(--red-soft); box-shadow: none; }
 .btn--danger { --bg: var(--red); --fg: #fff; }
 .btn--soft { --bg: var(--coral-soft); --fg: var(--coral-deep); }
-.btn--soft:hover { --bg: var(--coral); --fg: var(--ink); box-shadow: none; }
+.btn--soft:hover { --bg: var(--coral); --fg: var(--on-accent); box-shadow: none; }
 .btn--wa { --bg: var(--wa); --fg: #08361b; }
 .btn--wa:hover { box-shadow: 0 10px 24px -12px rgba(37, 211, 102, .8); }
 .btn--link { --bg: transparent; min-height: 40px; padding: .4rem .5rem; color: var(--coral-deep); text-decoration: underline; text-underline-offset: 3px; }
@@ -142,6 +143,7 @@ img { display: block; max-width: 100%; }
 .side__biz b { display: block; font-size: 1rem; line-height: 1.25; }
 .side__biz small { color: var(--muted-dark); font-size: .82rem; }
 .side__emoji { font-size: 1.6rem; }
+.side__logo { width: 34px; height: 34px; flex: none; }
 .side__nav { display: grid; gap: .2rem; }
 .side__link {
   display: flex; align-items: center; gap: .8rem; width: 100%; min-height: 48px; padding: .6rem .85rem; border-radius: 12px;
@@ -149,7 +151,7 @@ img { display: block; max-width: 100%; }
   transition: background .2s, color .2s;
 }
 .side__link:hover { background: var(--ink-2); color: var(--cream); }
-.side__link.is-active { background: var(--coral); color: var(--ink); }
+.side__link.is-active { background: var(--coral); color: var(--on-accent); }
 .side__foot { margin-top: auto; display: grid; gap: .2rem; border-top: 1px solid var(--ink-3); padding-top: .75rem; }
 .main { min-width: 0; padding: 0 clamp(1rem, 3vw, 2.5rem) 3rem; }
 .view:focus { outline: none; }
@@ -193,7 +195,7 @@ button.stat:hover { transform: translateY(-2px); border-color: var(--line-2); bo
 .stat__hint { color: var(--muted); font-size: .88rem; }
 .stat--accent { background: var(--ink); border-color: var(--ink); color: var(--cream); }
 .stat--accent .stat__label, .stat--accent .stat__hint { color: var(--muted-dark); }
-.stat--accent .stat__value { color: var(--coral); }
+.stat--accent .stat__value { color: var(--accent-on-ink, var(--coral)); }
 .stat--good .stat__value { color: var(--green); }
 .stat--bad .stat__value { color: var(--red); }
 .stats--mini .stat { box-shadow: none; padding: .9rem; }
@@ -212,7 +214,7 @@ button.stat:hover { transform: translateY(-2px); border-color: var(--line-2); bo
 }
 .chip:hover { border-color: var(--ink); }
 .chip[aria-selected="true"], .chip[aria-pressed="true"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
-.chip__n { min-width: 1.5rem; padding: .05rem .4rem; border-radius: 999px; background: var(--coral); color: var(--ink); font-size: .8rem; text-align: center; }
+.chip__n { min-width: 1.5rem; padding: .05rem .4rem; border-radius: 999px; background: var(--coral); color: var(--on-accent); font-size: .8rem; text-align: center; }
 .chips--sm .chip { min-height: 36px; padding: .3rem .8rem; font-size: .9rem; }
 .search { flex: 1 1 260px; max-width: 420px; }
 .search .input { padding-left: 2.6rem; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d5751' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M20 20l-4-4'/%3E%3C/svg%3E") .85rem 50% / 20px no-repeat; }
@@ -475,7 +477,7 @@ textarea.input { min-height: auto; resize: vertical; }
   .tabbar__item.is-active { color: var(--coral); }
   .tabbar__add {
     justify-self: center; display: grid; place-items: center; width: 60px; height: 60px; margin-top: -26px; border-radius: 50%;
-    border: 4px solid var(--paper); background: var(--coral); color: var(--ink); cursor: pointer; box-shadow: 0 10px 24px -8px rgba(221, 63, 74, .8);
+    border: 4px solid var(--paper); background: var(--coral); color: var(--on-accent); cursor: pointer; box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--coral) 80%, transparent);
   }
   .toasts { bottom: calc(var(--tab-h) + 1rem + env(safe-area-inset-bottom)); }
   .dialog { width: 100%; max-width: none; max-height: 94dvh; margin: auto 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; }
